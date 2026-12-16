@@ -1,0 +1,64 @@
+<div class="profile-page">
+  <!-- Profile Header -->
+  <div class="profile-header-card">
+    <div class="profile-header-card__glow" aria-hidden="true"></div>
+
+    <div class="profile-header-card__identity">
+      @if (store.profilePictureUrl()) {
+        <img
+          class="profile-header-card__avatar"
+          [src]="store.profilePictureUrl()!"
+          alt="Profile picture"
+        />
+      } @else {
+        <ngx-avatars
+          class="profile-header-card__avatar"
+          [name]="userFullname"
+          [size]="60"
+          [round]="false"
+          bgColor="var(--brand-primary)"
+          fgColor="var(--solid-bg)"
+        ></ngx-avatars>
+      }
+      <div class="profile-header-card__text">
+        <h2 class="profile-header-card__name">{{ userFullname }}</h2>
+        <p class="profile-header-card__email">{{ store.user()?.email || '-' }}</p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="profile-header-card__edit-btn"
+      title="Edit Profile"
+      [routerLink]="profileDetailsRoute"
+    >
+      <mat-icon svgIcon="front-arrow"></mat-icon>
+    </button>
+  </div>
+
+  <!-- Profile Menu List -->
+  <div class="profile-page__grid">
+    <app-menu-list title="Personal" [items]="personalItems"></app-menu-list>
+    <div class="profile-page__security">
+      <app-menu-list title="Security" [items]="securityNavItems"></app-menu-list>
+
+      <div class="profile-page__toggles">
+        @for (setting of toggleSettings; track setting.id) {
+          <app-profile-home-toggle-row
+            [icon]="setting.icon"
+            [label]="setting.label"
+            [checked]="setting.enabled"
+            [selectable]="setting.selectable ?? false"
+            [disabled]="setting.loading ?? false"
+            (checkedChange)="onToggleChange(setting.id, $event)"
+            (itemSelected)="onSelectItem(setting)"
+          ></app-profile-home-toggle-row>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-page__grid">
+    <app-menu-list class="profile-page__more" title="More" [items]="moreItems"></app-menu-list>
+  </div>
+</div>

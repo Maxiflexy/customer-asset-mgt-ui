@@ -1,0 +1,30 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Continue with BVN or NIN
+    </h1>
+    <p class="text-sm text-brand-text-body leading-relaxed">
+      Please select the method you would like to continue with below to proceed
+    </p>
+  </div>
+
+  <!-- Options Stack -->
+  <div class="space-y-4">
+    <div>
+      <app-option-card
+        [route]="enterBvnRoute"
+        title="Register with BVN"
+        description="Select this to sign up with your BVN details"
+      ></app-option-card>
+    </div>
+
+    <div>
+      <app-option-card
+        [disabled]="true"
+        [route]="enterNINRoute"
+        title="Register with NIN"
+        description="Select this to sign up with your NIN details"
+      ></app-option-card>
+    </div>
+  </div>
+</div>

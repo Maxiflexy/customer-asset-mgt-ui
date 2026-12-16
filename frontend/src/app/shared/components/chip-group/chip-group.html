@@ -1,0 +1,21 @@
+<div class="space-y-2">
+  <label class="block text-sm font-medium text-brand-text-body mb-3">
+    {{ label }}
+  </label>
+  <div class="chip-row">
+    @for (option of options; track option.value) {
+      <app-custom-button
+        label="{{ option.label }}"
+        [extraClass]="isSelected(option.value) ? 'tab active' : 'tab'"
+        (clicked)="selectOption(option.value)"
+      ></app-custom-button>
+    }
+  </div>
+  @if (hasError) {
+    @for (error of errors; track error) {
+      <div>
+        <mat-error class="text-error-text">{{ error.message }}</mat-error>
+      </div>
+    }
+  }
+</div>

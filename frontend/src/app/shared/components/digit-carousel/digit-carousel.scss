@@ -1,0 +1,45 @@
+.digit-carousel {
+  display: inline-flex;
+  align-items: flex-start;
+  white-space: nowrap;
+  line-height: 1em;
+  font-variant-numeric: tabular-nums;
+
+  &__static {
+    display: inline-block;
+    height: 1em;
+  }
+
+  &__column {
+    display: inline-block;
+    width: 1ch;
+    height: 1em;
+    overflow: hidden;
+  }
+
+  &__strip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    will-change: transform;
+    transition: transform var(--dc-col-duration, 900ms) cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--dc-col-delay, 0ms);
+
+    // Transitions off while painting the start offset or resting after the roll.
+    &--settled {
+      transition: none;
+    }
+  }
+
+  &__digit {
+    display: block;
+    height: 1em;
+    line-height: 1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digit-carousel__strip {
+    transition: none !important;
+  }
+}

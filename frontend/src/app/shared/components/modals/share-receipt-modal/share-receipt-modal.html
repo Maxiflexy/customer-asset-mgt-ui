@@ -1,0 +1,115 @@
+<app-content-modal [title]="'Share receipt'" [showCloseButton]="true" (close)="close()">
+  <div class="space-y-5">
+    <!-- <p class="text-brand-text-body text-sm sm:text-base">
+      Share this receipt as an image or PDF to your preferred social platform.
+    </p> -->
+
+    <div class="receipt-card" [ngClass]="statusClass" #receiptCard>
+      <div class="receipt-card__header">
+        <img [src]="company.logo" alt="" class="receipt-card__logo" />
+      </div>
+
+      <div class="receipt-card__body">
+        <!-- <div class="receipt-card__icon">
+          @switch (transaction.transactionStatus) {
+            @case ('SUCCESS') {
+              <svg
+                viewBox="0 0 24 24"
+                width="28"
+                height="28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            }
+            @case ('FAILED') {
+              <svg
+                viewBox="0 0 24 24"
+                width="28"
+                height="28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            }
+            @default {
+              <svg
+                viewBox="0 0 24 24"
+                width="28"
+                height="28"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7.5V12l3 2" />
+              </svg>
+            }
+          }
+        </div> -->
+
+        <div class="receipt-card__label">Transaction receipt</div>
+        <div class="receipt-card__amount">{{ transaction.amount | money }}</div>
+        <span class="receipt-card__status">{{ transaction.transactionStatus | titlecase }}</span>
+
+        <div class="receipt-card__divider"></div>
+
+        <dl class="receipt-card__details">
+          <div class="receipt-card__row">
+            <dt>Payment date</dt>
+            <dd>{{ transaction.transactionDate | dateFormat: 'DD MMMM YYYY' }}</dd>
+          </div>
+          <div class="receipt-card__row">
+            <dt>Transaction ID</dt>
+            <dd>{{ transaction.id }}</dd>
+          </div>
+          <div class="receipt-card__row">
+            <dt>Payment type</dt>
+            <dd>{{ transaction.transactionType | replace: '_' : ' ' | titlecase }}</dd>
+          </div>
+          <div class="receipt-card__row">
+            <dt>Payment channel</dt>
+            <dd>Web</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="receipt-card__footer">
+        Generated on {{ currentDate | dateFormat: 'DD MMMM YYYY' }}
+      </div>
+    </div>
+
+    <div class="share-actions mt-4">
+      <div>
+        <app-custom-button
+          label="Share as Image"
+          [loading]="activeFormat() === 'image'"
+          [disabled]="sharing()"
+          loadingLabel="Preparing..."
+          (clicked)="share('image')"
+        ></app-custom-button>
+      </div>
+
+      <div>
+        <app-custom-button
+          label="Share as PDF"
+          extraClass="outline"
+          [loading]="activeFormat() === 'pdf'"
+          [disabled]="sharing()"
+          loadingLabel="Preparing..."
+          (clicked)="share('pdf')"
+        ></app-custom-button>
+      </div>
+    </div>
+  </div>
+</app-content-modal>

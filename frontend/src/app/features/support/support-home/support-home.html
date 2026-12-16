@@ -1,0 +1,14 @@
+<div class="support-page__grid">
+  <app-menu-list
+    title="Get Help"
+    [items]="getHelpItems()"
+    [loading]="store.loading()"
+  ></app-menu-list>
+  <div>
+    <app-menu-list
+      title="Connect with us on social media"
+      [items]="socialItems()"
+      [loading]="store.loading()"
+    ></app-menu-list>
+  </div>
+</div>

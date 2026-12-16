@@ -1,0 +1,7 @@
+.statement-form {
+  &__date-range {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

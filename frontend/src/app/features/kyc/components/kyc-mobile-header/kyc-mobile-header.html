@@ -1,0 +1,19 @@
+<div class="kyc-mobile-header">
+  <div class="kyc-mobile-header__steps">
+    @for (step of steps; track step) {
+      <span
+        class="kyc-mobile-header__step"
+        [class.kyc-mobile-header__step--active]="step === currentIndex"
+        [class.kyc-mobile-header__step--done]="step < currentIndex"
+      >
+        <span class="kyc-mobile-header__step-number">{{ step + 1 }}</span>
+      </span>
+      @if (!$last) {
+        <span
+          class="kyc-mobile-header__connector"
+          [class.kyc-mobile-header__connector--done]="step < currentIndex"
+        ></span>
+      }
+    }
+  </div>
+</div>

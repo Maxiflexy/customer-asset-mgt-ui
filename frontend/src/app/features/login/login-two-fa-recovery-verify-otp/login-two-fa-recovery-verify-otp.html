@@ -1,0 +1,29 @@
+<main class="flex-grow flex flex-col justify-center transition-content">
+  <div class="space-y-8">
+    <div class="space-y-2">
+      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+        Verify your email
+      </h1>
+      <p class="text-sm text-brand-text-body leading-relaxed">
+        We've sent a 6-digit code to {{ email | mask: 'email' }}. Enter it below to continue.
+      </p>
+    </div>
+
+    <div class="space-y-8">
+      <app-custom-otp
+        [autofocus]="true"
+        [showResendTimer]="true"
+        [resending]="store.loading()"
+        (otpChange)="onOtpChange($event)"
+        (resend)="onResend()"
+      ></app-custom-otp>
+
+      <app-custom-button
+        label="Continue"
+        loadingLabel="Verifying..."
+        [loading]="store.loading()"
+        (clicked)="onSubmit()"
+      ></app-custom-button>
+    </div>
+  </div>
+</main>

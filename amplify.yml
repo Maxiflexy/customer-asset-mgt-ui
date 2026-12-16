@@ -1,0 +1,40 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd frontend
+        - npm ci
+        # Write runtime-config.json from Amplify console environment variables.
+        # Set these variables in App settings → Environment variables in the Amplify console.
+        - |
+          node -e "
+            var fs = require('fs');
+            var missing = ['APP_ID','P_KEY','WIDGET_ID'].filter(function(k){ return !process.env[k]; });
+            if (missing.length) { console.error('Missing required env vars: ' + missing.join(', ')); process.exit(1); }
+            var config = {
+              baseUrl:              process.env.BASE_URL              || 'https://blackcod-customer-service.digicoreltds.com',
+              app_id:               process.env.APP_ID,
+              p_key:                process.env.P_KEY,
+              widget_id:            process.env.WIDGET_ID,
+              organizationName:     process.env.ORG_NAME             || 'Blackcod',
+              organizationFullName: process.env.ORG_FULL_NAME        || 'Blackcod Asset Management Limited',
+              dojahWidgetScriptUrl: process.env.DOJAH_WIDGET_URL     || 'https://widget.dojah.io/widget.js',
+              twitterUrl:           process.env.TWITTER_URL          || 'https://twitter.com/CampHQ_',
+              instagramUrl:         process.env.INSTAGRAM_URL        || 'https://instagram.com/camp.hq',
+              facebookUrl:          process.env.FACEBOOK_URL         || 'https://facebook.com/CampHQ.co',
+              whatsappUrl:          process.env.WHATSAPP_URL         || 'https://wa.me/2348000000000'
+            };
+            fs.writeFileSync('src/config/runtime-config.json', JSON.stringify(config, null, 2));
+            console.log('runtime-config.json written');
+          "
+    build:
+      commands:
+        - npm run build -- --configuration production
+  artifacts:
+    baseDirectory: frontend/dist/frontend/browser
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - frontend/node_modules/**/*

@@ -1,0 +1,19 @@
+.button-state {
+  grid-area: 1 / 1; // overlap
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+
+  &.state-hidden {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,61 @@
+<div class="max-w-[400px] sm:mx-auto lg:mx-0 space-y-8">
+  <div class="space-y-4">
+    <div class="top-row">
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <span class="top-row__heading">Log support ticket</span>
+    </div>
+
+    <p class="text-brand-text-body text-sm sm:text-base">
+      Enter complaint details below to log an enquiry.
+    </p>
+  </div>
+
+  <form class="space-y-8">
+    <div class="space-y-4">
+      <div class="space-y-1">
+        <app-custom-input
+          type="text"
+          label="Enquiry title"
+          placeholder="eg. failed transaction"
+          [formField]="ticketForm.title"
+        ></app-custom-input>
+
+        @if (ticketForm.title().touched() && ticketForm.title().invalid()) {
+          @for (error of ticketForm.title().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="space-y-1">
+        <app-custom-input
+          type="textarea"
+          label="Description"
+          placeholder="Enter details"
+          [formField]="ticketForm.description"
+        ></app-custom-input>
+
+        @if (ticketForm.description().touched() && ticketForm.description().invalid()) {
+          @for (error of ticketForm.description().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <div>
+      <app-custom-button
+        label="Send ticket"
+        (clicked)="onSubmit()"
+        loadingLabel="Sending..."
+        [loading]="ticketForm().submitting()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

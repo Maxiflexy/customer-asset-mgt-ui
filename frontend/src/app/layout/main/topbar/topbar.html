@@ -1,0 +1,72 @@
+<mat-toolbar class="app-header" color="transparent">
+  <div class="app-header__left">
+    <button
+      mat-icon-button
+      class="app-header__toggle-btn"
+      matTooltip="Toggle sidebar"
+      aria-label="Toggle sidebar"
+      (click)="onToggleSidebar()"
+    >
+      <mat-icon svgIcon="menu-toggle" class="!w-[18px] !h-[18px]"></mat-icon>
+    </button>
+
+    <h1 class="app-header__title">Hello, {{ greetingName }}</h1>
+  </div>
+
+  <div class="app-header__right">
+    <!-- <button
+      mat-icon-button
+      class="app-header__icon-btn"
+      matBadge="+2"
+      matBadgeColor="warn"
+      matBadgeSize="small"
+      [matBadgeHidden]="upcomingEventsCount === 0"
+      matTooltip="Schedule"
+      aria-label="Schedule"
+    >
+      <mat-icon svgIcon="calendar"></mat-icon>
+    </button> -->
+
+    <button
+      mat-icon-button
+      class="app-header__icon-btn"
+      matTooltip="Notifications"
+      aria-label="Notifications"
+    >
+      <mat-icon svgIcon="notification"></mat-icon>
+    </button>
+
+    <button mat-button class="app-header__profile-pill" [matMenuTriggerFor]="profileMenu">
+      @if (profileStore.profilePictureUrl()) {
+        <img
+          class="app-header__avatar"
+          [src]="profileStore.profilePictureUrl()!"
+          alt="Profile picture"
+        />
+      } @else {
+        <ngx-avatars
+          class="app-header__avatar"
+          [name]="user.name"
+          [size]="32"
+          [round]="true"
+          bgColor="var(--brand-primary)"
+          fgColor="var(--solid-bg)"
+        ></ngx-avatars>
+      }
+      <span class="app-header__username">{{ user.name }}</span>
+      <mat-icon class="app-header__chevron">expand_more</mat-icon>
+    </button>
+
+    <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item (click)="onProfile()">
+        <mat-icon>person</mat-icon>
+        <span>Profile</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="onLogout()">
+        <mat-icon>logout</mat-icon>
+        <span>Log out</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>

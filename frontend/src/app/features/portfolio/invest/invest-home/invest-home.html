@@ -1,0 +1,93 @@
+<div class="space-y-8">
+  <div>
+    <app-back-button title="Invest"></app-back-button>
+  </div>
+
+  <!-- Currency filter -->
+  <div class="invest-home__pills">
+    @for (currency of currencies; track currency.code) {
+      <app-custom-button
+        extraClass="tab {{
+          tabService.getActiveTab(currencyTabGroupId) === currency.code ? 'active' : ''
+        }}"
+        [label]="currency.code"
+        (clicked)="selectCurrency(currency.code)"
+      ></app-custom-button>
+    }
+  </div>
+
+  <!-- Category filter rail -->
+  <div class="invest-home__categories rail">
+    @if (loadingCategories()) {
+      @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+        <div class="product-card product-card--skeleton">
+          <div class="skeleton-block product-card-skeleton__img"></div>
+          <div class="skeleton-block product-card-skeleton__title"></div>
+          <div class="skeleton-block product-card-skeleton__badge"></div>
+        </div>
+      }
+    } @else {
+      @for (category of categories(); track category.id) {
+        <app-product-card
+          [title]="category.title"
+          [img]="category.img"
+          [risk]="category.risk"
+          [canSelect]="true"
+          [selected]="selectedCategoryId() === category.id"
+          (cardSelected)="selectCategory(category.id, category.categoryClass)"
+        ></app-product-card>
+      } @empty {
+        <div class="py-4 text-sm text-gray-500">No category available at the moment.</div>
+      }
+    }
+  </div>
+
+  <!-- Divider -->
+  <hr class="invest-home__divider" />
+
+  <!-- Product list -->
+  <div class="invest-home__list mt-6">
+    @if (loadingData) {
+      @for (i of [1, 2, 3]; track i) {
+        <div class="invest-row--skeleton">
+          <div class="invest-row-skeleton__left">
+            <div class="skeleton-block invest-row-skeleton__icon"></div>
+            <div class="invest-row-skeleton__text">
+              <div class="skeleton-block invest-row-skeleton__name"></div>
+              <div class="skeleton-block invest-row-skeleton__category"></div>
+            </div>
+          </div>
+
+          <div class="invest-row-skeleton__right">
+            <div class="skeleton-block invest-row-skeleton__risk"></div>
+            <div class="skeleton-block invest-row-skeleton__rate"></div>
+          </div>
+        </div>
+      }
+    } @else {
+      @for (product of products() | paginate: paginator; track product.id) {
+        <app-invest-product-row
+          [product]="product"
+          (rowSelected)="onProductSelected($event)"
+        ></app-invest-product-row>
+      } @empty {
+        <app-no-content
+          title="No products yet"
+          description="There are no products available at the moment"
+        ></app-no-content>
+      }
+
+      @if (!!data.length) {
+        <div>
+          <app-pagination
+            [start]="start"
+            [end]="end"
+            [element]="element"
+            [total]="total"
+            (changePage)="pageChanged($event)"
+          ></app-pagination>
+        </div>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="section-header">
+  <h3 class="section-header__title">{{ title }}</h3>
+  @if (seeAllText) {
+    <button class="section-header__see-all" (click)="onClickSeeAll()">
+      <span>{{ seeAllText }}</span>
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  }
+</div>

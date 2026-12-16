@@ -1,0 +1,94 @@
+<div
+  class="campaign-carousel"
+  (mouseenter)="paused.set(true)"
+  (mouseleave)="paused.set(false)"
+  (touchstart)="paused.set(true)"
+  (touchend)="paused.set(false)"
+>
+  @if (loading()) {
+    <div class="campaign-carousel__track">
+      <div class="campaign-carousel__slide">
+        <div class="campaign-carousel__media">
+          <div class="campaign-carousel__skeleton"></div>
+        </div>
+      </div>
+    </div>
+  } @else if (campaigns().length > 0) {
+    <div #track class="campaign-carousel__track" (scroll)="onScroll()">
+      @for (campaign of campaigns(); track campaign.campaignId; let slideIndex = $index) {
+        <div class="campaign-carousel__slide">
+          @if (campaign.linkUrl) {
+            <a
+              class="campaign-carousel__link"
+              [href]="campaign.linkUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <picture>
+                <source
+                  media="(max-width: 639px)"
+                  [srcset]="campaign.mobileImageUrl || campaign.webImageUrl"
+                />
+                <img
+                  class="campaign-carousel__img"
+                  [src]="campaign.webImageUrl || campaign.mobileImageUrl"
+                  [attr.alt]="campaign.title"
+                  [attr.loading]="slideIndex === 0 ? 'eager' : 'lazy'"
+                  referrerpolicy="no-referrer"
+                />
+              </picture>
+            </a>
+          } @else {
+            <div class="campaign-carousel__link">
+              <picture>
+                <source
+                  media="(max-width: 639px)"
+                  [srcset]="campaign.mobileImageUrl || campaign.webImageUrl"
+                />
+                <img
+                  class="campaign-carousel__img"
+                  [src]="campaign.webImageUrl || campaign.mobileImageUrl"
+                  [attr.alt]="campaign.title"
+                  [attr.loading]="slideIndex === 0 ? 'eager' : 'lazy'"
+                  referrerpolicy="no-referrer"
+                />
+              </picture>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (slideCount() > 1) {
+      <button
+        type="button"
+        class="campaign-carousel__arrow campaign-carousel__arrow--prev"
+        aria-label="Previous campaign"
+        (click)="prev()"
+      >
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+
+      <button
+        type="button"
+        class="campaign-carousel__arrow campaign-carousel__arrow--next"
+        aria-label="Next campaign"
+        (click)="next()"
+      >
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+
+      <div class="campaign-carousel__dots">
+        @for (campaign of campaigns(); track campaign.campaignId; let slideIndex = $index) {
+          <button
+            type="button"
+            class="campaign-carousel__dot"
+            [class.campaign-carousel__dot--active]="slideIndex === activeIndex()"
+            [attr.aria-label]="'Go to campaign ' + (slideIndex + 1)"
+            (click)="goTo(slideIndex)"
+          ></button>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,24 @@
+<div class="table-control flex-col gap-4 sm:flex-row sm:gap-0">
+  <div class="table-control__summary">
+    <span class="table-control__summary-muted">Showing</span>
+    {{ start }}-{{ end }} <span class="table-control__summary-muted">of</span> {{ total }}
+  </div>
+
+  <div>
+    @if (!id) {
+      <pagination-controls
+        [maxSize]="7"
+        (pageChange)="paged($event)"
+        class="my-pagination"
+      ></pagination-controls>
+    }
+    @if (id) {
+      <pagination-controls
+        [maxSize]="7"
+        [id]="id"
+        (pageChange)="paged($event)"
+        class="my-pagination"
+      ></pagination-controls>
+    }
+  </div>
+</div>

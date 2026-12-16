@@ -1,0 +1,12 @@
+<div class="profile-kyc lg:max-w-[500px]">
+  @if (!kycStore.loading()) {
+    <div class="profile-kyc__top-row">
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <span class="profile-kyc__heading">KYC</span>
+    </div>
+  }
+
+  <app-menu-list [title]="''" [items]="kycItems" [loading]="kycStore.loading()"></app-menu-list>
+</div>

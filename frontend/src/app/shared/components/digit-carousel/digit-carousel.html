@@ -1,0 +1,25 @@
+<span class="digit-carousel" role="img" [attr.aria-label]="ariaLabel()">
+  <!-- aria-label on the role=img root is the complete a11y announcement; no sr-only text needed. -->
+  @if (currencySymbol) {
+    <span class="digit-carousel__static">{{ currencySymbol }}</span>
+  }
+  @for (col of columns(); track col.indexFromRight) {
+    @if (col.kind === 'static') {
+      <span class="digit-carousel__static">{{ col.char }}</span>
+    } @else {
+      <span class="digit-carousel__column">
+        <span
+          class="digit-carousel__strip"
+          [class.digit-carousel__strip--settled]="settled()"
+          [style.transform]="'translateY(' + col.current * -1 + 'em)'"
+          [style.--dc-col-duration.ms]="colDuration(col)"
+          [style.--dc-col-delay.ms]="colDelay(col)"
+        >
+          @for (digit of strip; track $index) {
+            <span class="digit-carousel__digit">{{ digit }}</span>
+          }
+        </span>
+      </span>
+    }
+  }
+</span>

@@ -1,0 +1,80 @@
+<div class="profile-photo">
+  <div class="top-row">
+    <div>
+      <app-back-button></app-back-button>
+    </div>
+    <span class="top-row__heading">Update photo</span>
+  </div>
+
+  <app-photo-preview [selection]="previewSelection()"></app-photo-preview>
+
+  @if (isSamePicture()) {
+    <p class="profile-photo__notice">This is already your profile picture</p>
+  }
+
+  <p class="profile-photo__hint">
+    Choose a photo. You can also take a photo or pick one from your gallery.
+  </p>
+
+  <div class="profile-photo__chooser">
+    <app-avatar-option [selected]="selectedId() === 'user-photo'" (select)="selectUserPhoto()">
+      @if (previewUrl()) {
+        <img
+          [src]="previewUrl()!"
+          alt="User photo"
+          class="profile-photo__user-thumb"
+          referrerpolicy="no-referrer"
+        />
+      } @else {
+        <span class="profile-photo__user-placeholder">No photo</span>
+      }
+    </app-avatar-option>
+
+    <app-icon-action-tile
+      icon="add"
+      label="Gallery"
+      (activate)="openGallery()"
+    ></app-icon-action-tile>
+
+    <div class="profile-photo__actions">
+      <!-- <app-icon-action-tile
+        icon="camera"
+        label="Camera"
+        (activate)="openCamera()"
+      ></app-icon-action-tile> -->
+      <app-icon-action-tile
+        icon="close-circle"
+        label="Remove"
+        variant="danger"
+        [circled]="true"
+        [disabled]="!hasProfilePicture() || store.deletingProfilePicture()"
+        (activate)="removePhoto()"
+      ></app-icon-action-tile>
+    </div>
+
+    <input
+      #galleryInput
+      type="file"
+      accept="image/*"
+      class="profile-photo__file-input"
+      (change)="onFileChosen($event)"
+    />
+    <input
+      #cameraInput
+      type="file"
+      accept="image/*"
+      capture="user"
+      class="profile-photo__file-input"
+      (change)="onFileChosen($event)"
+    />
+  </div>
+
+  <app-custom-button
+    label="Save"
+    extraClass="outline mt-8"
+    [disabled]="!canSave()"
+    [loading]="store.uploadingProfilePicture()"
+    loadingLabel="Uploading..."
+    (clicked)="save()"
+  ></app-custom-button>
+</div>

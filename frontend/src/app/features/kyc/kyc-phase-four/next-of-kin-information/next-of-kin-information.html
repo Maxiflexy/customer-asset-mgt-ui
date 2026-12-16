@@ -1,0 +1,143 @@
+<form class="space-y-8 pt-1" (submit)="$event.preventDefault(); onSubmit()">
+  <div class="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 gap-4 space-y-2">
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Emergency contact’s name"
+          placeholder="eg. Ifunanya Abdul"
+          [formField]="nextOfKinForm.name"
+        ></app-custom-input>
+      </div>
+      @if (nextOfKinForm.name().touched() && nextOfKinForm.name().invalid()) {
+        @for (error of nextOfKinForm.name().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Address"
+          placeholder="Enter address"
+          [formField]="nextOfKinForm.address"
+        ></app-custom-input>
+      </div>
+      @if (nextOfKinForm.address().touched() && nextOfKinForm.address().invalid()) {
+        @for (error of nextOfKinForm.address().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Source of Income"
+          type="select"
+          placeholder="Select option"
+          [options]="sourceOfIncome"
+          [formField]="nextOfKinForm.sourceOfIncome"
+        ></app-custom-input>
+      </div>
+      @if (nextOfKinForm.sourceOfIncome().touched() && nextOfKinForm.sourceOfIncome().invalid()) {
+        @for (error of nextOfKinForm.sourceOfIncome().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Date of birth"
+          type="date"
+          [formField]="nextOfKinForm.dateOfBirth"
+        ></app-custom-input>
+      </div>
+      @if (nextOfKinForm.dateOfBirth().touched() && nextOfKinForm.dateOfBirth().invalid()) {
+        @for (error of nextOfKinForm.dateOfBirth().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Relationship"
+          type="select"
+          placeholder="Select option"
+          [options]="relationships"
+          [formField]="nextOfKinForm.relationship"
+        ></app-custom-input>
+      </div>
+      @if (nextOfKinForm.relationship().touched() && nextOfKinForm.relationship().invalid()) {
+        @for (error of nextOfKinForm.relationship().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Email address"
+          type="email"
+          placeholder="Enter email address"
+          [icon]="true"
+          [formField]="nextOfKinForm.emailAddress"
+        >
+          <mat-icon svgIcon="mail" class="!w-[16px] !h-[13px] !text-brand-text-body"></mat-icon>
+        </app-custom-input>
+      </div>
+      @if (nextOfKinForm.emailAddress().touched() && nextOfKinForm.emailAddress().invalid()) {
+        @for (error of nextOfKinForm.emailAddress().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Phone Number"
+          type="phone"
+          placeholder="09000000000"
+          [icon]="true"
+          [formField]="nextOfKinForm.phoneNumber"
+        >
+          <span class="text-brand-text-body">NG</span>
+        </app-custom-input>
+      </div>
+      @if (nextOfKinForm.phoneNumber().touched() && nextOfKinForm.phoneNumber().invalid()) {
+        @for (error of nextOfKinForm.phoneNumber().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+  <div>
+    <app-custom-button
+      (clicked)="onSubmit()"
+      [loading]="nextOfKinForm().submitting()"
+      loadingLabel="Please wait..."
+    ></app-custom-button>
+  </div>
+</form>
+

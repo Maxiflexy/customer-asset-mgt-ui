@@ -1,0 +1,102 @@
+.onboarding-kyc {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  &__timeline-col {
+    display: none;
+
+    @media (min-width: 1024px) {
+      display: block;
+    }
+  }
+
+  &__form-col {
+    position: relative;
+  }
+
+  &__forms-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__mobile-header {
+    @media (min-width: 1024px) {
+      display: none;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--brand-border, #23262f) 40%, transparent);
+  }
+
+  &__back-btn {
+    display: none;
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--brand-border, #23262f);
+    background: transparent;
+    color: var(--brand-text-title, #fff);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: var(--brand-card-hover, #1d2028);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    @media (min-width: 640px) {
+      display: inline-flex;
+    }
+  }
+
+  &__proceed-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    background: var(--brand-panel-primary, #f4be52);
+    border: 1px solid transparent;
+    color: #1a1a1a;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-panel-primary, #f4be52) 30%, transparent);
+    transition: all 0.15s ease;
+
+    &:hover {
+      background: #e5b045;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    @media (min-width: 640px) {
+      width: auto;
+      border-radius: 12px;
+      padding: 14px 24px;
+    }
+  }
+}

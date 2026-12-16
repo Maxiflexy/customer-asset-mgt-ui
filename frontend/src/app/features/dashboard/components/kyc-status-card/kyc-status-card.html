@@ -1,0 +1,62 @@
+@if (loading) {
+  <div class="kyc-card kyc-card--skeleton" aria-hidden="true">
+    <div class="kyc-card__progress-row">
+      <div class="skeleton-block kyc-card__skeleton-progress"></div>
+      <div class="skeleton-block kyc-card__skeleton-progress-label"></div>
+    </div>
+
+    <div class="kyc-card__content-row">
+      <div class="kyc-card__identity">
+        <div class="kyc-card__text">
+          <div class="skeleton-block kyc-card__skeleton-title"></div>
+          <div class="skeleton-block kyc-card__skeleton-subtitle"></div>
+        </div>
+      </div>
+
+      <div class="skeleton-block kyc-card__skeleton-nav-btn"></div>
+    </div>
+  </div>
+} @else {
+  <div class="kyc-card">
+    <div class="kyc-card__glow" aria-hidden="true"></div>
+
+    <div class="kyc-card__progress-row">
+      <div
+        class="kyc-card__progress-track"
+        role="progressbar"
+        aria-label="Profile completion"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="progress()"
+      >
+        <div class="kyc-card__progress-fill" [style.width.%]="progress()"></div>
+      </div>
+      <span class="kyc-card__progress-label">{{ progress() }}%</span>
+    </div>
+
+    <div class="kyc-card__content-row">
+      <div class="kyc-card__identity">
+        <div class="kyc-card__text">
+          <h2 class="kyc-card__title">{{ cardInformation()?.title }}</h2>
+          <p class="kyc-card__subtitle">
+            @if (stepPrefix()) {
+              <span>{{ stepPrefix() }} </span>
+            }
+            {{ cardInformation()?.description }}
+          </p>
+        </div>
+      </div>
+
+      @if (showNavigationBtn) {
+        <button
+          type="button"
+          class="kyc-card__navigation-btn"
+          [title]="'Navigate to ' + ui_NextStep"
+          (click)="navigateToNextStep()"
+        >
+          <mat-icon svgIcon="front-arrow"></mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,86 @@
+<app-content-modal [showCloseButton]="true" (close)="close()">
+  @if (store.loading()) {
+    <div class="transaction-details transaction-details--skeleton space-y-10">
+      <div class="space-y-6 flex flex-col items-center">
+        <div class="skeleton-block transaction-details-skeleton__title"></div>
+        <div class="skeleton-block transaction-details-skeleton__status"></div>
+      </div>
+
+      <ul class="divide-y divide-brand-border/60">
+        @for (i of [1, 2, 3, 4, 5]; track i) {
+          <li class="group flex w-full items-center gap-4 py-4 justify-between">
+            <div class="skeleton-block transaction-details-skeleton__label"></div>
+            <div class="skeleton-block transaction-details-skeleton__value"></div>
+          </li>
+        }
+      </ul>
+
+      <div class="skeleton-block transaction-details-skeleton__btn mb-4 mt-8"></div>
+      <div class="skeleton-block transaction-details-skeleton__btn"></div>
+    </div>
+  } @else {
+    <div class="transaction-details space-y-10">
+      <div class="space-y-6">
+        <h1 class="transaction-details__title">{{ store.transaction()!.amount | money }}</h1>
+        <span
+          class="status-indicator"
+          [ngClass]="{
+            'status-indicator__success': store.transaction()!.transactionStatus === 'SUCCESS',
+            'status-indicator__failed': store.transaction()!.transactionStatus === 'FAILED',
+            'status-indicator__pending': store.transaction()!.transactionStatus === 'PENDING',
+          }"
+          >{{ store.transaction()!.transactionStatus | titlecase }}</span
+        >
+      </div>
+
+      <ul class="divide-y divide-brand-border/60">
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Payment Date</p>
+
+          <p class="font-medium !text-brand-text-title">
+            {{ store.transaction()!.transactionDate | dateFormat: 'DD MMMM YYYY' }}
+          </p>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Transaction ID</p>
+
+          <div class="flex gap-2 items-center">
+            <p class="font-medium !text-brand-text-title truncate max-w-[150px]">
+              {{ store.transaction()?.id }}
+            </p>
+            <div>
+              <app-custom-copy-button [value]="store.transaction()!.id"></app-custom-copy-button>
+            </div>
+          </div>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Payment Type</p>
+
+          <p class="font-medium !text-brand-text-title">
+            {{ store.transaction()?.transactionType | replace: '_' : ' ' | titlecase }}
+          </p>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Payment Channel</p>
+
+          <p class="font-medium !text-brand-text-title">Web</p>
+        </li>
+      </ul>
+
+      @if (canDownload()) {
+        <app-custom-button
+          label="Download Receipt"
+          extraClass="mb-4 mt-8"
+          [loading]="portfolioStore.downloadingStatement()"
+          loadingLabel="Downloading..."
+          (clicked)="downloadStatement()"
+        ></app-custom-button>
+      }
+      <app-custom-button
+        label="Share Receipt"
+        extraClass="outline {{ !canDownload() ? 'mt-8' : '' }}"
+        (clicked)="shareReceipt()"
+      ></app-custom-button>
+    </div>
+  }
+</app-content-modal>

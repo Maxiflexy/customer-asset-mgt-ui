@@ -1,0 +1,16 @@
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  app-custom-button {
+    width: auto;
+
+    .custom-button {
+      width: auto;
+      min-width: 0;
+      padding: 6px 12px;
+      display: inline-flex;
+    }
+  }
+}

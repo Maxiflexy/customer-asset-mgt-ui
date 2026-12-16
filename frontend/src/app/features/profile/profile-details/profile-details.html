@@ -1,0 +1,76 @@
+<div class="profile-details">
+  <div class="profile-details__top-row">
+    <div>
+      <app-back-button></app-back-button>
+    </div>
+    <span class="profile-details__heading">User details</span>
+  </div>
+
+  <div class="details-header">
+    <div class="details-header__identity">
+      @if (store.profilePictureUrl()) {
+        <img
+          class="details-header__avatar"
+          [src]="store.profilePictureUrl()!"
+          alt="Profile picture"
+        />
+      } @else {
+        <ngx-avatars
+          class="details-header__avatar"
+          [name]="userFullname"
+          [size]="60"
+          [round]="false"
+          bgColor="var(--brand-primary)"
+          fgColor="var(--solid-bg)"
+        ></ngx-avatars>
+      }
+      <div class="details-header__text">
+        <h2 class="details-header__name">{{ userFullname }}</h2>
+        <p class="details-header__email">{{ store.user()?.email || '-' }}</p>
+      </div>
+    </div>
+
+    <div class="details-header__actions">
+      <!-- <button type="button" class="details-header__btn" (click)="editDetails.emit()">
+            <mat-icon>edit</mat-icon>
+            <span>Edit details</span>
+          </button> -->
+
+      <button
+        type="button"
+        class="details-header__btn details-header__btn--accent"
+        (click)="goToPhotoUpload()"
+      >
+        Update photo
+      </button>
+    </div>
+  </div>
+
+  <div class="profile-details__grid">
+    <div class="detail-info-card">
+      <h3 class="detail-info-card__title">Bio</h3>
+
+      <div class="detail-info-card__rows">
+        @for (item of bio; track $index) {
+          <div class="detail-info-card__row">
+            <span class="detail-info-card__label">{{ item.label }}</span>
+            <span class="detail-info-card__value">{{ item.value }}</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="detail-info-card">
+      <h3 class="detail-info-card__title">Contact information</h3>
+
+      <div class="detail-info-card__rows">
+        @for (item of contact; track $index) {
+          <div class="detail-info-card__row">
+            <span class="detail-info-card__label">{{ item.label }}</span>
+            <span class="detail-info-card__value">{{ item.value }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

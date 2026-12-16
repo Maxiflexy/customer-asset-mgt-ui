@@ -1,0 +1,41 @@
+<div class="space-y-6">
+  <div
+    class="bg-brand-card-bg-secondary dark:border dark:border-brand-border rounded-[2.5pX] lg:rounded-[2rem] p-8 lg:p-10 space-y-6 text-center"
+  >
+    <div class="flex justify-center pt-2">
+      <img [src]="data.img" class="w-[140px] h-[140px] drop-shadow-xl object-cover" />
+    </div>
+
+    <div class="space-y-2">
+      <h1 class="text-xl font-bold font-sans tracking-tight text-brand-text-title leading-tight">
+        {{ data.title }}
+      </h1>
+      <p class="text-sm text-brand-text-body font-sans leading-relaxed max-w-xs mx-auto">
+        {{ data.subtitle }}
+      </p>
+    </div>
+
+    <div class="space-y-3 pt-2">
+      @if (data.outlineBtnText) {
+        <div>
+          <app-custom-button
+            extraClass="outline"
+            [label]="data.outlineBtnText"
+            (clicked)="data?.outlineBtnClick()"
+          >
+          </app-custom-button>
+        </div>
+      }
+      @if (data.solidBtnText) {
+        <div>
+          <app-custom-button
+            [label]="data.solidBtnText"
+            (clicked)="data?.solidBtnClick()"
+            [extraClass]="data?.solidBtnClass ?? ''"
+          >
+          </app-custom-button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

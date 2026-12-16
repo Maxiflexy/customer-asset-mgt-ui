@@ -1,0 +1,63 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Data protection policy
+    </h1>
+    <p class="text-base text-brand-text-body leading-relaxed">
+      Please preview the data protection policy below
+    </p>
+  </div>
+
+  <div class="space-y-4">
+    <p class="leading-relaxed">
+      By ticking YES below, I/We hereby affirm that in line with the relevant Data Protection laws
+      in Nigeria, I/We consent to the collection and processing of my/our personal data/information
+      in the absence of any fraud, duress, undue influence or coercion, for the purpose of this
+      account opening and other necessary data processing activities which may arise therefrom,
+      including for the performance of the relationship between myself/us and Blackcod.
+    </p>
+    <p class="leading-relaxed">
+      I/We affirm that I/We have the requisite capacity under the law to consent to the collection
+      and processing of my/our personal data.
+    </p>
+    <p class="leading-relaxed">
+      I/We affirm that I am aware and take cognizance of my/our rights under the relevant Data
+      Protection laws in Nigeria which include the right to request for access, amendment,
+      recitation or cancellation or destruction of my personal data information, the right to lodge
+      a complaint with the relevant authority as well as the right to object to the processing of my
+      personal data.
+    </p>
+    <p class="leading-relaxed">
+      I/We further consent to the processing of my/our personal data (within or outside Nigeria),
+      including transfer of my/our personal data to any third party for reasons associated with the
+      purpose for which the data is being processed as stated above, including but not limited to
+      data collection, processing and storage"
+    </p>
+  </div>
+
+  <form class="space-y-8 pt-1">
+    <div class="col-span-2 flex gap-2">
+      <mat-checkbox
+        [formField]="dataProtectionPolicyForm.hasReadDataProtectionPolicy"
+      ></mat-checkbox>
+      <p>I consent to the collection and processing of my personal data/information</p>
+    </div>
+    @if (
+      dataProtectionPolicyForm.hasReadDataProtectionPolicy().touched() &&
+      dataProtectionPolicyForm.hasReadDataProtectionPolicy().invalid()
+    ) {
+      @for (error of dataProtectionPolicyForm.hasReadDataProtectionPolicy().errors(); track error) {
+        <div>
+          <mat-error class="text-error-text">{{ error.message }}</mat-error>
+        </div>
+      }
+    }
+    <div>
+      <app-custom-button
+        (clicked)="onSubmit()"
+        [loading]="dataProtectionPolicyForm().submitting()"
+        loadingLabel="Please wait..."
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

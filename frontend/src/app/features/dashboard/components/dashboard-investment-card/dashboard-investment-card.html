@@ -1,0 +1,22 @@
+<button
+  type="button"
+  class="investment-card"
+  [class.investment-card--new]="newInvestment"
+  (click)="cardClick.emit()"
+>
+  @if (newInvestment) {
+    <span class="investment-card__plus">
+      <mat-icon svgIcon="add"></mat-icon>
+    </span>
+    <span class="investment-card__label">New Investment</span>
+  } @else {
+    @if (status) {
+      <span class="investment-card__dot investment-card__dot--{{ status | lowercase }}"></span>
+    }
+    <img [src]="img" [alt]="name" class="investment-card__img" />
+    <span class="investment-card__label">{{ name }}</span>
+    <span class="investment-card__amount">
+      {{ hidden ? '••••••••' : (amount | money: currencySymbols[currencyCode]) }}
+    </span>
+  }
+</button>

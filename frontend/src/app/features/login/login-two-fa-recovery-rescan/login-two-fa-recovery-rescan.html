@@ -1,0 +1,53 @@
+<main class="flex-grow flex flex-col justify-center transition-content">
+  <div class="recovery-rescan">
+    <div class="space-y-2">
+      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+        Scan your new QR code
+      </h1>
+      <p class="text-sm text-brand-text-body leading-relaxed">
+        A new authenticator secret has been generated. Scan the QR code below or enter the secret
+        manually, then enter the 6-digit code to complete the reset.
+      </p>
+    </div>
+
+    <!-- QR code -->
+    <div class="recovery-rescan__qr-wrap">
+      @if (qrDataUri) {
+        <img
+          [src]="qrDataUri"
+          alt="Scan this QR code with your authenticator app"
+          class="recovery-rescan__qr-img"
+        />
+      } @else {
+        <div class="recovery-rescan__qr-error">
+          <mat-icon>error_outline</mat-icon>
+          <span>QR code unavailable. Use the secret below.</span>
+        </div>
+      }
+    </div>
+
+    <!-- Secret fallback -->
+    <app-secret-code-field [value]="secretCode"></app-secret-code-field>
+
+    <!-- Code input -->
+    <div class="space-y-4">
+      <app-custom-input
+        [icon]="true"
+        label="Enter the 6-digit code from your authenticator app"
+        placeholder="Enter code"
+        type="number"
+        [formField]="codeField"
+      >
+        <mat-icon svgIcon="password-check" class="recovery-rescan__icon"></mat-icon>
+      </app-custom-input>
+
+      <app-custom-button
+        label="Complete reset"
+        loadingLabel="Completing..."
+        [loading]="store.loading()"
+        [disabled]="!canSubmit"
+        (clicked)="onSubmit()"
+      ></app-custom-button>
+    </div>
+  </div>
+</main>

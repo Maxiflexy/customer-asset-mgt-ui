@@ -1,0 +1,74 @@
+<div class="app-sidebar" [class.app-sidebar--collapsed]="collapsed && !isMobile">
+  <div class="app-sidebar__brand">
+    @if (!collapsed || isMobile) {
+      @if (themeService.resolvedTheme() === 'dark') {
+        <img [src]="logoDark" [alt]="logoAlt" class="w-full h-full !max-w-[162px] !max-h-[40px]" />
+      } @else {
+        <img [src]="logoLight" [alt]="logoAlt" class="w-full h-full !max-w-[162px] !max-h-[40px]" />
+      }
+    } @else {
+      <img [src]="logo" [alt]="logoAlt" class="w-full h-full !max-w-[46px] !max-h-[40px]" />
+    }
+
+    @if (isMobile) {
+      <button
+        mat-icon-button
+        class="app-sidebar__close-btn"
+        aria-label="Close sidebar"
+        (click)="closeRequested.emit()"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </div>
+
+  <mat-nav-list class="app-sidebar__nav">
+    @for (item of navItems; track item.label) {
+      <a
+        mat-list-item
+        class="app-sidebar__nav-item"
+        [class.app-sidebar__nav-item--active]="item.active"
+        [matTooltip]="collapsed && !isMobile ? item.label : ''"
+        matTooltipPosition="right"
+        (click)="onSelect(item)"
+        routerLinkActive="app-sidebar__nav-item--active"
+        [routerLink]="item.route"
+      >
+        <mat-icon matListItemIcon [svgIcon]="item.icon"></mat-icon>
+        @if (!collapsed || isMobile) {
+          <span matListItemTitle>{{ item.label }}</span>
+        }
+      </a>
+    }
+  </mat-nav-list>
+
+  <div class="app-sidebar__footer">
+    <div class="app-sidebar__theme-row">
+      <div class="app-sidebar__theme-label">
+        <mat-icon svgIcon="theme"></mat-icon>
+        @if (!collapsed || isMobile) {
+          <span>{{ themeService.resolvedTheme() === 'dark' ? 'Dark' : 'Light' }} Mode</span>
+        }
+      </div>
+      @if (!collapsed || isMobile) {
+        <mat-slide-toggle
+          [checked]="darkMode === 'dark'"
+          (change)="onDarkModeToggle($event.checked)"
+        ></mat-slide-toggle>
+      }
+    </div>
+
+    <button
+      mat-flat-button
+      class="app-sidebar__logout-btn"
+      [matTooltip]="collapsed && !isMobile ? 'Log out' : ''"
+      matTooltipPosition="right"
+      (click)="onLogout()"
+    >
+      <mat-icon svgIcon="logout"></mat-icon>
+      @if (!collapsed || isMobile) {
+        <span>Log out</span>
+      }
+    </button>
+  </div>
+</div>

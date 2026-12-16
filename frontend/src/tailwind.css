@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Lexend', var(--font-sans);
+
+  /* Type scale — tokens defined once in src/partials/_typography.scss */
+  --text-2xs: var(--font-size-2xs);
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-base);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-3xl: var(--font-size-3xl);
+  --text-4xl: var(--font-size-4xl);
+
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-btn-primary: var(--brand-btn-primary);
+  --color-brand-btn-disabled: var(--brand-btn-disabled);
+  --color-brand-btn-text-disabled: var(--brand-btn-text-disabled);
+  --color-brand-card-bg-primary: var(--brand-card-bg-primary);
+  --color-brand-card-bg-secondary: var(--brand-card-bg-secondary);
+  --color-brand-card-hover: var(--brand-card-hover);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-primary-text: var(--brand-primary-text);
+  --color-brand-text-title: var(--brand-text-title);
+  --color-brand-text-body: var(--brand-text-body);
+  --color-brand-border: var(--brand-border);
+  --color-brand-border-hover: var(--brand-border-hover);
+  --color-brand-logo-bg-from: var(--brand-logo-bg-from);
+  --color-brand-logo-bg-to: var(--brand-logo-bg-to);
+  --color-brand-logo-stroke: var(--brand-logo-stroke);
+
+  --color-brand-panel-overlay-from: var(--brand-panel-overlay-from);
+  --color-brand-panel-overlay-via: var(--brand-panel-overlay-via);
+  --color-brand-panel-overlay-to: var(--brand-panel-overlay-to);
+  --color-brand-panel-primary: var(--brand-panel-primary);
+  --color-brand-panel-text-title: var(--brand-panel-text-title);
+  --color-brand-panel-text-body: var(--brand-panel-text-body);
+  --color-brand-panel-border: var(--brand-panel-border);
+  --color-brand-dot-inactive: var(--brand-dot-inactive);
+  --color-brand-banner-text-primary: var(--brand-banner-text-primary);
+  --color-brand-banner-text-secondary: var(--brand-banner-text-secondary);
+  --color-brand-banner-icon-bg: var(--brand-banner-icon-bg);
+  --color-brand-banner-icon-text: var(--brand-banner-icon-text);
+  --color-brand-banner-qr-bg: var(--brand-banner-qr-bg);
+  --color-brand-banner-qr-fg: var(--brand-banner-qr-fg);
+
+  --color-success-bg-tint: var(--success-bg-tint);
+  --color-success-text: var(--success-text);
+  --color-error-text: var(--error-text);
+
+  --color-solid-bg: var(--solid-bg);
+  --color-solid-bg-hover: var(--solid-bg-hover);
+  --color-solid-text-title: var(--solid-text-title);
+  --color-solid-text-body: var(--solid-text-body);
+  --color-solid-text-hover: var(--solid-text-hover);
+}
+
+@layer component {
+  .custom-input {
+    @apply w-full px-5 py-3 rounded-xl border border-brand-border bg-brand-card-bg-secondary
+        !text-brand-text-title placeholder:text-brand-text-body/30
+        focus:outline-none focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary
+        transition-all duration-300 font-sans tracking-wider text-base
+        disabled:opacity-60
+        disabled:cursor-not-allowed
+        disabled:bg-brand-card-hover
+        disabled:border-brand-border
+        disabled:text-brand-text-body
+        disabled:focus:ring-0
+        disabled:focus:border-brand-border;
+  }
+
+  .custom-button {
+    @apply relative grid place-items-center w-full py-4 rounded-2xl font-semibold text-sm transition-all duration-300
+        !bg-brand-btn-primary cursor-pointer
+        !text-brand-primary-text
+        hover:bg-brand-primary-hover hover:shadow-lg rounded-full 
+        active:scale-[0.98]
+        disabled:!cursor-not-allowed;
+  }
+
+  .custom-button.outline {
+    @apply !bg-transparent border-brand-border !text-brand-text-title;
+  }
+
+  .custom-button.tab {
+    @apply !bg-transparent border border-brand-border !text-brand-text-body py-[6px] px-[12px] shadow-none;
+  }
+
+  .custom-button.tab.active {
+    @apply !bg-solid-bg border-transparent !text-[#FFFDF7];
+  }
+
+  .custom-button:disabled {
+    @apply !text-brand-btn-text-disabled !bg-brand-btn-disabled cursor-not-allowed bg-brand-border/60 hover:bg-brand-border/60 hover:shadow-sm active:scale-100;
+  }
+
+  /* FOR PASSWORD STRENGTH */
+  .pill {
+    @apply px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5;
+  }
+
+  .pill.active {
+    @apply border-transparent bg-success-bg-tint text-success-text;
+  }
+
+  .pill.inactive {
+    @apply border border-brand-border text-brand-text-body;
+  }
+
+  .match-indicator {
+    @apply w-5 h-5 rounded-md flex items-center justify-center  transition-all duration-200;
+  }
+
+  .match-indicator.inactive {
+    @apply border border-brand-border text-[#A4A7AE];
+  }
+
+  .match-indicator.active {
+    @apply border-transparent bg-success-bg-tint text-success-text;
+  }
+
+  /****************************************
+  ** COMPONENT SELECTOR OVERRIDES **
+  *******************************************/
+
+  app-set-pin .ngx-otp-input-form .ngx-otp-input-box:nth-child(4)::before,
+  app-confirm-pin .ngx-otp-input-form .ngx-otp-input-box:nth-child(4)::before {
+    display: none;
+  }
+
+  app-set-pin .ngx-otp-input-form .ngx-otp-input-box:nth-child(4),
+  app-confirm-pin .ngx-otp-input-form .ngx-otp-input-box:nth-child(4) {
+    margin-left: 0 !important;
+  }
+
+  app-enter-otp-and-pin-modal .enter-otp .ngx-otp-input-box,
+  app-bank-details-otp-modal .ngx-otp-input-box {
+    @apply !w-[38px] !h-[42px] sm:!w-[38px] sm:!h-[42px] md:!w-[38px] md:!h-[42px] lg:!w-[38px] lg:!h-[42px] !text-base sm:!text-base md:!text-base lg:!text-base !rounded-lg;
+  }
+
+  app-enter-otp-and-pin-modal .enter-otp .ngx-otp-input-form,
+  app-bank-details-otp-modal .ngx-otp-input-form {
+    @apply !gap-1.5 sm:!gap-2;
+  }
+}
+
+
+/****************************************
+** DEPENDENCIES CUSTOM STYLES **
+*******************************************/
+
+.ngx-otp-input-box {
+  @apply !rounded-lg sm:!rounded-xl
+    !w-11 !h-11 sm:!w-12 sm:!h-12 md:!w-14 md:!h-14 lg:!w-16 lg:!h-16
+    !border !border-brand-border !bg-brand-card-bg-secondary
+    !text-brand-text-title !placeholder-brand-text-body/30
+    !transition-all !duration-300
+    !font-sans !font-bold !text-lg sm:!text-xl md:!text-2xl lg:!text-3xl !text-center
+    !caret-brand-primary
+    focus:!outline-none focus:!ring-2 focus:!ring-brand-primary/20 focus:!border-brand-primary;
+}
+
+.ngx-otp-input-active {
+  @apply !border-brand-primary !ring-2 !ring-brand-primary/20;
+}
+
+.ngx-otp-input-form {
+  @apply flex justify-center items-center gap-3;
+}
+
+.ngx-otp-input-form .ngx-otp-input-box:nth-child(4) {
+  position: relative;
+  /* Incase there is a new requirement to change the otp style, this is what should be uncommented - Joseph */
+  /* margin-left: 2rem; */
+}
+/* Incase there is a new requirement to add hyphens between the otp boxes, this is what should be uncommented - Joseph */
+/* .ngx-otp-input-form .ngx-otp-input-box:nth-child(4)::before {
+  content: '—';
+  position: absolute;
+  left: -1.5rem;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--brand-text-body);
+  font-size: 1.25rem;
+  pointer-events: none;
+  font-weight: bold;
+} */

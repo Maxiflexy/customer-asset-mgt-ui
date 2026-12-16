@@ -1,0 +1,182 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.plan-balance-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  background: var(--solid-bg);
+  border-radius: 16px;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+  }
+
+  &__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.6;
+    background: radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--brand-primary) 8%, transparent),
+      transparent 70%
+    );
+  }
+
+  &__main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;
+  }
+
+  &__label {
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.05em;
+    color: var(--solid-text-body);
+  }
+
+  &__value-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--solid-text-title);
+  }
+
+  &__change {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+
+    mat-icon {
+      width: 12px;
+      height: 12px;
+      font-size: var(--font-size-xs);
+    }
+  }
+
+  &__action {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__balance-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__balance-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--brand-text-body);
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--brand-text-title);
+    }
+
+    mat-icon {
+      width: 16px;
+      height: 16px;
+      font-size: var(--font-size-base);
+    }
+  }
+}
+
+.performance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  background: var(--solid-bg);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--solid-bg-hover);
+  }
+
+  &:hover &__chevron {
+    color: var(--brand-text-title);
+    transform: translateX(2px);
+  }
+
+  &__left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__label {
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.05em;
+    color: var(--solid-text-title);
+  }
+
+  &__change {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #10b981;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+  }
+
+  &__divider {
+    color: var(--solid-text-title);
+    font-weight: 700;
+  }
+
+  &__amount {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--solid-text-title);
+  }
+
+  &__chevron {
+    color: var(--solid-text-title) !important;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+}

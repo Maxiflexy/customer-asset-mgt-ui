@@ -1,0 +1,75 @@
+<app-back-button title="My Investments"></app-back-button>
+<div class="tabs mt-4 mb-6">
+  <app-custom-button
+    extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'active' ? 'active' : '' }}"
+    label="Active"
+    (clicked)="selectTab('active')"
+  ></app-custom-button>
+
+  <app-custom-button
+    extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'matured' ? 'active' : '' }}"
+    label="Matured"
+    (clicked)="selectTab('matured')"
+  ></app-custom-button>
+
+  <app-custom-button
+    extraClass="tab {{
+      tabService.getActiveTab(tabGroupId) === 'premature_closed' ? 'active' : ''
+    }}"
+    label="Premature Closed"
+    (clicked)="selectTab('premature_closed')"
+  ></app-custom-button>
+
+  <app-custom-button
+    extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'closed' ? 'active' : '' }}"
+    label="Closed"
+    (clicked)="selectTab('closed')"
+  ></app-custom-button>
+</div>
+
+@if (loadingData) {
+  <div class="investment-list--skeleton">
+    <div class="investment-list-skeleton__rows">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="investment-row--skeleton">
+          <div class="investment-row-skeleton__left">
+            <div class="skeleton-block investment-row-skeleton__icon"></div>
+            <div class="investment-row-skeleton__text">
+              <div class="skeleton-block investment-row-skeleton__name"></div>
+              <div class="skeleton-block investment-row-skeleton__category"></div>
+            </div>
+          </div>
+
+          <div class="investment-row-skeleton__right">
+            <div class="skeleton-block investment-row-skeleton__amount"></div>
+            <div class="skeleton-block investment-row-skeleton__rate"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="space-y-4">
+    @for (investment of investments() | paginate: paginator; track investment.id) {
+      <div>
+        <app-investment-list
+          [investment]="investment"
+          (rowSelected)="viewSingleInvestment($event.id)"
+        ></app-investment-list>
+      </div>
+    } @empty {
+      <app-no-content
+        [title]="'No ' + tabService.getActiveTab(tabGroupId) + ' investments yet'"
+        description="You don't have any investments in this tab yet."
+      ></app-no-content>
+    }
+  </div>
+
+  <app-pagination
+    [start]="start"
+    [end]="end"
+    [element]="element"
+    [total]="total"
+    (changePage)="pageChanged($event)"
+  ></app-pagination>
+}

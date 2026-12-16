@@ -1,0 +1,770 @@
+@use './partials/index';
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Manrope,
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: light dark;
+
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  font-family: 'Manrope', sans-serif;
+}
+
+// Angular Material overrides
+
+.mat-drawer-inner-container {
+  background: var(--brand-card-bg-secondary);
+}
+
+.app-header__profile-pill,
+.summary-card__insights-btn {
+  .mdc-button__label {
+    display: inherit;
+    gap: inherit;
+  }
+}
+
+.app-sidebar__theme-row,
+.profile-page__toggles {
+  .mdc-switch--selected .mdc-switch__track::after {
+    background-color: var(--success-text) !important;
+  }
+
+  /** white background on inactive slide toggle **/
+  .mdc-switch.mdc-switch--unselected:enabled .mdc-switch__handle::after,
+  .mdc-switch--selected:enabled .mdc-switch__handle::after {
+    background: #ffffff !important;
+  }
+
+  /** inactive background color **/
+  .mdc-switch--unselected .mdc-switch__track::before {
+    background-color: #dcdad6 !important;
+    border: 0px;
+  }
+
+  /** slide toggle height and width **/
+  .mat-mdc-slide-toggle .mdc-switch__track {
+    height: 24px;
+    width: 48px;
+    border-radius: 12px;
+  }
+
+  /** slide toggle icon **/
+  .mdc-switch__icon {
+    opacity: 0 !important;
+  }
+
+  /** slide toggle ripple **/
+  .mdc-switch__ripple {
+    display: none !important;
+  }
+
+  /** slide toggle handle **/
+  .mat-mdc-slide-toggle .mdc-switch__handle:has(.mdc-switch__icons) {
+    height: 20px !important;
+    width: 20px !important;
+  }
+}
+
+.mat-mdc-menu-panel {
+  background-color: var(--brand-card-bg-secondary) !important;
+}
+
+.mat-mdc-menu-item,
+.mat-mdc-menu-item:visited,
+.mat-mdc-menu-item:link {
+  color: var(--brand-text-title) !important;
+}
+
+.mat-mdc-dialog-surface {
+  background-color: transparent !important;
+}
+
+.custom-mat-select {
+  &.mat-mdc-select {
+    color: var(--brand-text-title) !important;
+  }
+
+  .mat-mdc-select-trigger {
+    height: 100%;
+  }
+
+  .mat-mdc-select-value,
+  .mat-mdc-select-value-text {
+    color: inherit !important;
+  }
+
+  .mat-mdc-select-arrow {
+    color: var(--brand-text-title) !important;
+    width: 24px;
+    height: 24px;
+  }
+
+  &:focus-within {
+    outline: none !important;
+  }
+
+  // Disabled state
+  &.mat-mdc-select-disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+
+    .mat-mdc-select-value,
+    .mat-mdc-select-value-text {
+      color: var(--brand-text-body) !important;
+    }
+
+    .mat-mdc-select-placeholder {
+      color: var(--brand-text-body) !important;
+    }
+
+    .mat-mdc-select-arrow {
+      color: var(--brand-text-body) !important;
+    }
+
+    .mat-mdc-select-trigger {
+      cursor: not-allowed !important;
+    }
+  }
+}
+
+.custom-select-panel {
+  background-color: var(--brand-card-bg-secondary) !important;
+  border: 1px solid var(--brand-border);
+  border-radius: 1rem;
+
+  .mat-mdc-option {
+    color: var(--brand-text-title) !important;
+
+    &.mdc-list-item--selected:not(.mat-mdc-option-multiple),
+    &.mat-mdc-option-active {
+      background-color: var(--brand-card-bg-primary) !important;
+      color: var(--brand-primary) !important;
+    }
+
+    .mdc-list-item__primary-text {
+      color: inherit !important;
+    }
+
+    &.mdc-list-item--disabled {
+      color: var(--brand-text-body) !important;
+      opacity: 0.5;
+      cursor: not-allowed !important;
+
+      .mdc-list-item__primary-text {
+        color: inherit !important;
+      }
+    }
+  }
+}
+.custom-mat-select {
+  &.mat-mdc-select {
+    color: var(--brand-text-title) !important;
+  }
+
+  .mat-mdc-select-trigger {
+    height: 100%;
+  }
+
+  .mat-mdc-select-value,
+  .mat-mdc-select-value-text {
+    color: inherit !important;
+  }
+
+  .mat-mdc-select-arrow {
+    color: var(--brand-text-title) !important;
+    width: 24px;
+    height: 24px;
+  }
+
+  &:focus-within {
+    outline: none !important;
+  }
+
+  // Disabled state
+  &.mat-mdc-select-disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+
+    .mat-mdc-select-value,
+    .mat-mdc-select-value-text {
+      color: var(--brand-text-body) !important;
+    }
+
+    .mat-mdc-select-placeholder {
+      color: var(--brand-text-body) !important;
+    }
+
+    .mat-mdc-select-arrow {
+      color: var(--brand-text-body) !important;
+    }
+
+    .mat-mdc-select-trigger {
+      cursor: not-allowed !important;
+    }
+  }
+}
+
+.custom-select-panel {
+  background-color: var(--brand-card-bg-secondary) !important;
+  border: 1px solid var(--brand-border);
+  border-radius: 1rem;
+
+  .mat-mdc-option {
+    color: var(--brand-text-title) !important;
+
+    &.mdc-list-item--selected:not(.mat-mdc-option-multiple),
+    &.mat-mdc-option-active {
+      background-color: var(--brand-card-bg-primary) !important;
+      color: var(--brand-primary) !important;
+    }
+
+    .mdc-list-item__primary-text {
+      color: inherit !important;
+    }
+
+    &.mdc-list-item--disabled {
+      color: var(--brand-text-body) !important;
+      opacity: 0.5;
+      cursor: not-allowed !important;
+
+      .mdc-list-item__primary-text {
+        color: inherit !important;
+      }
+    }
+  }
+}
+
+.mat-mdc-autocomplete-panel {
+  background-color: var(--brand-card-bg-secondary) !important;
+  border: 1px solid var(--brand-border);
+  border-radius: 1rem;
+  overflow: hidden;
+
+  .mat-mdc-option,
+  .mdc-list-item__primary-text {
+    color: var(--brand-text-title) !important;
+  }
+
+  .mat-mdc-option.mdc-list-item--selected .mdc-list-item__primary-text,
+  .mat-mdc-option.mat-mdc-option-active .mdc-list-item__primary-text {
+    color: var(--brand-primary) !important;
+  }
+
+  .mat-mdc-option.mdc-list-item--selected,
+  .mat-mdc-option.mat-mdc-option-active {
+    background-color: var(--brand-card-bg-primary) !important;
+  }
+
+  .mat-mdc-option:hover:not(.mdc-list-item--disabled) {
+    background-color: var(--brand-card-bg-primary) !important;
+  }
+
+  .mat-mdc-option.mdc-list-item--disabled {
+    color: var(--brand-text-body) !important;
+    opacity: 0.5;
+    cursor: not-allowed !important;
+
+    .mdc-list-item__primary-text {
+      color: inherit !important;
+    }
+  }
+}
+
+.mat-mdc-option .mat-pseudo-checkbox {
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--brand-primary) !important;
+}
+
+.mat-mdc-radio-button {
+  &.mat-accent,
+  &.mat-primary {
+    .mdc-radio__outer-circle {
+      border-color: var(--brand-border, #d1d5db) !important;
+    }
+
+    .mdc-radio__inner-circle {
+      border-color: var(--brand-primary) !important;
+    }
+
+    // Checked state — driven off the native input, not the host class
+    .mdc-radio__native-control:checked + .mdc-radio__background {
+      .mdc-radio__outer-circle {
+        border-color: var(--brand-primary) !important;
+      }
+
+      .mdc-radio__inner-circle {
+        border-color: var(--brand-primary) !important;
+      }
+    }
+
+    .mdc-radio__ripple,
+    .mat-ripple-element {
+      background-color: var(--brand-primary) !important;
+    }
+
+    .mdc-radio__native-control:not(:checked):not([disabled])
+      + .mdc-radio__background:hover
+      .mdc-radio__outer-circle {
+      border-color: var(--brand-primary) !important;
+    }
+  }
+
+  .mdc-form-field {
+    color: var(--brand-text-title) !important;
+  }
+
+  .mdc-label {
+    color: inherit !important;
+  }
+
+  .mdc-radio__native-control:enabled:checked + .mdc-radio__background > .mdc-radio__inner-circle {
+    background-color: var(--brand-primary) !important;
+  }
+
+  &.mat-mdc-radio-disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+
+    .mdc-radio__native-control:checked + .mdc-radio__background {
+      .mdc-radio__outer-circle,
+      .mdc-radio__inner-circle {
+        border-color: var(--brand-text-body) !important;
+        background-color: var(--brand-primary) !important;
+      }
+    }
+
+    .mdc-radio__outer-circle {
+      border-color: var(--brand-text-body) !important;
+    }
+
+    .mdc-form-field,
+    .mdc-label {
+      color: var(--brand-text-body) !important;
+      cursor: not-allowed !important;
+    }
+  }
+}
+
+// Trigger / input state
+.custom-date-input {
+  &.mat-mdc-input-element {
+    color: var(--brand-text-title) !important;
+  }
+
+  &::placeholder {
+    color: var(--brand-text-body) !important;
+  }
+
+  &:disabled {
+    color: var(--brand-text-body) !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+
+    &::placeholder {
+      color: var(--brand-text-body) !important;
+    }
+  }
+}
+
+// Calendar toggle icon (the little calendar button)
+.custom-date-toggle {
+  .mat-mdc-icon-button {
+    color: var(--brand-text-title) !important;
+  }
+
+  &.mat-datepicker-toggle-active .mat-mdc-icon-button {
+    color: var(--brand-text-body) !important;
+  }
+
+  .mat-mdc-button-persistent-ripple,
+  .mat-ripple-element {
+    // background-color: var(--brand-primary) !important;
+  }
+
+  &[disabled] .mat-mdc-icon-button,
+  .mat-mdc-icon-button:disabled {
+    color: var(--brand-text-body) !important;
+    opacity: 0.6;
+  }
+}
+
+// The calendar panel — rendered in the CDK overlay, so this needs to be
+// either global (styles.scss) or the component needs ViewEncapsulation.None,
+// same as .custom-select-panel from before.
+.custom-date-panel {
+  background-color: var(--brand-card-bg-secondary) !important;
+  border: 1px solid var(--brand-border);
+  border-radius: 1rem;
+  overflow: hidden;
+
+  .mat-calendar {
+    background-color: var(--brand-card-bg-secondary) !important;
+  }
+
+  // Header: month/year label + prev/next arrows
+  .mat-calendar-header {
+    color: var(--brand-text-title) !important;
+  }
+
+  .mat-calendar-arrow {
+    border-top-color: var(--brand-text-title) !important;
+    fill: var(--brand-text-title);
+    width: 10px !important;
+    height: 5px !important;
+  }
+
+  .mat-calendar-period-button,
+  .mat-calendar-previous-button,
+  .mat-calendar-next-button {
+    color: var(--brand-text-title) !important;
+  }
+
+  // Day-of-week labels
+  .mat-calendar-table-header {
+    color: var(--brand-text-body) !important;
+  }
+
+  // Regular day cells
+  .mat-calendar-body-cell-content,
+  .mat-calendar-table-header th,
+  .mat-calendar-body-label {
+    color: var(--brand-text-title) !important;
+  }
+
+  // Today marker
+  .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border-color: var(--brand-primary) !important;
+  }
+
+  // Selected date
+  .mat-calendar-body-selected {
+    background-color: var(--brand-primary) !important;
+    color: #1a1a1a !important; // adjust if brand-primary needs a specific contrast text color
+  }
+
+  // Hover / focus preview ring on a cell
+  .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover
+    > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+    background-color: var(--brand-card-bg-primary) !important;
+  }
+
+  // Disabled dates (e.g. min/max bounds)
+  .mat-calendar-body-disabled > .mat-calendar-body-cell-content {
+    color: var(--brand-text-body) !important;
+    opacity: 0.4;
+  }
+
+  // Range/in-range styling, if you use a date range picker
+  .mat-calendar-body-in-range::before {
+    background-color: color-mix(in srgb, var(--brand-primary) 20%, transparent) !important;
+  }
+}
+
+.mat-mdc-checkbox {
+  // Unchecked box outline
+  .mdc-checkbox__background {
+    border-color: var(--brand-border, #d1d5db) !important;
+  }
+
+  // Checked / indeterminate state — driven off the native input, same pattern as the radio fix
+  .mdc-checkbox__native-control:checked ~ .mdc-checkbox__background,
+  .mdc-checkbox__native-control:indeterminate ~ .mdc-checkbox__background {
+    background-color: #f4be52 !important;
+    border-color: #f4be52 !important;
+  }
+
+  // Checkmark / dash icon color (drawn on top of the filled background)
+  .mdc-checkbox__checkmark {
+    color: #1a1a1a !important; // adjust to your text-on-primary token if one exists
+  }
+
+  .mdc-checkbox__checkmark-path {
+    stroke: #1a1a1a !important;
+  }
+
+  .mdc-checkbox__mixedmark {
+    background-color: #1a1a1a !important;
+  }
+
+  // Ripple / focus halo
+  .mdc-checkbox__ripple,
+  .mat-ripple-element {
+    background-color: #f4be52 !important;
+  }
+
+  .mdc-checkbox__native-control:not(:checked):not([disabled]) ~ .mdc-checkbox__background:hover {
+    border-color: #f4be52 !important;
+  }
+
+  // Label text
+  .mdc-form-field {
+    color: var(--brand-text-title) !important;
+  }
+
+  .mdc-label {
+    color: inherit !important;
+  }
+
+  // Disabled state
+  &.mat-mdc-checkbox-disabled {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+
+    .mdc-checkbox__background {
+      border-color: var(--brand-text-body) !important;
+    }
+
+    .mdc-checkbox__native-control:checked ~ .mdc-checkbox__background,
+    .mdc-checkbox__native-control:indeterminate ~ .mdc-checkbox__background {
+      background-color: var(--brand-text-body) !important;
+      border-color: var(--brand-text-body) !important;
+    }
+
+    .mdc-form-field,
+    .mdc-label {
+      color: var(--brand-text-body) !important;
+      cursor: not-allowed !important;
+    }
+  }
+}
+
+// Custom MatSnackBar Container Overrides
+.mat-mdc-snack-bar-container {
+  &.success,
+  &.success-snackbar {
+    --mdc-snackbar-container-color: var(--snackbar-success-bg);
+  }
+
+  &.error,
+  &.error-snackbar {
+    --mdc-snackbar-container-color: var(--snackbar-error-bg);
+  }
+
+  .mdc-snackbar__surface {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+  }
+
+  .mat-mdc-snack-bar-label {
+    padding: 0 !important;
+    width: 100%;
+  }
+}
+
+.mat-expansion-panel-header {
+  padding: 20px 24px !important;
+  height: auto !important;
+}
+
+.mat-expansion-panel-header-title {
+  color: var(--brand-text-body) !important;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  font-size: var(--font-size-base) !important;
+}
+
+.mat-expanded .mat-expansion-panel-header-title {
+  color: var(--brand-text-body);
+}
+
+.mat-expansion-panel-body {
+  padding: 10px 0 !important;
+}
+
+/**
+ Pagination — ngx-pagination global overrides
+**/
+.ngx-pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0;
+  }
+
+  a,
+  button,
+  .current {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  a,
+  button {
+    color: var(--brand-text-body) !important;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px !important;
+
+    &:hover {
+      background: transparent !important;
+      color: var(--brand-text-title);
+      border-color: var(--brand-btn-primary);
+    }
+  }
+
+  .current {
+    background: var(--brand-primary) !important;
+    border-color: var(--brand-primary);
+    color: var(--brand-banner-icon-text) !important;
+  }
+
+  .disabled {
+    color: var(--brand-text-body);
+    opacity: 0.4;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+
+  .pagination-previous,
+  .pagination-next {
+    a,
+    &.disabled {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1px solid var(--brand-border);
+      font-size: 0;
+    }
+
+    a:hover {
+      background: var(--brand-btn-primary);
+      border-color: var(--brand-btn-primary);
+    }
+  }
+
+  .pagination-previous a::before,
+  .pagination-previous.disabled::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateX(1px);
+    display: inline-block;
+  }
+
+  .pagination-next a::before,
+  .pagination-next.disabled::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-top: 2px solid currentColor;
+    transform: rotate(45deg) translateX(-1px);
+    display: inline-block;
+  }
+}
+
+.mat-mdc-menu-panel {
+  --mat-menu-container-color: var(--brand-card-bg-primary);
+  --mat-menu-container-shape: 1rem;
+
+  border: 1px solid var(--brand-border) !important;
+  box-shadow: none !important;
+}
+
+.app-header__profile-pill .mdc-button__label {
+  display: flex;
+  align-items: center;
+}
+
+// ── Analytics date-range-picker dialog ────────────────────────────────────────
+
+.cdk-overlay-pane.analytics-dialog {
+  .mat-mdc-dialog-container {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .mat-mdc-dialog-surface {
+    padding: 0 !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+}
+
+
+.status {
+  padding: 2px 6px;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 12px !important;
+
+  span {
+    height: 6px;
+    width: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 3px;
+    margin-bottom: 2px;
+  }
+}
+
+.success {
+  background-color: rgba(21, 128, 61, 0.1);
+  display: inline-block;
+  color: #1aa551;
+  span {
+    background-color: #1aa551;
+  }
+}
+
+.pending {
+  background-color: rgba(232, 171, 56, 0.08);
+  display: inline-block;
+  color: var(--brand-primary);
+  span {
+    background-color: var(--brand-primary);
+  }
+}
+
+.fail {
+  background-color: rgba(220, 38, 38, 0.1);
+  display: inline-block;
+  color: var(--error-text);
+  span {
+    background-color: var(--error-text);
+  }
+}

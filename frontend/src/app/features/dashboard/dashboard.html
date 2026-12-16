@@ -1,0 +1,128 @@
+<div class="dashboard">
+  <!-- Heading -->
+  @if (kycStore.loading() || (!profileStore.user() && !profileStore.error())) {
+    <app-kyc-status-card [loading]="true"></app-kyc-status-card>
+  } @else if (showKycCard()) {
+    <app-kyc-status-card
+      [kycData]="{ kycStatus: kycStore.kycStatus(), nextStep: kycStore.nextKycStep() }"
+      [profileCompletionPercentage]="profileStore.user()?.profileCompletionPercentage ?? 0"
+    ></app-kyc-status-card>
+  }
+  <!-- Toolbar -->
+  <div class="dashboard__toolbar">
+    <!-- Balance visibility toggle -->
+    <button class="balance-visibility-btn ms-auto" (click)="toggleBalanceVisibility()">
+      <span>{{ balanceHidden() ? 'Show my balances' : 'Hide my balances' }}</span>
+      <mat-icon>{{ balanceHidden() ? 'visibility' : 'visibility_off' }}</mat-icon>
+    </button>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="dashboard__summary-grid">
+    <app-dashboard-summary-card
+      label="Account Balance"
+      [totalValue]="accountBalance()"
+      [currencyCode]="selectedCurrency().code"
+      [hidden]="balanceHidden()"
+    ></app-dashboard-summary-card>
+
+    <app-dashboard-summary-card
+      label="Portfolio"
+      [totalValue]="portfolioValue()"
+      [currencyCode]="selectedCurrency().code"
+      [hidden]="balanceHidden()"
+    ></app-dashboard-summary-card>
+  </div>
+
+  <!-- Campaign banner -->
+  @if (campaignStore.loading() || campaignBanners().length > 0) {
+    <div class="dashboard__banner">
+      <app-campaign-carousel
+        [campaigns]="campaignBanners()"
+        [loading]="campaignStore.loading()"
+      ></app-campaign-carousel>
+    </div>
+  }
+
+  <!-- Main two-column area -->
+  <div class="dashboard__grid">
+    <div class="dashboard__main">
+      <!-- Your Investments -->
+      <section class="dashboard__section">
+        <app-section-header
+          title="Your Investments"
+          seeAllText="See all investments"
+          (clickSeeAll)="viewAllInvestments()"
+        ></app-section-header>
+
+        <div class="dashboard__rail rail">
+          <app-dashboard-investment-card
+            [newInvestment]="true"
+            (cardClick)="startNewInvestment()"
+          ></app-dashboard-investment-card>
+
+          @if (portfolioStore.loading()) {
+            @for (i of [1, 2, 3, 4, 5]; track i) {
+              <div class="investment-card investment-card--skeleton">
+                <div class="skeleton-block investment-card-skeleton__dot"></div>
+                <div class="skeleton-block investment-card-skeleton__img"></div>
+                <div class="skeleton-block investment-card-skeleton__label"></div>
+                <div class="skeleton-block investment-card-skeleton__amount"></div>
+              </div>
+            }
+          } @else {
+            @for (investment of investments(); track investment.id) {
+              <!-- only active investments are returned here, hence the "active" status -->
+              <app-dashboard-investment-card
+                [name]="investment.name"
+                [img]="investment.img"
+                [amount]="investment.amount"
+                [currencyCode]="selectedCurrency().code"
+                status="active"
+                [hidden]="balanceHidden()"
+                (cardClick)="viewSingleInvestment(investment.id)"
+              ></app-dashboard-investment-card>
+            }
+          }
+        </div>
+      </section>
+
+      <!-- Suggestions for you -->
+      <section class="dashboard__section">
+        <app-section-header
+          title="Suggestions for you"
+          seeAllText="See all products"
+          (clickSeeAll)="viewAllProducts()"
+        ></app-section-header>
+
+        <div class="dashboard__rail rail">
+          @if (portfolioStore.loading()) {
+            @for (i of [1, 2, 3, 4, 5]; track i) {
+              <div class="product-card product-card--skeleton">
+                <div class="skeleton-block product-card-skeleton__img"></div>
+                <div class="skeleton-block product-card-skeleton__title"></div>
+                <div class="skeleton-block product-card-skeleton__badge"></div>
+              </div>
+            }
+          } @else {
+            @for (product of suggestedProducts(); track product.id) {
+              <app-product-card
+                [title]="product.title"
+                [img]="product.img"
+                [risk]="product.risk"
+                (cardSelected)="viewProduct(product.id)"
+              ></app-product-card>
+            } @empty {
+              <p class="dashboard__empty">No products available at the moment</p>
+            }
+          }
+        </div>
+      </section>
+    </div>
+
+    <!-- Schedule panel -->
+    <!-- <aside class="dashboard__aside">
+      <app-schedule-panel></app-schedule-panel>
+    </aside> -->
+  </div>
+</div>

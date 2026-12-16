@@ -1,0 +1,300 @@
+<form class="space-y-8 pt-1" (submit)="$event.preventDefault(); onSubmit()">
+  <div class="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 gap-4 space-y-2">
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Occupation"
+          placeholder="Enter occupation"
+          [formField]="employmentInfoForm.occupation"
+        ></app-custom-input>
+      </div>
+      @if (employmentInfoForm.occupation().touched() && employmentInfoForm.occupation().invalid()) {
+        @for (error of employmentInfoForm.occupation().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Employment status"
+          type="select"
+          placeholder="Select option"
+          [options]="employmentStatuses"
+          [formField]="employmentInfoForm.employmentStatus"
+        ></app-custom-input>
+      </div>
+      @if (
+        employmentInfoForm.employmentStatus().touched() &&
+        employmentInfoForm.employmentStatus().invalid()
+      ) {
+        @for (error of employmentInfoForm.employmentStatus().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    @if (employmentInfoForm.employmentStatus().value() === 'FULL_TIME') {
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Company name"
+            placeholder="eg. Blackcod Tech Ltd"
+            [formField]="employmentInfoForm.companyName"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.companyName().touched() && employmentInfoForm.companyName().invalid()
+        ) {
+          @for (error of employmentInfoForm.companyName().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Company address"
+            placeholder="Enter address"
+            [formField]="employmentInfoForm.companyAddress"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.companyAddress().touched() &&
+          employmentInfoForm.companyAddress().invalid()
+        ) {
+          @for (error of employmentInfoForm.companyAddress().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Annual income"
+            type="select"
+            placeholder="Select option"
+            [options]="annualIncomeOptions"
+            [formField]="employmentInfoForm.annualIncome"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.annualIncome().touched() && employmentInfoForm.annualIncome().invalid()
+        ) {
+          @for (error of employmentInfoForm.annualIncome().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Source of investment funds"
+            type="select"
+            placeholder="Select option"
+            [options]="sourceOfFundsOptions"
+            [formField]="employmentInfoForm.sourceOfInvestmentFunds"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.sourceOfInvestmentFunds().touched() &&
+          employmentInfoForm.sourceOfInvestmentFunds().invalid()
+        ) {
+          @for (error of employmentInfoForm.sourceOfInvestmentFunds().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    @if (employmentInfoForm.employmentStatus().value() === 'SELF_EMPLOYED') {
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Business name"
+            placeholder="eg. CampHQ"
+            [formField]="employmentInfoForm.businessName"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.businessName().touched() && employmentInfoForm.businessName().invalid()
+        ) {
+          @for (error of employmentInfoForm.businessName().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Business address"
+            placeholder="Enter address"
+            [formField]="employmentInfoForm.companyAddress"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.companyAddress().touched() &&
+          employmentInfoForm.companyAddress().invalid()
+        ) {
+          @for (error of employmentInfoForm.companyAddress().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Annual turnover"
+            type="select"
+            placeholder="Select option"
+            [options]="annualIncomeOptions"
+            [formField]="employmentInfoForm.annualTurnover"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.annualTurnover().touched() &&
+          employmentInfoForm.annualTurnover().invalid()
+        ) {
+          @for (error of employmentInfoForm.annualTurnover().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Nature of business"
+            placeholder="eg: Retail"
+            [formField]="employmentInfoForm.natureOfBusiness"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.natureOfBusiness().touched() &&
+          employmentInfoForm.natureOfBusiness().invalid()
+        ) {
+          @for (error of employmentInfoForm.natureOfBusiness().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Business RC number"
+            placeholder="eg. 01391301301"
+            [formField]="employmentInfoForm.businessRcNumber"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.businessRcNumber().touched() &&
+          employmentInfoForm.businessRcNumber().invalid()
+        ) {
+          @for (error of employmentInfoForm.businessRcNumber().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Source of investment funds"
+            type="select"
+            placeholder="Select option"
+            [options]="sourceOfFundsOptions"
+            [formField]="employmentInfoForm.sourceOfInvestmentFunds"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.sourceOfInvestmentFunds().touched() &&
+          employmentInfoForm.sourceOfInvestmentFunds().invalid()
+        ) {
+          @for (error of employmentInfoForm.sourceOfInvestmentFunds().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    @if (employmentInfoForm.employmentStatus().value() === 'RETIRED') {
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Last place of employment"
+            placeholder="eg: Lagos Business School"
+            [formField]="employmentInfoForm.lastPlaceOfEmployment"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.lastPlaceOfEmployment().touched() &&
+          employmentInfoForm.lastPlaceOfEmployment().invalid()
+        ) {
+          @for (error of employmentInfoForm.lastPlaceOfEmployment().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Designation"
+            placeholder="eg: Director"
+            [formField]="employmentInfoForm.designation"
+          ></app-custom-input>
+        </div>
+        @if (
+          employmentInfoForm.designation().touched() && employmentInfoForm.designation().invalid()
+        ) {
+          @for (error of employmentInfoForm.designation().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <app-custom-button
+      (clicked)="onSubmit()"
+      [loading]="employmentInfoForm().submitting()"
+      loadingLabel="Please wait..."
+    ></app-custom-button>
+  </div>
+</form>

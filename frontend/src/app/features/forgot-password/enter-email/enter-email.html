@@ -1,0 +1,49 @@
+<main class="flex-grow flex flex-col justify-center transition-content">
+  <div class="space-y-8">
+    <div class="space-y-3">
+      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+        Forgot password
+      </h1>
+      <p class="text-sm text-brand-text-body leading-relaxed">
+        Enter your email address below to reset your password.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <form>
+        <div class="space-y-8">
+          <div class="col-span-2 space-y-2">
+            <div>
+              <app-custom-input
+                label="Email Address"
+                [icon]="true"
+                type="email"
+                [formField]="emailForm"
+              >
+                <mat-icon
+                  svgIcon="mail"
+                  class="!w-[16px] !h-[13px] !text-brand-text-body"
+                ></mat-icon>
+              </app-custom-input>
+            </div>
+
+            @if (emailForm().touched() && emailForm().invalid()) {
+              @for (error of emailForm().errors(); track error) {
+                <div>
+                  <mat-error class="text-error-text">{{ error.message }}</mat-error>
+                </div>
+              }
+            }
+          </div>
+
+          <div>
+            <app-custom-button
+              (clicked)="onSubmit()"
+              [loading]="store.loading()"
+            ></app-custom-button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>

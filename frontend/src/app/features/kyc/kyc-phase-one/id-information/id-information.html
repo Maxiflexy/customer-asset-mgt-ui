@@ -1,0 +1,77 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-brand-text-title leading-tight">
+      ID information
+    </h1>
+    <p class="text-base text-brand-text-body leading-relaxed">
+      Please upload your ID below to complete your profile
+    </p>
+  </div>
+
+  <form class="space-y-8 pt-1">
+    <div class="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 gap-4 space-y-2">
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Means of Identification"
+            placeholder="Select option"
+            type="select"
+            [options]="identificationTypes"
+            [formField]="idForm.meansOfIdentification"
+          ></app-custom-input>
+        </div>
+        @if (idForm.meansOfIdentification().touched() && idForm.meansOfIdentification().invalid()) {
+          @for (error of idForm.meansOfIdentification().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="ID number"
+            placeholder="Enter ID number"
+            [formField]="idForm.idNumber"
+          ></app-custom-input>
+        </div>
+        @if (idForm.idNumber().touched() && idForm.idNumber().invalid()) {
+          @for (error of idForm.idNumber().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-file-input
+            [uploadHandler]="fileService.uploadFile"
+            convertTo="formData"
+            [uploadOptions]="uploadOptions"
+            (fileRemovedEvent)="onFileRemoved()"
+            (uploadOutput)="onUpload($event)"
+          ></app-custom-file-input>
+        </div>
+        @if (
+          idForm.meansOfIdentificationFileId().touched() &&
+          idForm.meansOfIdentificationFileId().invalid()
+        ) {
+          @for (error of idForm.meansOfIdentificationFileId().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    </div>
+    <div>
+      <app-custom-button
+        (clicked)="onSubmit()"
+        [loading]="idForm().submitting()"
+        loadingLabel="Please wait..."
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

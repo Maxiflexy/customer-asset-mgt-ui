@@ -1,0 +1,22 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1
+      class="text-3xl lg:text-4xl font-bold font-sans tracking-tight text-brand-text-title leading-tight"
+    >
+      Verify email address
+    </h1>
+    <p class="text-sm text-brand-text-body font-sans leading-relaxed">
+      We’ve sent a code to the first email address you provided man*****@email.com.
+    </p>
+  </div>
+
+  <form class="space-y-8">
+    <div>
+      <app-custom-otp></app-custom-otp>
+    </div>
+
+    <div>
+      <app-custom-button (clicked)="goToCreatePassword()"></app-custom-button>
+    </div>
+  </form>
+</div>

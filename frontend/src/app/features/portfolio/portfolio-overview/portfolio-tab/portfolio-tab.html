@@ -1,0 +1,106 @@
+<div class="portfolio-page__toolbar">
+  <!-- Balance visibility toggle -->
+  <div class="portfolio-page__balance-row">
+    <button class="balance-visibility-btn" (click)="toggleBalanceVisibility()">
+      <span>{{ balanceHidden ? 'Show my balance' : 'Hide my balances' }}</span>
+      <mat-icon>{{ balanceHidden ? 'visibility' : 'visibility_off' }}</mat-icon>
+    </button>
+  </div>
+</div>
+
+<!-- Summary cards -->
+<div class="portfolio-page__summary-grid">
+  @for (card of summaryCards(); track card.title) {
+    <app-portfolio-summary-card
+      [title]="card.title"
+      [totalValue]="card.totalValue"
+      [changePercent]="card.changePercent"
+      [currencyCode]="getSummaryCurrencyCode($index)"
+      [hidden]="balanceHidden"
+      [showInsightsLink]="card.showInsightsLink"
+      [badgeInHeader]="card.badgeInHeader"
+    ></app-portfolio-summary-card>
+  }
+</div>
+
+<!-- Asset allocation + your investments -->
+<div class="portfolio-page__grid">
+  <div class="portfolio-page__grid-col portfolio-page__grid-col--allocation">
+    <app-asset-allocation-card
+      [slices]="allocation()"
+      [activeInvestmentCount]="store.summary()?.activeInvestmentCount ?? 0"
+    ></app-asset-allocation-card>
+  </div>
+  <div class="portfolio-page__grid-col portfolio-page__grid-col--investments">
+    <app-section-header
+      title="Your investments"
+      seeAllText="See all"
+      (clickSeeAll)="viewAllInvestments()"
+    ></app-section-header>
+
+    <div class="tabs">
+      <app-custom-button
+        extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'active' ? 'active' : '' }}"
+        label="Active"
+        (clicked)="selectTab('active')"
+      ></app-custom-button>
+
+      <app-custom-button
+        extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'matured' ? 'active' : '' }}"
+        label="Matured"
+        (clicked)="selectTab('matured')"
+      ></app-custom-button>
+
+      <app-custom-button
+        extraClass="tab {{
+          tabService.getActiveTab(tabGroupId) === 'premature_closed' ? 'active' : ''
+        }}"
+        label="Premature Closed"
+        (clicked)="selectTab('premature_closed')"
+      ></app-custom-button>
+
+      <app-custom-button
+        extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'closed' ? 'active' : '' }}"
+        label="Closed"
+        (clicked)="selectTab('closed')"
+      ></app-custom-button>
+    </div>
+
+    @if (store.loading()) {
+      <div class="investment-list--skeleton">
+        <div class="investment-list-skeleton__rows">
+          @for (i of [1, 2, 3]; track i) {
+            <div class="investment-row--skeleton">
+              <div class="investment-row-skeleton__left">
+                <div class="skeleton-block investment-row-skeleton__icon"></div>
+                <div class="investment-row-skeleton__text">
+                  <div class="skeleton-block investment-row-skeleton__name"></div>
+                  <div class="skeleton-block investment-row-skeleton__category"></div>
+                </div>
+              </div>
+
+              <div class="investment-row-skeleton__right">
+                <div class="skeleton-block investment-row-skeleton__amount"></div>
+                <div class="skeleton-block investment-row-skeleton__rate"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      @for (investment of investments(); track investment.id) {
+        <app-investment-list
+          [investment]="investment"
+          [hidden]="balanceHidden"
+          [currencyCode]="getCurrencyCode()"
+          (rowSelected)="viewSingleInvestment($event.id)"
+        ></app-investment-list>
+      } @empty {
+        <app-no-content
+          [title]="'No ' + tabService.getActiveTab(tabGroupId) + ' investments yet'"
+          description="You don't have any investments in this tab yet."
+        ></app-no-content>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,164 @@
+<div class="analytics-home">
+  <!-- Period filters -->
+  <div class="analytics-home__filters">
+    <button
+      class="filter-btn"
+      [class.filter-btn--active]="selectedPeriod() === '3m'"
+      (click)="setPeriod('3m')"
+    >
+      Last 3 months
+    </button>
+    <button
+      class="filter-btn"
+      [class.filter-btn--active]="selectedPeriod() === '6m'"
+      (click)="setPeriod('6m')"
+    >
+      Last 6 months
+    </button>
+    <button
+      class="filter-btn"
+      [class.filter-btn--active]="selectedPeriod() === '1y'"
+      (click)="setPeriod('1y')"
+    >
+      Last 1 year
+    </button>
+    <button
+      class="filter-btn"
+      [class.filter-btn--active]="selectedPeriod() === 'custom'"
+      (click)="setPeriod('custom')"
+    >
+      Custom range
+    </button>
+  </div>
+
+  <!-- KPI tiles -->
+  <div class="analytics-home__kpi-grid">
+    @if (loading()) {
+      <div class="kpi-tile kpi-tile--loading">
+        <div class="skeleton skeleton--sm"></div>
+        <div class="skeleton skeleton--lg"></div>
+      </div>
+      <div class="kpi-tile kpi-tile--loading">
+        <div class="skeleton skeleton--sm"></div>
+        <div class="skeleton skeleton--lg"></div>
+      </div>
+    } @else {
+      <div class="kpi-tile">
+        <div class="kpi-tile__header">
+          <span class="kpi-tile__label">Purchases</span>
+          <span
+            class="kpi-change"
+            [class.positive]="claimsChange() >= 0"
+            [class.negative]="claimsChange() < 0"
+          >
+            <mat-icon>{{ claimsChange() >= 0 ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+            {{ claimsChange() | number: '1.1-1' }}%
+          </span>
+        </div>
+        <h2 class="kpi-tile__value">{{ totalClaims() | money }}</h2>
+      </div>
+
+      <div class="kpi-tile">
+        <div class="kpi-tile__header">
+          <span class="kpi-tile__label">Liquidation</span>
+          <span
+            class="kpi-change"
+            [class.positive]="paymentsChange() >= 0"
+            [class.negative]="paymentsChange() < 0"
+          >
+            <mat-icon>{{ paymentsChange() >= 0 ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+            {{ paymentsChange() | number: '1.1-1' }}%
+          </span>
+        </div>
+        <h2 class="kpi-tile__value">{{ totalPayments() | money }}</h2>
+      </div>
+    }
+  </div>
+
+  <!-- Charts grid -->
+  <div class="analytics-home__chart-grid">
+    <!-- Performance line chart -->
+    <div class="chart-card">
+      <div class="chart-card__header">
+        <span class="chart-card__title">Performance</span>
+        <div class="chart-legend">
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--claims"></span>Purchases
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--payments"></span>Liquidation
+          </span>
+        </div>
+      </div>
+
+      @if (loading()) {
+        <div class="chart-skeleton"></div>
+      } @else if (performanceChartConfig()) {
+        <div class="chart-card__canvas-wrap">
+          <app-chart [config]="performanceChartConfig()!" />
+        </div>
+      }
+    </div>
+
+    <!-- Monthly breakdown -->
+    <div class="chart-card">
+      <div class="chart-card__header">
+        <span class="chart-card__title">Monthly breakdown</span>
+        <div class="chart-legend">
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--claims"></span>Purchases
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot legend-dot--payments"></span>Liquidation
+          </span>
+        </div>
+      </div>
+
+      <div class="breakdown-list">
+        @if (loading()) {
+          @for (i of [1, 2, 3]; track i) {
+            <div class="breakdown-row breakdown-row--loading">
+              <div class="skeleton" style="width: 80px; height: 12px; border-radius: 4px"></div>
+              <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+                <div class="skeleton" style="width: 100px; height: 12px; border-radius: 4px"></div>
+                <div class="skeleton" style="width: 80px; height: 10px; border-radius: 4px"></div>
+              </div>
+            </div>
+          }
+        } @else {
+          @for (item of monthlyBreakdownItems(); track $index) {
+            <div class="breakdown-row">
+              <span class="breakdown-row__label">{{ item.period }}</span>
+              <div class="breakdown-row__values">
+                <span class="breakdown-row__claims">{{ item.claims | money }}</span>
+                <span class="breakdown-row__payments">{{ item.payments | money }}</span>
+              </div>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="monthly-pagination">
+        <span class="page-indicator">
+          {{ formatPageIndicator(monthlyBreakdownPage(), monthlyBreakdownPages()) }}
+        </span>
+        <div class="pagination-btns">
+          <button
+            class="page-btn"
+            [disabled]="monthlyBreakdownPage() === 0"
+            (click)="prevMonthlyPage()"
+          >
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+          <button
+            class="page-btn"
+            [disabled]="monthlyBreakdownPage() >= monthlyBreakdownPages() - 1"
+            (click)="nextMonthlyPage()"
+          >
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

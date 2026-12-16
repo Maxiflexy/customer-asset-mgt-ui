@@ -1,0 +1,15 @@
+export enum StorageKeys {
+  REFERENCE = 'ezs-de',
+  MASKED_EMAIL = 'us-wmlg',
+  FIRST_NAME = 'us-fnm',
+  ACCESS_TOKEN = 'x-ctx-7f2',
+  FINGER_PRINT = 'tx-flp',
+  KYC_STATUS = 'nx-kst-p',
+  NEXT_KYC_STEP = 'nx-kstp',
+  PRODUCT_PLAN_NAME = 'iv-ppn',
+  MIN_INVEST_AMT = 'jewr-tylpo',
+  MAX_INVEST_AMT = 'xmnbs-kjhfd',
+  DASHBOARD_PROMO_BANNER_DISMISSED = 'db-promo-dismissed',
+  TWO_FA_ENABLED = 'sec-2fa',
+  NOTIFICATIONS_ENABLED = 'sec-notif',
+}

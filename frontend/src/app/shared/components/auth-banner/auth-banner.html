@@ -1,0 +1,75 @@
+<div
+  class="relative w-full h-[580px] lg:h-[calc(100vh-6rem)] lg:min-h-[550px] lg:max-h-[780px] rounded-[2rem] overflow-hidden shadow-2xl border border-brand-panel-border group/panel"
+>
+  <!-- Golden Naira Coin Image Background -->
+  <img
+    src="assets/images/slides/auth-slide-1.png"
+    alt="Blackcod Naira Wealth Gold Coin"
+    referrerpolicy="no-referrer"
+    class="absolute inset-0 w-full h-full object-cover z-50 transition-transform duration-1000 group-hover/panel:scale-105"
+  />
+
+  <!-- High-Contrast Theme-aware Gradient Overlay -->
+  <div
+    class="absolute inset-0 bg-gradient-to-t from-brand-panel-overlay-from via-brand-panel-overlay-via to-brand-panel-overlay-to z-10"
+  ></div>
+
+  <!-- Content Overlay -->
+  <div class="absolute inset-0 z-20 p-8 lg:p-10 flex flex-col justify-between space-y-8">
+    <!-- Spacer to push content down -->
+    <div></div>
+
+    <div class="space-y-8">
+      <!-- Static High-fidelity Slider Card Content -->
+      <div class="space-y-3">
+        <h2
+          class="text-2xl lg:text-3xl font-bold font-sans tracking-wide !text-brand-panel-text-title uppercase leading-snug"
+        >
+          BUILD THE WEALTH YOU ENVISION
+        </h2>
+        <p class="text-xs lg:text-sm !text-brand-panel-text-body font-sans leading-relaxed">
+          Get competitive, risk-adjusted returns designed to grow your wealth sustainably.
+        </p>
+
+        <!-- Dots pagination indicators (simulated) -->
+        <div class="flex items-center gap-1.5 pt-2">
+          <span class="h-2 w-6 bg-brand-primary rounded-full transition-all duration-300"></span>
+          <span class="h-2 w-2 bg-brand-dot-inactive rounded-full"></span>
+          <span class="h-2 w-2 bg-brand-dot-inactive rounded-full"></span>
+        </div>
+      </div>
+
+      <!-- Golden Download App Banner -->
+      <div class="block group/banner cursor-pointer rounded-2xl">
+        <div
+          class="flex items-center justify-between p-4 bg-brand-panel-primary hover:bg-brand-panel-primary-hover text-brand-banner-text-primary rounded-2xl transition-all duration-300 shadow-xl group-hover/banner:scale-[1.01] active:scale-100"
+        >
+          <div class="flex items-center gap-4">
+            <!-- Stylized Vector QR Code -->
+            <div
+              class="w-12 h-12 bg-brand-banner-qr-bg rounded-lg p-1 flex items-center justify-center flex-shrink-0 shadow-inner"
+            ></div>
+
+            <!-- Text Labels -->
+            <div class="flex flex-col">
+              <span
+                class="text-sm font-bold font-sans tracking-tight text-brand-banner-text-primary"
+                >Download the Blackcod app</span
+              >
+              <span class="text-xs text-brand-banner-text-secondary font-medium font-sans mt-0.5"
+                >Scan to download</span
+              >
+            </div>
+          </div>
+
+          <!-- Right Arrow Icon -->
+          <div
+            class="w-8 h-8 rounded-full bg-brand-banner-icon-bg flex items-center justify-center text-brand-banner-icon-text group-hover/banner:translate-x-1 transition-transform duration-300"
+          >
+            <mat-icon svgIcon="forward-arrow" class="!w-4 !h-4"></mat-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

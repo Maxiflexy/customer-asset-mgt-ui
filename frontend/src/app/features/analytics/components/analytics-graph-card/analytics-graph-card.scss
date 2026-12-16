@@ -1,0 +1,23 @@
+.analytics-graph-card {
+  &__label {
+    color: var(--brand-text-body);
+  }
+
+  &__indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+
+    &__success {
+      background-color: var(--success-text);
+
+      &::before {
+        background: var(--success-text);
+      }
+    }
+
+    &__pending {
+      background: var(--brand-primary);
+    }
+  }
+}

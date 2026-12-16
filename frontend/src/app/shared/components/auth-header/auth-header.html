@@ -1,0 +1,7 @@
+<header class="flex-shrink-0 mb-6 lg:mb-8 no-transition">
+  @if (themeService.resolvedTheme() === 'dark') {
+    <img [src]="logoDark" [alt]="logoAlt" class="w-full h-full !max-w-[162px] !max-h-[40px]" />
+  } @else {
+    <img [src]="logoLight" [alt]="logoAlt" class="w-full h-full !max-w-[162px] !max-h-[40px]" />
+  }
+</header>

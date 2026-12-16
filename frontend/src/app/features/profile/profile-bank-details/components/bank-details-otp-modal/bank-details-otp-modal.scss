@@ -1,0 +1,17 @@
+:host {
+  display: block;
+
+  ::ng-deep {
+    .ngx-otp-input-box {
+      width: 38px !important;
+      height: 42px !important;
+      font-size: 1rem !important;
+      border-radius: 8px !important;
+    }
+
+    .ngx-otp-input-form {
+      gap: 6px !important;
+      justify-content: center !important;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<div class="flex items-center gap-4">
+  <button
+    (click)="goBack()"
+    matTooltip="Go back"
+    mat-button
+    class="!text-brand-text-title cursor-pointer inline-flex items-center justify-center w-10 h-10 -ml-2 rounded-xl transition-all duration-300 active:scale-95 outline-none"
+  >
+    <mat-icon svgIcon="back-arrow" class="w-6 h-6"></mat-icon>
+  </button>
+
+  @if (title) {
+    <p class="!text-brand-text-title text-lg font-bold">{{ title }}</p>
+  }
+</div>

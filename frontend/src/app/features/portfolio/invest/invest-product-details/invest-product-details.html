@@ -1,0 +1,173 @@
+@if (product(); as product) {
+  <div class="invest-details">
+    <!-- Header -->
+    <app-back-button [title]="product.name | titlecase"></app-back-button>
+
+    <!-- Product info card -->
+    <div class="invest-details__hero">
+      <div class="invest-details__hero-top">
+        <div class="invest-details__hero-icon">
+          <img [src]="product.img" [alt]="product.name" />
+        </div>
+        <div class="invest-details__hero-text">
+          <h2 class="invest-details__hero-name">{{ product.name | titlecase }}</h2>
+          @if (product.matchLabel) {
+            <span class="invest-details__match">
+              <span class="invest-details__match-dot"></span>
+              {{ product.matchLabel }}
+            </span>
+          }
+        </div>
+      </div>
+      <p class="invest-details__hero-desc">{{ product.description }}</p>
+    </div>
+
+    <!-- Tab pills -->
+    <div class="invest-details__tabs">
+      <app-custom-button
+        extraClass="tab {{
+          tabService.getActiveTab(detailsTabGroupId) === 'Summary' ? 'active' : ''
+        }}"
+        label="Summary"
+        (clicked)="tabService.setTab(detailsTabGroupId, 'Summary')"
+      ></app-custom-button>
+      <app-custom-button
+        extraClass="tab {{
+          tabService.getActiveTab(detailsTabGroupId) === 'How it works' ? 'active' : ''
+        }}"
+        label="How it works"
+        (clicked)="tabService.setTab(detailsTabGroupId, 'How it works')"
+      ></app-custom-button>
+    </div>
+
+    <!-- Summary card -->
+    @if (tabService.getActiveTab(detailsTabGroupId) === 'Summary') {
+      <div class="invest-details__summary">
+        @for (item of summaryItems(); track item.label) {
+          <div class="invest-details__summary-row">
+            <span class="invest-details__summary-label">{{ item.label }}</span>
+            @if (item.badge) {
+              <span
+                class="invest-details__summary-badge invest-details__summary-badge--{{
+                  item.badge
+                }}"
+              >
+                <span class="invest-details__summary-badge-dot"></span>
+                {{ item.value }}
+              </span>
+            } @else {
+              <span
+                class="invest-details__summary-value"
+                [class.invest-details__summary-value--positive]="item.tone === 'positive'"
+              >
+                {{ item.value }}
+              </span>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- How it works content -->
+    @if (tabService.getActiveTab(detailsTabGroupId) === 'How it works') {
+      @if (product.faqs?.length) {
+        <mat-accordion class="invest-details__faq" [multi]="false">
+          @for (faq of product.faqs; track faq.id) {
+            <mat-expansion-panel
+              [expanded]="$first"
+              class="invest-details__faq-panel"
+              #panel="matExpansionPanel"
+            >
+              <mat-expansion-panel-header>
+                <mat-panel-title>{{ faq.question }}</mat-panel-title>
+                <mat-icon class="invest-details__faq-chevron">
+                  {{ panel.expanded ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </mat-expansion-panel-header>
+              <p class="invest-details__faq-answer">{{ faq.answer }}</p>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      } @else {
+        <div class="invest-details__how-it-works">
+          <p>{{ product.description }}</p>
+        </div>
+      }
+    }
+
+    <!-- Regulatory disclosures -->
+    <mat-accordion class="invest-details__accordion" [multi]="false">
+      <mat-expansion-panel class="invest-details__regulatory-panel" #regPanel="matExpansionPanel">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <span class="invest-details__regulatory-title">Regulatory disclosures</span>
+          </mat-panel-title>
+          <mat-icon class="invest-details__regulatory-icon">
+            {{ regPanel.expanded ? 'expand_less' : 'expand_more' }}
+          </mat-icon>
+        </mat-expansion-panel-header>
+        <p class="invest-details__regulatory-text">
+          All investments on Blackcod are managed by Blackcod Asset Management Limited and, where
+          necessary, through partners and affiliates licensed to operate within our operating
+          jurisdictions.
+        </p>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <!-- Invest button -->
+    @if (showInvestButton()) {
+      <div class="invest-details__action">
+        <app-custom-button
+          label="Invest"
+          (clicked)="onInvest()"
+          [disabled]="!canInvest()"
+        ></app-custom-button>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="invest-details invest-details--skeleton">
+    <!-- Header -->
+    <div class="skeleton-back">
+      <div class="skeleton-block skeleton-back__icon"></div>
+      <div class="skeleton-block skeleton-back__title"></div>
+    </div>
+
+    <!-- Product info card -->
+    <div class="invest-details__hero">
+      <div class="invest-details__hero-top">
+        <div class="skeleton-block invest-details__hero-icon"></div>
+        <div class="invest-details__hero-text">
+          <div class="skeleton-block skeleton-hero__name"></div>
+          <div class="skeleton-block skeleton-hero__match"></div>
+        </div>
+      </div>
+      <div class="skeleton-block skeleton-hero__desc skeleton-hero__desc--line1"></div>
+      <div class="skeleton-block skeleton-hero__desc skeleton-hero__desc--line2"></div>
+    </div>
+
+    <!-- Tab pills -->
+    <div class="invest-details__tabs">
+      <div class="skeleton-block skeleton-tab"></div>
+      <div class="skeleton-block skeleton-tab skeleton-tab--wide"></div>
+    </div>
+
+    <!-- Summary card -->
+    <div class="invest-details__summary">
+      @for (i of [1, 2, 3, 4, 5]; track i) {
+        <div class="invest-details__summary-row">
+          <div class="skeleton-block skeleton-summary__label"></div>
+          <div class="skeleton-block skeleton-summary__value"></div>
+        </div>
+      }
+    </div>
+
+    <!-- Regulatory disclosures -->
+    <div class="skeleton-block skeleton-accordion"></div>
+
+    <!-- Invest button -->
+    <div class="invest-details__action">
+      <div class="skeleton-block skeleton-button"></div>
+    </div>
+  </div>
+}

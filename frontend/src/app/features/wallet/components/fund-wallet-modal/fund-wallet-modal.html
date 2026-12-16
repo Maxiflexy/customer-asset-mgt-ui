@@ -1,0 +1,118 @@
+<app-content-modal
+  title="Fund Wallet"
+  [showCloseButton]="view() === 'options'"
+  [showBackButton]="view() !== 'options'"
+  (close)="onClose()"
+  (back)="back()"
+>
+  @switch (view()) {
+    @case ('options') {
+      <ul class="divide-y divide-brand-border/60">
+        @for (option of options; track $index) {
+          <li>
+            <button
+              type="button"
+              class="group flex w-full items-center gap-4 px-3 py-4 text-left transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50 focus-visible:ring-offset-2"
+              [class.active:scale-[0.99]]="!option.disable"
+              [class.opacity-50]="option.disable"
+              [class.cursor-not-allowed]="option.disable"
+              (click)="option.action()"
+              [disabled]="option.disable"
+              [attr.aria-disabled]="option.disable ? true : null"
+            >
+              <div
+                class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full ring-1 ring-inset ring-brand-border/40 transition-all duration-200 ease-out"
+                [class.bg-brand-card-bg-primary]="!option.disable"
+                [class.text-brand-text-title]="!option.disable"
+                [class.group-hover:scale-105]="!option.disable"
+                [class.group-hover:bg-brand-primary/10]="!option.disable"
+                [class.group-hover:text-brand-primary]="!option.disable"
+                [class.bg-brand-border]="option.disable"
+                [class.text-brand-text-body]="option.disable"
+              >
+                <mat-icon
+                  class="!h-5 !w-5 !text-xl"
+                  aria-hidden="true"
+                  [svgIcon]="option.icon"
+                ></mat-icon>
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2.5">
+                  <p
+                    class="font-semibold leading-tight !text-brand-text-title transition-colors duration-200"
+                    [class.group-hover:!text-brand-primary]="!option.disable"
+                  >
+                    {{ option.label }}
+                  </p>
+                  @if (option.disable) {
+                    <span
+                      class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-brand-border/60 text-brand-text-body"
+                    >
+                      Soon
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <mat-icon
+                svgIcon="front-arrow-2"
+                class="!w-[20px] transition-transform duration-200 ease-out"
+                [class.group-hover:translate-x-0.5]="!option.disable"
+              ></mat-icon>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+    @case ('enter-amount') {
+      <div class="space-y-4">
+        <div>
+          <app-custom-input
+            label=""
+            placeholder="Enter deposit amount"
+            type="amount"
+            currencySymbol="₦"
+            [formField]="amountField"
+          ></app-custom-input>
+        </div>
+        <div>
+          <app-custom-button
+            label="Proceed"
+            (clicked)="onProceed()"
+            [loading]="amountField().submitting()"
+            loadingLabel="Please wait..."
+          ></app-custom-button>
+        </div>
+      </div>
+    }
+    <!-- @case ('account-details') {
+      <div class="space-y-4">
+        <div class="space-y-2">
+          <p class="text-left">Bank name</p>
+          <div class="rounded-xl bg-brand-card-bg-secondary account-details">
+            <p class="truncate">{{ store.wallet()?.bankName }}</p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <p class="text-left">Account number</p>
+
+          <div class="rounded-xl bg-brand-card-bg-secondary account-details">
+            <div class="flex items-center gap-2 w-full">
+              <p class="font-bold w-full text-left">{{ store.wallet()?.accountNumber }}</p>
+              <app-custom-copy-button
+                [value]="store.wallet()?.accountNumber || ''"
+              ></app-custom-copy-button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <app-custom-button
+        label="I have paid"
+        extraClass="outline"
+        (clicked)="onConfirmPayment()"
+      ></app-custom-button>
+    } -->
+  }
+</app-content-modal>

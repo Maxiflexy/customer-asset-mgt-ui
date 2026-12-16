@@ -1,0 +1,64 @@
+@if (store.loading()) {
+  <div class="max-w-[500px] sm:mx-auto lg:mx-0 space-y-8">
+    <div class="space-y-4">
+      <div class="top-row">
+        <div class="skeleton-block faq-skeleton__back-btn"></div>
+        <div class="skeleton-block faq-skeleton__heading"></div>
+      </div>
+    </div>
+
+    <div class="skeleton-block faq-skeleton__search"></div>
+
+    <div class="faq-accordion--skeleton">
+      @for (i of [1, 2, 3, 4, 5]; track i) {
+        <div class="faq-panel--skeleton">
+          <div class="skeleton-block faq-skeleton__question"></div>
+          <div class="skeleton-block faq-skeleton__chevron"></div>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="max-w-[500px] sm:mx-auto lg:mx-0 space-y-8">
+    <div class="space-y-4">
+      <div class="top-row">
+        <div>
+          <app-back-button></app-back-button>
+        </div>
+        <span class="top-row__heading">FAQs</span>
+      </div>
+    </div>
+
+    <div>
+      <app-custom-search-input
+        placeholder="Ask your question here"
+        (valueChange)="onSearch($event)"
+      ></app-custom-search-input>
+    </div>
+
+    <div>
+      @if (filteredFaqs().length) {
+        <mat-accordion class="faq-accordion" [multi]="false">
+          @for (faq of filteredFaqs(); track faq.id) {
+            <mat-expansion-panel [expanded]="$first" class="faq-panel" #panel="matExpansionPanel">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  {{ faq.question }}
+                </mat-panel-title>
+                <mat-icon class="custom-chevron">
+                  {{ panel.expanded ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+              </mat-expansion-panel-header>
+              <p class="faq-answer">{{ faq.answer }}</p>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      } @else {
+        <app-no-content
+          title="No FAQs found"
+          description="Try a different search term"
+        ></app-no-content>
+      }
+    </div>
+  </div>
+}

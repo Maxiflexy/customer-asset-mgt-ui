@@ -1,0 +1,29 @@
+<div class="max-w-[500px] sm:mx-auto lg:mx-0 space-y-8">
+  <div class="space-y-4">
+    <div class="top-row">
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <span class="top-row__heading">Verify your email address</span>
+    </div>
+
+    <p class="text-brand-text-body text-sm sm:text-base">
+      We’ve sent a 6-digit code has been sent to your email address.
+    </p>
+  </div>
+
+  <form class="space-y-8">
+    <div>
+      <app-custom-otp [autofocus]="true" (otpChange)="onOtpChange($event)"></app-custom-otp>
+    </div>
+
+    <div>
+      <app-custom-button
+        label="Continue"
+        [loading]="store.loading()"
+        (clicked)="onSubmit()"
+        loadingLabel="Verifying OTP..."
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,14 @@
+{
+  "baseUrl": "https://blackcod-customer-service.digicoreltds.com",
+  "app_id": "REPLACE_ME",
+  "p_key": "REPLACE_ME",
+  "widget_id": "REPLACE_ME",
+  "organizationName": "Blackcod",
+  "organizationFullName": "Blackcod Asset Management Limited",
+  "dojahWidgetScriptUrl": "https://widget.dojah.io/widget.js",
+  "twitterUrl": "https://twitter.com/CampHQ_",
+  "instagramUrl": "https://instagram.com/camp.hq",
+  "facebookUrl": "https://facebook.com/CampHQ.co",
+  "whatsappUrl": "https://wa.me/2348000000000",
+  "ss_secret": "REPLACE_ME"
+}

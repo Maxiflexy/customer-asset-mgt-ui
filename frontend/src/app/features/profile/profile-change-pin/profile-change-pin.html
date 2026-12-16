@@ -1,0 +1,42 @@
+<div class="max-w-[500px] sm:mx-auto lg:mx-0 space-y-8">
+  <div class="space-y-4">
+    <div class="top-row">
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <span class="top-row__heading">Change transaction PIN</span>
+    </div>
+
+    <p class="text-brand-text-body text-sm sm:text-base">Kindly enter your old transaction PIN.</p>
+  </div>
+
+  <form class="space-y-8">
+    <div class="space-y-2">
+      <div>
+        <app-custom-otp
+          [mask]="true"
+          [length]="4"
+          [autofocus]="true"
+          (otpChange)="onPinChange($event)"
+        ></app-custom-otp>
+      </div>
+
+      @if (oldPinForm.oldPin().touched() && oldPinForm.oldPin().invalid()) {
+        @for (error of oldPinForm.oldPin().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div>
+      <app-custom-button
+        label="Continue"
+        (clicked)="onSubmit()"
+        [loading]="store.loading()"
+        loadingLabel="Please wait..."
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

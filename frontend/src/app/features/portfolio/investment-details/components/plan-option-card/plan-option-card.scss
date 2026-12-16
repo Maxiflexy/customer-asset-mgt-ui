@@ -1,0 +1,53 @@
+.plan-option-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--brand-border);
+  border-radius: 16px;
+  transition: border-color 0.2s ease;
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--brand-text-title);
+  }
+
+  &__description {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    line-height: 1.3;
+    color: var(--brand-text-body);
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid var(--brand-border);
+    font-size: var(--font-size-sm);
+    color: var(--brand-text-title);
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    mat-icon {
+      width: 14px;
+      height: 14px;
+      font-size: var(--font-size-sm);
+      color: var(--brand-text-body);
+    }
+  }
+}

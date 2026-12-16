@@ -1,0 +1,61 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Indemnity
+    </h1>
+    <p class="text-base text-brand-text-body leading-relaxed">
+      Please preview the indemnity below and upload your signature
+    </p>
+  </div>
+
+  <div class="space-y-4">
+    <p class="leading-relaxed">
+      I/We “Adewale Jones” with email address “Adewalejones@gmail.com” hereby authorize Blackcod,
+      (the "Company") to effect any & all transactions relating to my account held with them on the
+      basis of my electronic mail (Email).
+    </p>
+    <p class="leading-relaxed">
+      I/We consent to indemnify the Company against any losses whatsoever suffered by
+      myself/ourselves or the Company as a result of the Company acting on the basis of the stated
+      email.
+    </p>
+    <p class="leading-relaxed">
+      I/We further consent that should I/We or the Company suffer any loss as more fully enumerated
+      above; we shall be liable for the full amount of such loss.
+    </p>
+    <p class="leading-relaxed">
+      I hereby consent that the provided e-mail will be my preferred means of communication.
+    </p>
+    <p class="leading-relaxed">Date: 24th October 2024</p>
+  </div>
+
+  <form class="space-y-8 pt-1">
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-file-input
+          [uploadHandler]="fileService.uploadFile"
+          convertTo="formData"
+          [uploadOptions]="uploadOptions"
+          (fileRemovedEvent)="onFileRemoved()"
+          (uploadOutput)="onUpload($event)"
+          fieldName="Signature"
+        ></app-custom-file-input>
+      </div>
+
+      @if (indemnityForm.indemnityFileId().touched() && indemnityForm.indemnityFileId().invalid()) {
+        @for (error of indemnityForm.indemnityFileId().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+    <div>
+      <app-custom-button
+        (clicked)="onSubmit()"
+        [loading]="indemnityForm().submitting()"
+        loadingLabel="Please wait..."
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

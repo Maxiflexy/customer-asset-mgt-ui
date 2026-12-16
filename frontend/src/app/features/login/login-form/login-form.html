@@ -1,0 +1,84 @@
+<main class="flex-grow flex flex-col justify-center transition-content">
+  <div class="space-y-5">
+    <div class="space-y-2">
+      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+        Log into your account
+      </h1>
+      <p class="text-sm text-brand-text-body leading-relaxed">
+        Enter your account details below to log into your account.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <form>
+        <div class="space-y-5">
+          <div class="space-y-4">
+            <div class="space-y-1">
+              <div>
+                <app-custom-input
+                  label="Username"
+                  [formField]="loginForm.username"
+                ></app-custom-input>
+              </div>
+              <div>
+                @if (loginForm.username().touched() && loginForm.username().invalid()) {
+                  @for (error of loginForm.username().errors(); track error) {
+                    <div>
+                      <mat-error class="text-error-text">{{ error.message }}</mat-error>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div>
+                <app-custom-input
+                  label="Password"
+                  type="password"
+                  [formField]="loginForm.password"
+                ></app-custom-input>
+              </div>
+              <div>
+                @if (loginForm.password().touched() && loginForm.password().invalid()) {
+                  @for (error of loginForm.password().errors(); track error) {
+                    <div>
+                      <mat-error class="text-error-text">{{ error.message }}</mat-error>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+            <a
+              class="!text-brand-primary text-sm font-semibold block text-right !underline"
+              [routerLink]="forgotPasswordRoute"
+              >Forgot your password?</a
+            >
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <app-custom-button
+                (clicked)="onSubmit()"
+                [loading]="loginForm().submitting()"
+                loadingLabel="Logging in..."
+              ></app-custom-button>
+            </div>
+            <!-- <div>
+              <app-custom-button
+                extraClass="outline"
+                label="Login with Passkey"
+              ></app-custom-button>
+            </div> -->
+          </div>
+
+          <p class="text-center text-sm">
+            Don’t have an account?
+            <a class="!text-brand-primary font-semibold !underline" [routerLink]="onboardingRoute"
+              >Sign up</a
+            >
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>

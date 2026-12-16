@@ -1,0 +1,22 @@
+<app-content-modal title="Select wallet" [showCloseButton]="true" (close)="onClose()">
+  <ul class="wallet-list">
+    @for (wallet of wallets; track wallet.code; let last = $last) {
+      <li class="wallet-item">
+        <button
+          type="button"
+          class="wallet-btn"
+          (click)="onSelectWallet(wallet)"
+        >
+          <img [src]="wallet.flag" [alt]="wallet.code + ' flag'" class="wallet-flag" />
+          <div class="wallet-info">
+            <span class="wallet-label">{{ wallet.label }}</span>
+            <span class="wallet-balance">{{ wallet.balance }}</span>
+          </div>
+        </button>
+        @if (!last) {
+          <hr class="wallet-divider" />
+        }
+      </li>
+    }
+  </ul>
+</app-content-modal>

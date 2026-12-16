@@ -1,0 +1,75 @@
+<!-- Suggested investments -->
+<div class="space-y-6">
+  <section class="explore-section">
+    <app-section-header
+      title="Suggested investments"
+      seeAllText="See all"
+      (clickSeeAll)="viewAllSuggested()"
+    ></app-section-header>
+
+    <div class="tabs mb-2">
+      @for (currency of currencies; track currency.code) {
+        <app-custom-button
+          extraClass="tab {{
+            tabService.getActiveTab(currencyTabGroupId) === currency.code ? 'active' : ''
+          }}"
+          [label]="currency.code"
+          (clicked)="selectCurrency(currency.code)"
+        ></app-custom-button>
+      }
+    </div>
+
+    <div class="explore-section__rail rail">
+      @if (store.loading()) {
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+          <div class="product-card product-card--skeleton">
+            <div class="skeleton-block product-card-skeleton__img"></div>
+            <div class="skeleton-block product-card-skeleton__title"></div>
+            <div class="skeleton-block product-card-skeleton__badge"></div>
+          </div>
+        }
+      } @else {
+        @for (product of suggestedProducts(); track product.id) {
+          <app-product-card
+            [title]="product.title"
+            [img]="product.img"
+            [badge]="product.badge"
+            (cardSelected)="onProductSelected(product)"
+          ></app-product-card>
+        } @empty {
+          <div class="py-4 text-sm text-gray-500">
+            No {{ getSelectedCurrencyCode() }} investment products available at the moment.
+          </div>
+        }
+      }
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="explore-section">
+    <app-section-header title="Categories"></app-section-header>
+
+    <div class="explore-section__rail rail">
+      @if (store.loading()) {
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+          <div class="product-card product-card--skeleton">
+            <div class="skeleton-block product-card-skeleton__img"></div>
+            <div class="skeleton-block product-card-skeleton__title"></div>
+            <div class="skeleton-block product-card-skeleton__badge"></div>
+          </div>
+        }
+      } @else {
+        @for (category of categories(); track category.id) {
+          <app-product-card
+            [title]="category.title"
+            [img]="category.img"
+            [risk]="category.risk"
+            (cardSelected)="onCategorySelected(category)"
+          ></app-product-card>
+        } @empty {
+          <div class="py-4 text-sm text-gray-500">No product categories available</div>
+        }
+      }
+    </div>
+  </section>
+</div>

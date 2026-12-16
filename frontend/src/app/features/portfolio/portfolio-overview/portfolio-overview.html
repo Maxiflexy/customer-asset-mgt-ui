@@ -1,0 +1,36 @@
+<div class="portfolio-page">
+  <div class="portfolio-page__toolbar">
+    <div class="tabs">
+      <app-custom-button
+        extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'portfolio' ? 'active' : '' }}"
+        label="Portfolio"
+        (clicked)="tabService.setTab(tabGroupId, 'portfolio')"
+      ></app-custom-button>
+      <app-custom-button
+        extraClass="tab {{ tabService.getActiveTab(tabGroupId) === 'explore' ? 'active' : '' }}"
+        label="Explore Investments"
+        (clicked)="tabService.setTab(tabGroupId, 'explore')"
+      ></app-custom-button>
+    </div>
+
+    <div class="portfolio-page__tools ms-auto sm:ms-0">
+      <button
+        mat-icon-button
+        class="portfolio-page__tool-btn"
+        matTooltip="Financial Calculator"
+        (click)="goToInvestmentCalculator()"
+      >
+        <mat-icon svgIcon="calculator"></mat-icon>
+      </button>
+      <button mat-icon-button class="portfolio-page__tool-btn" matTooltip="Export Reports">
+        <mat-icon svgIcon="document-download"></mat-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (tabService.getActiveTab(tabGroupId) === 'portfolio') {
+    <app-portfolio-tab></app-portfolio-tab>
+  } @else {
+    <app-explore-investment-tab></app-explore-investment-tab>
+  }
+</div>

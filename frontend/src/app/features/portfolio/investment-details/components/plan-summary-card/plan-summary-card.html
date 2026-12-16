@@ -1,0 +1,15 @@
+<div class="plan-summary-card">
+  <div class="plan-summary-card__rows">
+    @for (item of items; track $index) {
+      <div class="plan-summary-card__row">
+        <span class="plan-summary-card__label">{{ item.label }}</span>
+        <span
+          class="plan-summary-card__value"
+          [class.plan-summary-card__value--positive]="item.tone === 'positive'"
+        >
+          {{ item.value }}
+        </span>
+      </div>
+    }
+  </div>
+</div>

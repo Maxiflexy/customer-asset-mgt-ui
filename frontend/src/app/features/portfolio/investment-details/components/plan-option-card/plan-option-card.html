@@ -1,0 +1,14 @@
+<div class="plan-option-card">
+  <div class="plan-option-card__text">
+    <h4 class="plan-option-card__title">{{ title }}</h4>
+    <p class="plan-option-card__description">{{ description }}</p>
+  </div>
+
+  <app-custom-button
+    [label]="actionLabel"
+    extraClass="outline !px-[12px] !py-[6px] !font-normal"
+    (clicked)="actionClick.emit()"
+  >
+    <mat-icon class="!w-[16px]">chevron_right</mat-icon>
+  </app-custom-button>
+</div>

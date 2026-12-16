@@ -1,0 +1,33 @@
+<div class="name-plan">
+  <div>
+    <app-back-button></app-back-button>
+  </div>
+
+  <h1 class="name-plan__title">Give your plan a name</h1>
+  <div class="space-y-1">
+    <div>
+      <app-custom-input
+        label="Investment plan name"
+        placeholder="eg. My first investment"
+        type="text"
+        [formField]="planNameForm"
+      />
+    </div>
+
+    <div>
+      @if (planNameForm().touched() && planNameForm().invalid()) {
+        @for (error of planNameForm().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+  <p class="name-plan__hint">20 characters max</p>
+
+  <div class="name-plan__action">
+    <app-custom-button label="Continue" (clicked)="continue()"></app-custom-button>
+  </div>
+</div>

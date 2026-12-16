@@ -1,0 +1,48 @@
+<div class="schedule-panel">
+  <h3 class="schedule-panel__title">Schedule</h3>
+
+  <div class="schedule-panel__nav">
+    <button
+      type="button"
+      class="schedule-panel__nav-btn"
+      aria-label="Previous month"
+      (click)="previousMonth()"
+    >
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <button type="button" class="schedule-panel__month" (click)="goToToday()">
+      {{ monthLabel() }}
+    </button>
+
+    <button
+      type="button"
+      class="schedule-panel__nav-btn"
+      aria-label="Next month"
+      (click)="nextMonth()"
+    >
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+
+  <div class="schedule-panel__grid">
+    @for (label of weekdayLabels; track label) {
+      <span class="schedule-panel__weekday">{{ label }}</span>
+    }
+
+    @for (day of calendarDays(); track day.date.getTime()) {
+      <span
+        class="schedule-panel__day"
+        [class.schedule-panel__day--outside]="!day.inMonth"
+        [class.schedule-panel__day--today]="day.isToday"
+        [class.schedule-panel__day--event]="day.hasEvent"
+      >
+        {{ day.dayOfMonth }}
+      </span>
+    }
+  </div>
+
+  @if (!hasEvents()) {
+    <p class="schedule-panel__empty">No events this month</p>
+  }
+</div>

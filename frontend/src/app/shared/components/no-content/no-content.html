@@ -1,0 +1,11 @@
+<div class="bg-brand-card-bg-secondary py-6 h-[400px] grid place-content-center rounded-sm">
+  <div class="text-center space-y-6 w-[244px]">
+    <div class="space-y-2 text-base">
+      <p class="!text-brand-text-title">{{ title }}</p>
+      <p class="text-brand-text-body">{{ description }}</p>
+    </div>
+    @if (buttonText) {
+      <app-custom-button [label]="buttonText" (clicked)="onClick()"></app-custom-button>
+    }
+  </div>
+</div>

@@ -1,0 +1,91 @@
+.investment-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 160px;
+  min-height: 172px;
+  padding: 20px 16px;
+  background: var(--brand-card-bg-primary);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: center;
+  font: inherit;
+  color: inherit;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    background: var(--brand-card-hover);
+  }
+
+  &__dot {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+
+    &--active,
+    &--approved {
+      background: var(--success-text);
+    }
+
+    &--medium,
+    &--pending {
+      background: #f59e0b;
+    }
+
+    &--rejected {
+      background: var(--error-text);
+    }
+  }
+
+  &__img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+
+  &__plus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--brand-primary);
+
+    mat-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 36px;
+    }
+  }
+
+  &__label {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--brand-text-title);
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__amount {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--brand-text-title);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,154 @@
+.kyc-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--brand-card-bg-primary);
+  border-radius: 24px;
+
+  &__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.01);
+    transition: background 0.2s ease;
+  }
+
+  &:hover &__glow {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  &__progress-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__progress-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--brand-panel-primary);
+    transition: width 0.3s ease;
+  }
+
+  &__progress-label {
+    flex-shrink: 0;
+    min-width: 32px;
+    text-align: right;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--brand-text-body);
+  }
+
+  &__content-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__identity {
+    min-width: 0;
+  }
+
+  &__text {
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--brand-text-title);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @media (min-width: 640px) {
+      font-size: var(--font-size-base);
+    }
+  }
+
+  &__subtitle {
+    font-size: var(--font-size-xs);
+    margin-top: 7px;
+    color: var(--brand-text-body);
+
+    @media (min-width: 640px) {
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  &__navigation-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--brand-panel-primary);
+    border: none;
+    color: var(--solid-bg);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background: var(--brand-panel-primary-hover);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    mat-icon {
+      width: 20px;
+      height: 20px;
+      font-size: var(--font-size-xl);
+    }
+  }
+
+  &__skeleton-progress {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+  }
+
+  &__skeleton-progress-label {
+    width: 32px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  &__skeleton-title {
+    width: 140px;
+    height: 18px;
+  }
+
+  &__skeleton-subtitle {
+    width: 220px;
+    height: 14px;
+    margin-top: 7px;
+  }
+
+  &__skeleton-nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+}

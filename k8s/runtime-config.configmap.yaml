@@ -1,0 +1,31 @@
+# Kubernetes ConfigMap for runtime-config.json
+#
+# Usage:
+#   1. Fill in the values below (or use envsubst / kustomize secretGenerator).
+#   2. Apply: kubectl apply -f k8s/runtime-config.configmap.yaml
+#   3. The Deployment mounts this file at /usr/share/nginx/html/config/runtime-config.json
+#      (adjust the mountPath to wherever your web server serves static assets from).
+#
+# No rebuild is needed when this ConfigMap changes — delete the pod to pick up
+# the new file (or use a rolling restart: kubectl rollout restart deployment/<name>).
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: camp-customer-web-runtime-config
+  namespace: default
+data:
+  runtime-config.json: |
+    {
+      "baseUrl": "https://blackcod-customer-service.digicoreltds.com",
+      "app_id": "REPLACE_ME",
+      "p_key": "REPLACE_ME",
+      "widget_id": "REPLACE_ME",
+      "organizationName": "Blackcod",
+      "organizationFullName": "Blackcod Asset Management Limited",
+      "dojahWidgetScriptUrl": "https://widget.dojah.io/widget.js",
+      "twitterUrl": "https://twitter.com/CampHQ_",
+      "instagramUrl": "https://instagram.com/camp.hq",
+      "facebookUrl": "https://facebook.com/CampHQ.co",
+      "whatsappUrl": "https://wa.me/2348000000000"
+    }

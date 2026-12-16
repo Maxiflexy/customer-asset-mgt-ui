@@ -1,0 +1,23 @@
+<button
+  matRipple
+  [matRippleDisabled]="disabled || loading"
+  [matRippleColor]="'rgba(255, 255, 255, 0.2)'"
+  [type]="type"
+  [disabled]="disabled || loading"
+  class="custom-button {{ extraClass }}"
+  (click)="onClick()"
+>
+  <!-- Default state -->
+  <div class="button-state" [class.state-hidden]="loading">
+    <span class="inline-block">{{ label }}</span>
+    <ng-content></ng-content>
+  </div>
+
+  <!-- Loading state -->
+  <div class="button-state relative" [class.state-hidden]="!loading">
+    <div class="relative w-6 h-6">
+      <app-sm-spinner></app-sm-spinner>
+    </div>
+    <span class="inline-block">{{ loadingLabel }}</span>
+  </div>
+</button>

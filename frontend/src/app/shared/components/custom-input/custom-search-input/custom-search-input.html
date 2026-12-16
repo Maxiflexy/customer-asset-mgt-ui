@@ -1,0 +1,19 @@
+<div class="space-y-2">
+  <div class="relative">
+    <div
+      class="absolute flex items-center bg-transparent px-4 py-3.5 rounded-tl-xl rounded-bl-xl h-full text-brand-text-body text-sm font-medium select-none"
+    >
+      <mat-icon svgIcon="search" class="!w-[20px] !h-[20px]"></mat-icon>
+    </div>
+
+    <input
+      matInput
+      type="text"
+      [placeholder]="placeholder"
+      class="custom-input !ps-12"
+      [class.!pl-18]="icon"
+      [disabled]="disabled"
+      (input)="onValueChange($event)"
+    />
+  </div>
+</div>

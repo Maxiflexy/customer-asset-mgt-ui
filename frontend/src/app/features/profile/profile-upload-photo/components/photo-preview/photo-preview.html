@@ -1,0 +1,25 @@
+<div class="photo-preview">
+  @if (selection.type === 'photo') {
+    <img
+      [src]="selection.url"
+      alt="Profile Preview"
+      class="photo-preview__img"
+      referrerpolicy="no-referrer"
+    />
+  }
+
+  @if (selection.type === 'coin') {
+    <div class="photo-preview__coin">
+      <img [src]="selection.path" alt="Coin Avatar" />
+    </div>
+  }
+
+  @if (selection.type === 'none') {
+    <div class="photo-preview__empty">
+      <div class="photo-preview__empty-icon">
+        <mat-icon>person</mat-icon>
+      </div>
+      <span>No photo selected</span>
+    </div>
+  }
+</div>

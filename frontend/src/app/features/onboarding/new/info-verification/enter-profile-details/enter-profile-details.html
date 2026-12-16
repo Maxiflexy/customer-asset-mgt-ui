@@ -1,0 +1,101 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Create Account
+    </h1>
+    <p class="text-sm text-brand-text-body leading-relaxed">
+      Please enter the required details below to proceed with your account creation.
+    </p>
+  </div>
+  <form class="space-y-8 pt-1">
+    <div class="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 gap-4 space-y-2">
+      <div class="space-y-3">
+        <div>
+          <app-custom-input
+            label="First Name"
+            placeholder="eg: Managi"
+            [formField]="profileForm.firstName"
+          ></app-custom-input>
+        </div>
+
+        @if (profileForm.firstName().touched() && profileForm.firstName().invalid()) {
+          @for (error of profileForm.firstName().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="space-y-3">
+        <div>
+          <app-custom-input
+            label="Last Name"
+            placeholder="eg: Nweke"
+            [formField]="profileForm.lastName"
+          ></app-custom-input>
+        </div>
+        @if (profileForm.lastName().touched() && profileForm.lastName().invalid()) {
+          @for (error of profileForm.lastName().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-3">
+        <div>
+          <app-custom-input
+            label="Phone Number"
+            type="phone"
+            placeholder="09000000000"
+            [icon]="true"
+            [formField]="profileForm.phoneNumber"
+            ><span class="text-brand-text-body">NG</span></app-custom-input
+          >
+        </div>
+
+        @if (profileForm.phoneNumber().touched() && profileForm.phoneNumber().invalid()) {
+          @for (error of profileForm.phoneNumber().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Email Address"
+            [icon]="true"
+            type="email"
+            [formField]="profileForm.email"
+          >
+            <mat-icon svgIcon="mail" class="!w-[16px] !h-[13px] !text-brand-text-body"></mat-icon>
+          </app-custom-input>
+        </div>
+
+        @if (profileForm.email().touched() && profileForm.email().invalid()) {
+          @for (error of profileForm.email().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2">
+        <app-custom-input
+          label="Referral Code (optional)"
+          placeholder="eg. mi-13134"
+          [formField]="profileForm.referralCode"
+        ></app-custom-input>
+      </div>
+    </div>
+    <div>
+      <app-custom-button
+        [loading]="store.loading()"
+        loadingLabel="Please wait..."
+        (clicked)="onSubmit()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

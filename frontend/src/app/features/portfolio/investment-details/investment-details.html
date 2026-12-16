@@ -1,0 +1,199 @@
+@if (store.loading()) {
+  <div class="investment-detail investment-detail--skeleton">
+    <!-- Top row -->
+    <div class="investment-detail__top-row">
+      <div class="skeleton-header">
+        <div class="skeleton-block skeleton-header__back"></div>
+        <div class="skeleton-block skeleton-header__title"></div>
+      </div>
+      <div class="skeleton-block skeleton-header__menu"></div>
+    </div>
+
+    <!-- Plan balance card -->
+    <div class="skeleton-block skeleton-balance-card">
+      <div class="skeleton-block skeleton-balance-card__label"></div>
+      <div class="skeleton-block skeleton-balance-card__value"></div>
+      <div class="skeleton-block skeleton-balance-card__sub"></div>
+    </div>
+
+    <div class="skeleton-block skeleton-performance">
+      <div class="skeleton-block skeleton-performance__text"></div>
+      <div class="skeleton-block skeleton-performance__chevron"></div>
+    </div>
+
+    <!-- Withdraw / Fund plan / Download -->
+    <div class="investment-detail__actions">
+      <div class="skeleton-block skeleton-actions__btn" [hidden]="true"></div>
+      <div
+        class="skeleton-block skeleton-actions__btn skeleton-actions__btn--wide"
+        [hidden]="true"
+      ></div>
+      <div class="skeleton-block skeleton-actions__btn"></div>
+    </div>
+
+    <!-- Auto invest / About this plan -->
+    <div class="investment-detail__options mt-12">
+      <div class="skeleton-option-card">
+        <div class="skeleton-block skeleton-option-card__title"></div>
+        <div class="skeleton-block skeleton-option-card__sub"></div>
+        <div class="skeleton-block skeleton-option-card__btn"></div>
+      </div>
+      <div class="skeleton-option-card">
+        <div class="skeleton-block skeleton-option-card__title"></div>
+        <div class="skeleton-block skeleton-option-card__sub"></div>
+        <div class="skeleton-block skeleton-option-card__btn"></div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="investment-detail">
+    <div class="investment-detail__top-row">
+      <app-back-button
+        [title]="(store.investmentDetails()?.investmentLabel | titlecase) || ''"
+      ></app-back-button>
+      <button matButton (click)="showMoreOptions()">
+        <mat-icon
+          svgIcon="menu"
+          class="!text-brand-text-title !me-0 !w-[24px] !h-[24px]"
+        ></mat-icon>
+      </button>
+    </div>
+
+    <!-- Plan balance + performance -->
+    <app-plan-balance-card
+      [balance]="store.investmentDetails()?.accountBalance || 0"
+      [currencyCode]="currencyCode"
+      [hidden]="balanceHidden"
+      [assetClassLabel]="assetClassLabel"
+      [performanceChangePercent]="performanceChangePercent"
+      [performanceAmount]="performanceAmount"
+      [assetClassLabel]="store.investmentDetails()?.productCategoryName!"
+      (toggleVisibility)="toggleBalanceVisibility()"
+      (performanceClick)="onPerformanceClick()"
+    ></app-plan-balance-card>
+
+    <!-- Withdraw / Fund plan -->
+    <div class="investment-detail__actions">
+      <app-custom-button
+        [hidden]="true"
+        label="Withdraw"
+        extraClass="outline"
+        type="button"
+        [disabled]="true"
+      >
+        <mat-icon svgIcon="wallet-minus" class="!w-[16px] !h-[16px]"></mat-icon>
+      </app-custom-button>
+
+      @if (showFundPlan()) {
+        <app-custom-button
+          label="Fund plan"
+          type="button"
+          (clicked)="onFundPlan()"
+          [disabled]="fundPlanDisabled()"
+        >
+          <mat-icon svgIcon="wallet-add" class="!w-[16px] !h-[16px]"></mat-icon>
+        </app-custom-button>
+      }
+
+      <app-custom-button
+        label="Download statement"
+        type="button"
+        extraClass="outline"
+        (clicked)="showDownloadPortfolioStatement()"
+      >
+        <mat-icon svgIcon="document-text" class="!w-[16px] !h-[16px]"></mat-icon>
+      </app-custom-button>
+    </div>
+
+    <!-- Auto invest / About this plan -->
+    <div class="investment-detail__options mt-12">
+      <app-plan-option-card
+        title="Turn on auto investment"
+        description="Tap to automate plan funding"
+        [actionLabel]="autoInvestEnabled ? 'Turn Off' : 'Turn On'"
+        (actionClick)="toggleAutoInvest()"
+      ></app-plan-option-card>
+
+      <app-plan-option-card
+        title="About this plan"
+        actionLabel="View details"
+        (actionClick)="onAboutPlan()"
+      ></app-plan-option-card>
+    </div>
+  </div>
+}
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-6 mt-12">
+  <!-- Plan summary -->
+  @if (store.loading()) {
+    <div class="mt-12 space-y-4">
+      <div class="skeleton-block skeleton-section-header"></div>
+      <div class="skeleton-summary-card">
+        @for (i of [1, 2, 3]; track i) {
+          <div class="skeleton-summary-card__row">
+            <div class="skeleton-block skeleton-summary-card__label"></div>
+            <div class="skeleton-block skeleton-summary-card__value"></div>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="space-y-4">
+      <div>
+        <app-section-header title="Plan summary"></app-section-header>
+      </div>
+      <div>
+        <app-plan-summary-card [items]="summaryItems()"></app-plan-summary-card>
+      </div>
+    </div>
+  }
+
+  <!-- Plan transactions -->
+  <div class="space-y-4">
+    @if (loadingData) {
+      <div class="skeleton-section-header-row">
+        <div class="skeleton-block skeleton-section-header"></div>
+        <div class="skeleton-block skeleton-section-header__see-all"></div>
+      </div>
+
+      <div class="transaction-list--skeleton">
+        <div class="transaction-list-skeleton__rows">
+          @for (i of [1, 2, 3, 4]; track i) {
+            <div class="transaction-row--skeleton">
+              <div class="transaction-row-skeleton__left">
+                <div class="skeleton-block transaction-row-skeleton__icon"></div>
+                <div class="transaction-row-skeleton__text">
+                  <div class="skeleton-block transaction-row-skeleton__title"></div>
+                  <div class="skeleton-block transaction-row-skeleton__timestamp"></div>
+                </div>
+              </div>
+
+              <div class="skeleton-block transaction-row-skeleton__amount"></div>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div>
+        <app-section-header
+          title="Plan transactions"
+          seeAllText="See all"
+          (clickSeeAll)="onSeeAllTransactions()"
+        ></app-section-header>
+      </div>
+      @for (tx of transactions(); track tx.id) {
+        <app-transaction-list
+          [transaction]="tx"
+          [currencyCode]="currencyCode"
+          [hidden]="balanceHidden"
+          (rowSelected)="showTransactionDetailsModal($event)"
+        ></app-transaction-list>
+      } @empty {
+        <app-no-content
+          title="No transactions yet"
+          description="There are no transactions yet"
+        ></app-no-content>
+      }
+    }
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<main class="flex-grow flex flex-col justify-center transition-content">
+  <div class="space-y-8">
+    <div class="space-y-3">
+      <h1
+        class="text-3xl lg:text-4xl font-bold font-sans tracking-tight text-brand-text-title leading-tight"
+      >
+        Verify it’s you
+      </h1>
+      <p class="text-sm text-brand-text-body font-sans leading-relaxed">
+        We need a quick face verification. It only takes a few seconds
+      </p>
+    </div>
+    <div class="space-y-8">
+      <img
+        alt="Face Verification Sample"
+        src="assets/images/face-scan/face-verification-sample.png"
+        class="object-contain !h-[342px] !w-[395px] mx-auto bg-[#cdcdcd]"
+      />
+      <app-custom-button (clicked)="goToFaceScan()"></app-custom-button>
+    </div>
+  </div>
+</main>

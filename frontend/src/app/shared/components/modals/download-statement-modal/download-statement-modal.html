@@ -1,0 +1,47 @@
+<app-content-modal [title]="modalTitle" [showCloseButton]="true" (close)="onClose()">
+  <div class="space-y-5">
+    <div class="statement-form__date-range">
+      <div class="space-y-1 !text-left">
+        <app-custom-input
+          label="Start date"
+          type="date"
+          placeholder="dd/mm/yyyy"
+          [max]="maxStartDate()"
+          [formField]="statementForm.startDate"
+        ></app-custom-input>
+        @if (statementForm.startDate().touched() && statementForm.startDate().invalid()) {
+          @for (error of statementForm.startDate().errors(); track error) {
+            <mat-error class="text-error-text text-xs">{{ error.message }}</mat-error>
+          }
+        }
+      </div>
+
+      <div class="space-y-1 !text-left">
+        <app-custom-input
+          label="End date"
+          type="date"
+          placeholder="dd/mm/yyyy"
+          [min]="minEndDate()"
+          [max]="currentDate"
+          [formField]="statementForm.endDate"
+        ></app-custom-input>
+        @if (statementForm.endDate().touched() && statementForm.endDate().invalid()) {
+          @for (error of statementForm.endDate().errors(); track error) {
+            <mat-error class="text-error-text text-xs">{{ error.message }}</mat-error>
+          }
+        }
+      </div>
+    </div>
+
+    @if (errorMessage()) {
+      <mat-error class="text-error-text text-xs text-center block">{{ errorMessage() }}</mat-error>
+    }
+
+    <app-custom-button
+      label="Download"
+      [loading]="downloading()"
+      loadingLabel="Downloading..."
+      (clicked)="onDownload()"
+    ></app-custom-button>
+  </div>
+</app-content-modal>

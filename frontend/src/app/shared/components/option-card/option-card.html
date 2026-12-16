@@ -1,0 +1,42 @@
+<div
+  class="group p-6 bg-brand-card-bg-primary rounded-2xl border border-brand-border transition-all duration-300 shadow-lg flex items-center justify-between"
+  [class.cursor-pointer]="!disabled"
+  [class.hover:bg-brand-card-hover]="!disabled"
+  [class.hover:border-brand-border-hover]="!disabled"
+  [class.active:scale-[0.98]]="!disabled"
+  [class.opacity-50]="disabled"
+  [class.cursor-not-allowed]="disabled"
+  [routerLink]="disabled ? null : route"
+>
+  <div class="flex-1 pr-6">
+    <div class="flex items-center gap-2.5">
+      <h3
+        class="text-lg font-semibold font-sans text-brand-text-title transition-colors duration-200"
+        [class.group-hover:text-brand-primary]="!disabled"
+      >
+        {{ title }}
+      </h3>
+      @if (disabled) {
+        <span
+          class="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-brand-border/60 text-brand-text-body"
+        >
+          Coming Soon
+        </span>
+      }
+    </div>
+    <p class="text-xs text-brand-text-body mt-2 font-sans leading-relaxed">
+      {{ description }}
+    </p>
+  </div>
+  <div
+    class="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center shadow-md transition-all duration-300"
+    [class.bg-brand-primary]="!disabled"
+    [class.text-brand-primary-text]="!disabled"
+    [class.group-hover:scale-110]="!disabled"
+    [class.group-hover:bg-brand-primary-hover]="!disabled"
+    [class.bg-brand-border]="disabled"
+    [class.text-brand-text-body]="disabled"
+  >
+    <mat-icon svgIcon="forward-arrow" class="!w-5 !h-5"></mat-icon>
+  </div>
+</div>

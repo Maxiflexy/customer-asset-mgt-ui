@@ -1,0 +1,28 @@
+.name-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 640px;
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--brand-text-title);
+    letter-spacing: -0.01em;
+  }
+
+  // Hint text
+  &__hint {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--brand-text-body);
+  }
+
+  // CTA
+  &__action {
+    position: sticky;
+    bottom: 0;
+    padding: 16px 0;
+  }
+}

@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="icon-tile"
+  [class.icon-tile--danger]="variant === 'danger'"
+  [disabled]="disabled"
+  (click)="!disabled && activate.emit()"
+>
+  <span class="icon-tile__icon-wrap" [class.icon-tile__icon-wrap--circled]="circled">
+    <mat-icon [svgIcon]="icon"></mat-icon>
+  </span>
+  <span class="icon-tile__label">{{ label }}</span>
+</button>

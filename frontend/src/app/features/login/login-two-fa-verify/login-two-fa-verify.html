@@ -1,0 +1,40 @@
+<main class="flex-grow flex flex-col justify-center transition-content">
+  <div class="space-y-8">
+    <div class="space-y-2">
+      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+        Two-factor authentication
+      </h1>
+      <p class="text-sm text-brand-text-body leading-relaxed">
+        Open your authenticator app and enter the 6-digit code to continue.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      <div>
+        <app-custom-input
+          label="Verification code"
+          placeholder="Enter 6-digit code"
+          type="number"
+          [formField]="codeField"
+        ></app-custom-input>
+      </div>
+
+      <div>
+        <app-custom-button
+          label="Verify"
+          loadingLabel="Verifying..."
+          [loading]="store.loading()"
+          [disabled]="!canSubmit"
+          (clicked)="onSubmit()"
+        ></app-custom-button>
+      </div>
+
+      <p class="text-center text-sm text-brand-text-body">
+        Lost access to your authenticator?
+        <a class="!text-brand-primary font-semibold !underline" [routerLink]="recoveryRoute">
+          Recover your account
+        </a>
+      </p>
+    </div>
+  </div>
+</main>

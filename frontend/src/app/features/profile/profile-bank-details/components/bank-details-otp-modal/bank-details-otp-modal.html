@@ -1,0 +1,15 @@
+<app-content-modal [showCloseButton]="true" title="Enter OTP" (close)="onClose()">
+  <div class="space-y-6">
+    <div>
+      <app-custom-otp
+        [mask]="false"
+        [length]="6"
+        [autofocus]="true"
+        (otpChange)="onOtpChange($event)"
+      ></app-custom-otp>
+    </div>
+    <div>
+      <app-custom-button label="Continue" (clicked)="onProceed()"></app-custom-button>
+    </div>
+  </div>
+</app-content-modal>

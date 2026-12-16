@@ -1,0 +1,55 @@
+<div class="plan-balance-card">
+  <div class="plan-balance-card__glow" aria-hidden="true"></div>
+
+  <div class="plan-balance-card__main space-y-1">
+    <span class="plan-balance-card__label">Total Portfolio Value</span>
+    <div class="plan-balance-card__value-row">
+      <div>
+        <h2 class="plan-balance-card__value">
+          @if (hidden) {
+            ••••••••
+          } @else {
+            <app-digit-carousel
+              [value]="balance"
+              [currencySymbol]="currencySymbols[currencyCode]"
+              [decimals]="2"
+            />
+          }
+        </h2>
+        <span class="text-2xs text-brand-text-body mt-4 block text-solid-text-body"
+          >Returns update daily</span
+        >
+      </div>
+
+      <div class="ms-auto">
+        <div class="plan-balance-card__balance-row">
+          <button class="plan-balance-card__balance-toggle" (click)="toggleVisibility.emit()">
+            <mat-icon class="!w-[24px] !h-[24px] !text-xl !text-solid-text-body">{{
+              !hidden ? 'visibility' : 'visibility_off'
+            }}</mat-icon>
+          </button>
+        </div>
+        <div class="mt-2">
+          <span class="text-[#FCDEDE] flex items-center gap-2 text-2xs">
+            <mat-icon svgIcon="trend-up" class="!w-[14px] !h-[14px]"></mat-icon>
+            {{ assetClassLabel | replace: '_' : ' ' | titlecase }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <button type="button" class="performance-row" (click)="performanceClick.emit()">
+  <div class="performance-row__left">
+    <span class="performance-row__label">Performance</span>
+    <span class="performance-row__change"
+      >{{ performanceChangePercent >= 0 ? '+' : '' }}{{ performanceChangePercent }}%</span
+    >
+    <span class="performance-row__divider">|</span>
+    <span class="performance-row__amount">
+      {{ hidden ? '••••••' : formattedPerformanceAmount }}
+    </span>
+  </div>
+  <mat-icon class="performance-row__chevron">chevron_right</mat-icon>
+</button> -->

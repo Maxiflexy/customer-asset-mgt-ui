@@ -1,0 +1,226 @@
+@if (type === 'amount') {
+  <div class="space-y-2">
+    <label class="block text-sm tracking-widest text-brand-text-body select-none">
+      {{ label }}
+    </label>
+    <div class="relative">
+      @if (currencySymbol) {
+        <div
+          class="absolute flex items-center bg-transparent px-4 py-3.5 rounded-tl-xl rounded-bl-xl h-full text-brand-text-title text-sm font-medium select-none"
+        >
+          {{ currencySymbol }}
+        </div>
+      }
+      <input
+        matInput
+        type="text"
+        [placeholder]="placeholder"
+        class="custom-input"
+        [class.!pl-12]="currencySymbol"
+        [value]="amountDisplay()"
+        [disabled]="disabled"
+        inputmode="decimal"
+        autocomplete="off"
+        (input)="onAmountInput($event)"
+        (blur)="onAmountBlur()"
+      />
+    </div>
+  </div>
+}
+
+@if (type === 'text' || type === 'number' || type === 'email' || type === 'phone') {
+  <div class="space-y-2">
+    <label class="block text-sm tracking-widest text-brand-text-body select-none">
+      {{ label }}
+    </label>
+    <div class="relative">
+      @if (icon) {
+        <div
+          class="absolute flex items-center bg-transparent px-4 py-3.5 rounded-tl-xl rounded-bl-xl h-full text-brand-text-title text-sm font-medium select-none"
+        >
+          <ng-content></ng-content>
+        </div>
+      }
+      @switch (type) {
+        @case ('number') {
+          <input
+            matInput
+            [placeholder]="placeholder"
+            class="custom-input"
+            [class.!pl-12]="icon"
+            [formField]="formField"
+            appNumberOnly
+          />
+        }
+        @case ('email') {
+          <input
+            matInput
+            type="email"
+            [placeholder]="placeholder"
+            class="custom-input"
+            [class.!pl-12]="icon"
+            [formField]="formField"
+          />
+        }
+        @case ('phone') {
+          <input
+            matInput
+            type="text"
+            [placeholder]="placeholder"
+            class="custom-input"
+            [class.!pl-12]="icon"
+            inputmode="tel"
+            [formField]="formField"
+            appNumberOnly
+          />
+        }
+        @default {
+          <input
+            matInput
+            type="text"
+            [placeholder]="placeholder"
+            class="custom-input"
+            [class.!pl-12]="icon"
+            [formField]="formField"
+          />
+        }
+      }
+    </div>
+  </div>
+}
+
+@if (type === 'password') {
+  <div class="space-y-2">
+    <label class="block text-sm tracking-widest text-brand-text-body select-none">
+      {{ label }}
+    </label>
+    <div class="relative">
+      <input
+        matInput
+        [type]="showPassword ? 'text' : 'password'"
+        [placeholder]="placeholder"
+        class="custom-input !pe-18"
+        [formField]="formField"
+      />
+      <div
+        class="absolute right-0 flex items-center bg-transparent px-4 py-3.5 top-0 rounded-tl-xl rounded-bl-xl h-full text-brand-text-title text-sm font-medium select-none"
+      >
+        <mat-icon
+          (click)="toggleType()"
+          class="material-icons-outlined text-xl cursor-pointer !text-brand-text-body !text-xl"
+        >
+          {{ showPassword ? 'visibility' : 'visibility_off' }}
+        </mat-icon>
+      </div>
+    </div>
+  </div>
+}
+
+@if (type === 'select') {
+  <div class="space-y-2">
+    <label class="block text-sm tracking-widest text-brand-text-body select-none">
+      {{ label }}
+    </label>
+
+    <mat-select
+      [placeholder]="placeholder"
+      panelClass="custom-select-panel"
+      class="custom-input custom-mat-select"
+      [class.!pl-18]="icon"
+      (selectionChange)="onSelect($event.value)"
+      [formField]="formField"
+    >
+      <mat-option value="">{{ placeholder }}</mat-option>
+      @for (option of options; track $index) {
+        <mat-option [value]="getOptionValue(option)">
+          {{ getOptionLabel(option) }}
+        </mat-option>
+      }
+    </mat-select>
+  </div>
+}
+
+@if (type === 'search-select') {
+  <div class="space-y-2">
+    <label class="block text-[14px] tracking-widest text-brand-text-body select-none">
+      {{ label }}
+    </label>
+    <div class="relative">
+      <input
+        matInput
+        [matAutocomplete]="auto"
+        [placeholder]="placeholder"
+        class="custom-input"
+        [class.!pl-18]="icon"
+        [value]="searchText()"
+        (input)="onSearchInput($event)"
+        (blur)="onSearchBlur()"
+      />
+      <mat-autocomplete
+        #auto="matAutocomplete"
+        panelClass="custom-autocomplete-panel"
+        (optionSelected)="onSearchSelect($event)"
+      >
+        @for (option of filteredOptions(); track $index) {
+          <mat-option [value]="getOptionValue(option)">
+            {{ getOptionLabel(option) }}
+          </mat-option>
+        }
+      </mat-autocomplete>
+    </div>
+  </div>
+}
+
+@if (type === 'date') {
+  <div class="space-y-2">
+    <label
+      for="dob-input"
+      class="block text-sm tracking-widest text-brand-text-body select-none"
+    >
+      {{ label }}
+    </label>
+
+    <div class="relative">
+      <input
+        matInput
+        id="dob-input"
+        [matDatepicker]="picker"
+        [placeholder]="placeholder"
+        class="custom-input custom-date-input"
+        [class.!pl-18]="icon"
+        [min]="min"
+        [max]="max"
+        readonly
+        [formField]="formField"
+        (click)="picker.open()"
+      />
+
+      <mat-datepicker-toggle
+        [for]="picker"
+        class="custom-date-toggle absolute right-1 top-1/2 -translate-y-1/2"
+        [class.!hidden]="disabled"
+      >
+        <mat-icon matDatepickerToggleIcon svgIcon="calendar"></mat-icon>
+      </mat-datepicker-toggle>
+
+      <mat-datepicker #picker panelClass="custom-date-panel"></mat-datepicker>
+    </div>
+  </div>
+}
+
+@if (type === 'textarea') {
+  <div class="space-y-2">
+    <label class="block text-sm tracking-widest text-brand-text-body select-none">
+      {{ label }}
+    </label>
+    <div class="relative">
+      <textarea
+        matInput
+        [placeholder]="placeholder"
+        class="custom-input custom-textarea"
+        [formField]="formField"
+        [rows]="rows"
+      ></textarea>
+    </div>
+  </div>
+}

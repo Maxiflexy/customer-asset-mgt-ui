@@ -1,0 +1,70 @@
+<div class="date-picker">
+  <div class="date-picker__calendars">
+    <!-- Left calendar -->
+    <div class="calendar">
+      <div class="calendar__header">
+        <button class="calendar__nav" (click)="prevMonth()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span class="calendar__month-label">{{ leftMonthLabel }}</span>
+      </div>
+      <div class="calendar__grid">
+        @for (day of DAYS; track day) {
+          <div class="calendar__day-name">{{ day }}</div>
+        }
+        @for (day of leftDays(); track day.date.valueOf()) {
+          <div
+            class="calendar__day"
+            [ngClass]="{
+              'calendar__day--other-month': !day.inCurrentMonth,
+              'calendar__day--today': day.isToday && !isSelected(day),
+              'calendar__day--selected': isSelected(day),
+              'calendar__day--in-range': isInRange(day),
+            }"
+            (click)="onDayClick(day)"
+            (mouseenter)="onDayHover(day)"
+          >
+            {{ day.date.date() }}
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right calendar -->
+    <div class="calendar">
+      <div class="calendar__header">
+        <span class="calendar__month-label">{{ rightMonthLabel }}</span>
+        <button class="calendar__nav" (click)="nextMonth()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+      <div class="calendar__grid">
+        @for (day of DAYS; track day) {
+          <div class="calendar__day-name">{{ day }}</div>
+        }
+        @for (day of rightDays(); track day.date.valueOf()) {
+          <div
+            class="calendar__day"
+            [ngClass]="{
+              'calendar__day--other-month': !day.inCurrentMonth,
+              'calendar__day--today': day.isToday && !isSelected(day),
+              'calendar__day--selected': isSelected(day),
+              'calendar__day--in-range': isInRange(day),
+            }"
+            (click)="onDayClick(day)"
+            (mouseenter)="onDayHover(day)"
+          >
+            {{ day.date.date() }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="date-picker__actions">
+    <button class="picker-btn picker-btn--cancel" (click)="cancel()">Cancel</button>
+    <button class="picker-btn picker-btn--apply" [disabled]="!canApply" (click)="apply()">
+      Apply
+    </button>
+  </div>
+</div>

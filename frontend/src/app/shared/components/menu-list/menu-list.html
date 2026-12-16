@@ -1,0 +1,77 @@
+@if (loading) {
+  <div class="menu-list menu-list--skeleton">
+    <div class="skeleton-block menu-list-skeleton__title"></div>
+
+    <div class="menu-list__items">
+      @for (i of [1, 2, 3, 4]; track i) {
+        <div class="menu-row menu-row--skeleton">
+          <div class="menu-row__left">
+            <div class="skeleton-block menu-row-skeleton__icon"></div>
+            <div class="skeleton-block menu-row-skeleton__label"></div>
+          </div>
+
+          <div class="menu-row__right">
+            <div class="skeleton-block menu-row-skeleton__chevron"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="menu-list">
+    @if (title) {
+      <h3 class="menu-list__title">{{ title }}</h3>
+    }
+
+    <div class="menu-list__items">
+      @for (item of items; track $index) {
+        @if (item?.external) {
+          <a
+            class="menu-row"
+            (click)="itemSelected.emit(item)"
+            [target]="item?.target"
+            [href]="item?.link"
+          >
+            <div class="menu-row__left">
+              <div class="menu-row__icon">
+                <mat-icon [svgIcon]="item.icon"></mat-icon>
+              </div>
+              <span class="menu-row__label">{{ item.label }}</span>
+            </div>
+
+            <div class="menu-row__right">
+              @if (item?.external) {
+                <mat-icon class="menu-row__export" svgIcon="export"></mat-icon>
+              } @else {
+                <mat-icon class="menu-row__chevron" svgIcon="front-arrow-2"></mat-icon>
+              }
+            </div>
+          </a>
+        } @else {
+          <a class="menu-row" (click)="itemSelected.emit(item)" [routerLink]="item?.route">
+            <div class="menu-row__left">
+              <div class="menu-row__icon">
+                <mat-icon [svgIcon]="item.icon"></mat-icon>
+              </div>
+              <span class="menu-row__label">{{ item.label }}</span>
+            </div>
+
+            <div class="menu-row__right">
+              @if (item.badge) {
+                <span class="menu-row__badge" [class]="'menu-row__badge--' + item.badgeStatus">
+                  <span class="menu-row__badge-dot"></span>
+                  {{ item.badge }}
+                </span>
+              }
+              @if (item?.external) {
+                <mat-icon class="menu-row__export" svgIcon="export"></mat-icon>
+              } @else {
+                <mat-icon class="menu-row__chevron" svgIcon="front-arrow-2"></mat-icon>
+              }
+            </div>
+          </a>
+        }
+      }
+    </div>
+  </div>
+}

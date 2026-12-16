@@ -1,0 +1,73 @@
+<div class="profile-referral">
+  <div class="profile-referral__top-row">
+    <app-back-button></app-back-button>
+    <span class="profile-referral__heading">Referrals</span>
+  </div>
+
+  @if (store.fetchingReferrals()) {
+    <div class="profile-referral__loading">
+      <app-sm-spinner></app-sm-spinner>
+    </div>
+  } @else {
+    <div class="referral-stats">
+      <div class="referral-stat-card">
+        <span class="referral-stat-card__label">Referred Signups</span>
+        <span class="referral-stat-card__value">{{ totalReferred }}</span>
+      </div>
+    </div>
+
+    <div class="referral-cards">
+      <div class="referral-earn-card">
+        <span class="referral-earn-card__icon">🎁</span>
+        <h3 class="referral-earn-card__title">Refer and earn</h3>
+        <p class="referral-earn-card__subtitle">Refer a friend and earn up to 2% commission.</p>
+        <div class="referral-earn-card__code-row">
+          <div class="referral-earn-card__code-block">
+            <span class="referral-earn-card__code-label">Your referral code</span>
+            <span class="referral-earn-card__code">{{ referralCode || '-' }}</span>
+          </div>
+          @if (referralCode) {
+            <app-custom-copy-button [value]="referralCode"></app-custom-copy-button>
+          }
+        </div>
+      </div>
+
+      @if (referralLink) {
+        <div class="referral-link-card">
+          <span class="referral-link-card__label">Your referral link</span>
+          <span class="referral-link-card__url">{{ referralLink }}</span>
+          <app-custom-copy-button [value]="referralLink"></app-custom-copy-button>
+        </div>
+      }
+    </div>
+
+    <div class="referral-history">
+      <app-section-header title="Referral history"></app-section-header>
+
+      @if (referredCustomers.length > 0) {
+        <div class="referral-history__list">
+          @for (customer of referredCustomers; track customer.email) {
+            <div class="referral-history__item">
+              <ngx-avatars
+                [name]="customer.firstName + ' ' + customer.lastName"
+                [size]="40"
+                bgColor="var(--brand-primary)"
+                fgColor="var(--solid-bg)"
+              ></ngx-avatars>
+              <div class="referral-history__info">
+                <span class="referral-history__name">{{ customer.firstName }} {{ customer.lastName }}</span>
+                <span class="referral-history__sub">{{ customer.phoneNumber }} • {{ customer.email }}</span>
+              </div>
+              <mat-icon class="referral-history__chevron">chevron_right</mat-icon>
+            </div>
+          }
+        </div>
+      } @else {
+        <app-no-content
+          title="It looks pretty empty here..."
+          description="You don't have any referrals yet. They'd appear here."
+        ></app-no-content>
+      }
+    </div>
+  }
+</div>

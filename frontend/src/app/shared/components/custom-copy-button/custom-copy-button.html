@@ -1,0 +1,8 @@
+<button
+  type="button"
+  class="copy-btn"
+  [matTooltip]="clipboardService.copied() ? 'Copied!' : 'Copy'"
+  (click)="copy()"
+>
+  <mat-icon>{{ clipboardService.copied() ? 'check' : 'content_copy' }}</mat-icon>
+</button>

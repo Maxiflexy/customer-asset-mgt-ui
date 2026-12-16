@@ -1,0 +1,35 @@
+<button
+  type="button"
+  class="product-card h-full"
+  [class.product-card--selected]="selected"
+  [class.product-card--no-badge]="!risk && badge === undefined"
+  (click)="cardSelected.emit()"
+>
+  @if (canSelect) {
+    <mat-radio-button
+      class="product-card__radio"
+      [checked]="selected"
+      (click)="$event.stopPropagation()"
+    ></mat-radio-button>
+  }
+
+  <img [src]="img" [alt]="title" class="product-card__img" />
+
+  <h4 class="product-card__title">{{ title | replace: '_' : ' ' | titlecase }}</h4>
+
+  @if (risk) {
+    <span
+      class="product-card__badge product-card__badge--risk product-card__badge--{{
+        risk | lowercase
+      }}"
+    >
+      <span class="product-card__badge-dot"></span>
+      {{ riskLabel }}
+    </span>
+  } @else if (badge !== undefined) {
+    <span class="product-card__badge product-card__badge--rate">
+      <span class="product-card__badge-dot product-card__badge-dot--rate"></span>
+      {{ badge }}
+    </span>
+  }
+</button>

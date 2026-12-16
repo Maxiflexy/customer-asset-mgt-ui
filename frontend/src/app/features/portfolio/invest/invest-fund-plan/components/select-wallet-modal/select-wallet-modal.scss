@@ -1,0 +1,58 @@
+.wallet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wallet-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.wallet-btn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--brand-card-bg-primary);
+  }
+}
+
+.wallet-flag {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.wallet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.wallet-label {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--brand-text-title);
+}
+
+.wallet-balance {
+  font-size: var(--font-size-sm);
+  color: var(--brand-text-body);
+}
+
+.wallet-divider {
+  border: none;
+  border-top: 1px solid var(--brand-border);
+  margin: 0;
+}

@@ -1,0 +1,19 @@
+<div
+  class="toggle-row"
+  [class.toggle-row--selectable]="selectable"
+  (click)="onRowClick()"
+>
+  <div class="toggle-row__left">
+    <div class="toggle-row__icon">
+      <mat-icon [svgIcon]="icon">{{ icon }}</mat-icon>
+    </div>
+    <span class="toggle-row__label">{{ label }}</span>
+  </div>
+
+  <mat-slide-toggle
+    [checked]="checked"
+    [disabled]="disabled"
+    (click)="onToggleClick($event)"
+    (change)="onToggleChange($event)"
+  ></mat-slide-toggle>
+</div>

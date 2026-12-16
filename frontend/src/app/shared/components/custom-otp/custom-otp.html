@@ -1,0 +1,33 @@
+<div class="space-y-4">
+  <div>
+    <ngx-otp-input
+      inputMode="numeric"
+      [mask]="mask"
+      [length]="length"
+      (otpChange)="onOtpChange($event)"
+      [autoFocus]="autofocus"
+    ></ngx-otp-input>
+  </div>
+  @if (showResendTimer) {
+    @if (countdown() > 0) {
+      <p class="text-xs text-brand-text-body leading-relaxed">
+        Resend code in <span class="text-brand-primary font-bold">{{ countdown() }}s</span>
+      </p>
+    } @else {
+      <p class="text-xs text-brand-text-body leading-relaxed">
+        Didn't receive the code?
+        @if (resending) {
+          <span class="text-xs text-brand-text-body">Sending...</span>
+        } @else {
+          <button
+            type="button"
+            class="!text-brand-primary font-bold underline cursor-pointer bg-transparent border-0 p-0 inline focus:outline-none"
+            (click)="onResend()"
+          >
+            Resend
+          </button>
+        }
+      </p>
+    }
+  }
+</div>

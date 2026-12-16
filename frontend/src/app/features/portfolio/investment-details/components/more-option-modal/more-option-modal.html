@@ -1,0 +1,32 @@
+<app-content-modal title="More options" [showCloseButton]="true" (close)="onClose()">
+  <ul class="divide-y divide-brand-border/60">
+    @for (option of options; track $index) {
+      <li>
+        <button
+          type="button"
+          class="group flex w-full items-center gap-4 px-3 py-4 text-left transition-all duration-200 ease-out hover:bg-brand-card-bg-primary/40 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/50 focus-visible:ring-offset-2"
+          (click)="option.action()"
+        >
+          <div
+            class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-brand-card-bg-primary text-brand-text-title ring-1 ring-inset ring-brand-border/40 transition-transform duration-200 ease-out group-hover:scale-105 group-hover:bg-brand-primary/10 group-hover:text-brand-primary"
+          >
+            <mat-icon
+              class="!h-5 !w-5 !text-xl"
+              [class.!text-error-text]="option.actionType === 'destructive'"
+              [class.!text-brand-text-title]="option.actionType === 'neutral'"
+              aria-hidden="true"
+              >{{ option.icon }}</mat-icon
+            >
+          </div>
+
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <p class="font-semibold leading-tight !text-brand-text-title">{{ option.title }}</p>
+            <p class="text-sm leading-snug text-brand-text-body line-clamp-2">
+              {{ option.description }}
+            </p>
+          </div>
+        </button>
+      </li>
+    }
+  </ul>
+</app-content-modal>

@@ -1,0 +1,41 @@
+<mat-sidenav-container
+  class="app-shell"
+  [class.app-shell--collapsed]="sidenavCollapsed && !isMobile"
+  autosize
+>
+  <mat-sidenav
+    #sidenav
+    class="app-shell__sidenav"
+    [class.app-shell__sidenav--collapsed]="sidenavCollapsed && !isMobile"
+    [mode]="sidenavMode"
+    [opened]="sidenavOpened"
+    [fixedInViewport]="isMobile"
+    (closedStart)="onSidenavClosed()"
+  >
+    <app-sidebar
+      [collapsed]="sidenavCollapsed"
+      [isMobile]="isMobile"
+      [darkMode]="themeService.resolvedTheme()"
+      (darkModeChange)="onDarkModeChange($event)"
+      (logout)="onLogout()"
+      (closeRequested)="sidenav.close()"
+    ></app-sidebar>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="app-shell__content">
+    <app-topbar
+      [greetingName]="firstName"
+      [user]="{ name: firstName, avatarUrl: headerAvatarUrl }"
+      [upcomingEventsCount]="0"
+      (sidebarToggle)="onSidebarToggle()"
+      (logout)="onLogout()"
+      (profile)="goToProfile()"
+    ></app-topbar>
+
+    <main class="app-shell__main">
+      <div class="app-shell__main-inner">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

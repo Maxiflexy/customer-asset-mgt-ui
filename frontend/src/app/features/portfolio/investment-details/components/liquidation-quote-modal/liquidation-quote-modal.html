@@ -1,0 +1,114 @@
+<app-content-modal [showCloseButton]="true" (close)="onClose()">
+  @if (store.loadingLiquidationQuote()) {
+    <div class="liquidation-quote liquidation-quote--skeleton space-y-10">
+      <div class="space-y-6 flex flex-col items-center">
+        <div class="skeleton-block liquidation-quote-skeleton__title"></div>
+        <div class="skeleton-block liquidation-quote-skeleton__status"></div>
+      </div>
+
+      <ul class="divide-y divide-brand-border/60">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <li class="group flex w-full items-center gap-4 py-4 justify-between">
+            <div class="skeleton-block liquidation-quote-skeleton__label"></div>
+            <div class="skeleton-block liquidation-quote-skeleton__value"></div>
+          </li>
+        }
+      </ul>
+
+      <div class="space-y-4 pt-4">
+        <div class="skeleton-block liquidation-quote-skeleton__btn"></div>
+        <div class="skeleton-block liquidation-quote-skeleton__btn"></div>
+      </div>
+    </div>
+  } @else {
+    <div class="liquidation-quote space-y-10">
+      <div class="space-y-6 flex flex-col items-center text-center">
+        <h1 class="liquidation-quote__title">
+          {{ store.liquidationQuote()?.netPayoutAmount || 0 | money }}
+        </h1>
+        @if (store.liquidationQuote()?.accountClosureReason) {
+          <span
+            class="status-indicator"
+            [ngClass]="{
+              'status-indicator__pending':
+                store.liquidationQuote()?.accountClosureReason === 'EARLY_TERMINATION',
+              'status-indicator__success':
+                store.liquidationQuote()?.accountClosureReason === 'MATURITY',
+            }"
+          >
+            {{ store.liquidationQuote()?.accountClosureReason | replace: '_' : ' ' | titlecase }}
+          </span>
+        }
+      </div>
+
+      <ul class="divide-y divide-brand-border/60">
+        <!-- <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Deposit Amount</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ store.liquidationQuote()?.depositAmount || 0 | money }}
+          </p>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Interest Amount</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ store.liquidationQuote()?.interestAmount || 0 | money }}
+          </p>
+        </li> -->
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Payout Amount</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ store.liquidationQuote()?.payoutAmount || 0 | money }}
+          </p>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Closure Reason</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ store.liquidationQuote()?.accountClosureReason | replace: '_' : ' ' | titlecase }}
+          </p>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Close Date</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ store.liquidationQuote()!.closeDate | dateFormat: 'DD MMMM YYYY' }}
+          </p>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Investment ID</p>
+          <div class="flex gap-2 items-center">
+            <p class="font-medium !text-brand-text-title truncate max-w-[150px]">
+              {{ store.liquidationQuote()?.investmentId }}
+            </p>
+            @if (store.liquidationQuote()?.investmentId) {
+              <div>
+                <app-custom-copy-button
+                  [value]="store.liquidationQuote()!.investmentId"
+                ></app-custom-copy-button>
+              </div>
+            }
+          </div>
+        </li>
+      </ul>
+
+      <div class="space-y-4 pt-8">
+        <div>
+          <app-custom-button
+            label="Close"
+            extraClass="outline"
+            (clicked)="onClose()"
+          ></app-custom-button>
+        </div>
+
+        @if (store.liquidationQuote()?.canLiquidate) {
+          <div>
+            <app-custom-button
+              label="Proceed to liquidate"
+              [loading]="store.loadingLiquidation()"
+              loadingLabel="Please wait..."
+              (clicked)="onProceed()"
+            ></app-custom-button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</app-content-modal>

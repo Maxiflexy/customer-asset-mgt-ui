@@ -1,0 +1,177 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Personal information
+    </h1>
+    <p class="text-base text-brand-text-body leading-relaxed">
+      Please review your personal information and update where necessary
+    </p>
+  </div>
+
+  <form class="space-y-8 pt-1">
+    <div class="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 gap-4 space-y-2">
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Title"
+            type="select"
+            placeholder="Select option"
+            [options]="titles"
+            [formField]="personalInfoForm.title"
+          ></app-custom-input>
+        </div>
+        @if (personalInfoForm.title().touched() && personalInfoForm.title().invalid()) {
+          @for (error of personalInfoForm.title().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="space-y-2">
+        <div>
+          <app-custom-input
+            label="First Name"
+            placeholder="eg: Managi"
+            [formField]="personalInfoForm.firstName"
+          ></app-custom-input>
+        </div>
+        @if (personalInfoForm.firstName().touched() && personalInfoForm.firstName().invalid()) {
+          @for (error of personalInfoForm.firstName().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="space-y-2">
+        <div>
+          <app-custom-input
+            label="Last Name"
+            placeholder="eg: Nweke"
+            [formField]="personalInfoForm.lastName"
+          ></app-custom-input>
+        </div>
+
+        @if (personalInfoForm.lastName().touched() && personalInfoForm.lastName().invalid()) {
+          @for (error of personalInfoForm.lastName().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Phone Number"
+            type="phone"
+            placeholder="09000000000"
+            [icon]="true"
+            [formField]="personalInfoForm.phoneNumber"
+            ><span class="text-brand-text-body">NG</span></app-custom-input
+          >
+        </div>
+
+        @if (personalInfoForm.phoneNumber().touched() && personalInfoForm.phoneNumber().invalid()) {
+          @for (error of personalInfoForm.phoneNumber().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Email Address"
+            [icon]="true"
+            type="email"
+            [formField]="personalInfoForm.email"
+          >
+            <mat-icon svgIcon="mail" class="!w-[16px] !h-[13px] !text-brand-text-body"></mat-icon>
+          </app-custom-input>
+        </div>
+
+        @if (personalInfoForm.email().touched() && personalInfoForm.email().invalid()) {
+          @for (error of personalInfoForm.email().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Gender"
+            type="select"
+            placeholder="Select option"
+            [options]="genderOption"
+            [formField]="personalInfoForm.gender"
+          >
+          </app-custom-input>
+        </div>
+
+        @if (personalInfoForm.gender().touched() && personalInfoForm.gender().invalid()) {
+          @for (error of personalInfoForm.gender().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      <div class="col-span-2 space-y-2">
+        <div>
+          <p class="mb-2">
+            Do you hold a prominent public position, or are closely connected to someone who holds
+            one?
+          </p>
+          <mat-radio-group [formField]="personalInfoForm.politicallyExposed">
+            <mat-radio-button [value]="true">Yes</mat-radio-button>
+            <mat-radio-button [value]="false">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        @if (
+          personalInfoForm.politicallyExposed().touched() &&
+          personalInfoForm.politicallyExposed().invalid()
+        ) {
+          @for (error of personalInfoForm.politicallyExposed().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+      @if (personalInfoForm.politicallyExposed().value()) {
+        <div class="col-span-2 space-y-2">
+          <div>
+            <app-custom-input
+              label="Enter details of your political affiliation"
+              type="text"
+              [formField]="personalInfoForm.politicalExposureDetails"
+              placeholder="Enter political exposure details"
+            ></app-custom-input>
+          </div>
+          @if (
+            personalInfoForm.politicalExposureDetails().touched() &&
+            personalInfoForm.politicalExposureDetails().invalid()
+          ) {
+            @for (error of personalInfoForm.politicalExposureDetails().errors(); track error) {
+              <div>
+                <mat-error class="text-error-text">{{ error.message }}</mat-error>
+              </div>
+            }
+          }
+        </div>
+      }
+    </div>
+    <div>
+      <app-custom-button
+        (clicked)="onSubmit()"
+        [loading]="personalInfoForm().submitting()"
+        loadingLabel="Please wait..."
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

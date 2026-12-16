@@ -1,0 +1,94 @@
+<app-content-modal [showCloseButton]="true" (close)="close()">
+  @if (store.loadingPurchaseQuote()) {
+    <div class="purchase-quote purchase-quote--skeleton space-y-10">
+      <div class="space-y-6 flex flex-col items-center">
+        <div class="skeleton-block purchase-quote-skeleton__title"></div>
+        <div class="skeleton-block purchase-quote-skeleton__status"></div>
+      </div>
+
+      <ul class="divide-y divide-brand-border/60">
+        @for (i of [1, 2, 3, 4, 5, 6, 7]; track i) {
+          <li class="group flex w-full items-center gap-4 py-4 justify-between">
+            <div class="skeleton-block purchase-quote-skeleton__label"></div>
+            <div class="skeleton-block purchase-quote-skeleton__value"></div>
+          </li>
+        }
+      </ul>
+
+      <div class="skeleton-block purchase-quote-skeleton__btn mb-4 mt-8"></div>
+    </div>
+  } @else {
+    <div class="purchase-quote space-y-10">
+      <div class="space-y-6 flex flex-col items-center text-center">
+        <h1 class="purchase-quote__title">{{ quote()?.totalDebitAmount || 0 | money }}</h1>
+        <span class="status-indicator status-indicator__pending">Purchase quote</span>
+      </div>
+
+      <ul class="divide-y divide-brand-border/60">
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Product</p>
+          <p class="font-medium !text-brand-text-title">{{ quote()?.productName }}</p>
+        </li>
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Investment amount</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ quote()?.investmentAmount || 0 | money }}
+          </p>
+        </li>
+        @if (store.product()?.categoryClass === 'UNIT_BASED') {
+          <li class="group flex w-full items-center gap-4 py-4 justify-between">
+            <p>Unit price</p>
+            <p class="font-medium !text-brand-text-title">{{ quote()?.unitPrice || 0 | money }}</p>
+          </li>
+          <li class="group flex w-full items-center gap-4 py-4 justify-between">
+            <p>Units</p>
+            <p class="font-medium !text-brand-text-title">{{ quote()?.units }}</p>
+          </li>
+        }
+
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Management fee</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ quote()?.purchaseManagementFee || 0 | money }}
+          </p>
+        </li>
+<!--        @if (quote()?.managementFeeAmount != null) {-->
+<!--          <li class="group flex w-full items-center gap-4 py-4 justify-between">-->
+<!--            <p>Base management fee</p>-->
+<!--            <p class="font-medium !text-brand-text-title">-->
+<!--              {{ quote()!.managementFeeAmount | money }}-->
+<!--            </p>-->
+<!--          </li>-->
+<!--        }-->
+        @if (quote()?.managementFeeBillingFrequency) {
+          <li class="group flex w-full items-center gap-4 py-4 justify-between">
+            <p>Fee billing</p>
+            <p class="font-medium !text-brand-text-title">
+              {{ quote()!.managementFeeBillingFrequency | replace: '_' : ' ' | titlecase }}
+            </p>
+          </li>
+        }
+        <li class="group flex w-full items-center gap-4 py-4 justify-between">
+          <p>Total debit</p>
+          <p class="font-medium !text-brand-text-title">
+            {{ quote()?.totalDebitAmount || 0 | money }}
+          </p>
+        </li>
+        @if (quote()?.outstandingPurchaseManagementFee) {
+          <li class="group flex w-full items-center gap-4 py-4 justify-between">
+            <p>Outstanding purchase management fee</p>
+            <p class="font-medium !text-brand-text-title">
+              {{ quote()!.outstandingPurchaseManagementFee | money }}
+            </p>
+          </li>
+        }
+      </ul>
+
+      <app-custom-button
+        label="Continue to purchase"
+        extraClass="mb-4 mt-8"
+        (clicked)="continueToPurchase()"
+      ></app-custom-button>
+    </div>
+  }
+</app-content-modal>

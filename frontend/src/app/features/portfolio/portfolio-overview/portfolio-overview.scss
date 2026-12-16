@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.portfolio-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @media (min-width: 640px) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    @media (min-width: 640px) {
+      justify-content: flex-end;
+    }
+  }
+
+  &__tool-btn {
+    color: var(--brand-text-title);
+  }
+}

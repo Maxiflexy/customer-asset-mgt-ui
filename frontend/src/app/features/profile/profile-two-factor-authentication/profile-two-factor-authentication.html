@@ -1,0 +1,109 @@
+<div class="profile-2fa">
+  <div class="space-y-4">
+    <div class="top-row">
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <span class="top-row__heading">Two-factor authentication</span>
+    </div>
+
+    <p class="text-brand-text-body text-sm sm:text-base">Let's set up 2FA on your account.</p>
+  </div>
+
+  <div class="profile-2fa__grid">
+    <!-- Steps column -->
+    <div class="profile-2fa__steps">
+      <!-- Step 1: Setup -->
+      <div class="step-card">
+        <div class="step-card__header">
+          <h3 class="step-card__title">Step #1</h3>
+        </div>
+
+        <app-custom-input
+          label="Select Authenticator App"
+          placeholder="Select option"
+          [options]="authenticatorApps"
+          type="select"
+        ></app-custom-input>
+
+        <!-- QR code: mobile only, sits between the dropdown and the instructions -->
+        <div class="profile-2fa__mobile-qr">
+          @if (qrLoading) {
+            <div class="profile-2fa__qr-skeleton profile-2fa__qr-skeleton--sm"></div>
+          } @else if (qrDataUri) {
+            <img [src]="qrDataUri" alt="Scan this QR code with your authenticator app" class="profile-2fa__qr-img profile-2fa__qr-img--sm" />
+          } @else {
+            <div class="profile-2fa__qr-error profile-2fa__qr-error--sm">
+              <mat-icon class="profile-2fa__qr-error-icon">error_outline</mat-icon>
+              <p>QR code unavailable.</p>
+              <button type="button" class="profile-2fa__qr-retry" (click)="retrySetup()">Try again</button>
+            </div>
+          }
+        </div>
+
+        <div class="step-card__copy">
+          <p>Open your choice of Authentication App and scan the QR code on the right.</p>
+
+          <div class="step-card__divider">
+            <span></span>
+            <em>OR</em>
+            <span></span>
+          </div>
+
+          <p>
+            If you're unable to scan the QR code, please enter the code below in your Authentication
+            App. You can also save this code as a backup in case of future setup needs.
+          </p>
+
+          <app-secret-code-field [value]="secretCode"></app-secret-code-field>
+        </div>
+      </div>
+
+      <!-- Step 2: Verification -->
+      <div class="step-card">
+        <div class="step-card__header">
+          <h3 class="step-card__title">Step #2</h3>
+        </div>
+
+        <div class="verify-row">
+          <div class="w-full">
+            <app-custom-input
+              [icon]="true"
+              placeholder="Enter code"
+              type="number"
+              label="Enter the verification code from your authenticator app"
+              [formField]="codeField"
+            >
+              <mat-icon class="verify-row__icon" svgIcon="password-check"></mat-icon>
+            </app-custom-input>
+          </div>
+
+          <div>
+            <app-custom-button
+              label="Done"
+              extraClass="!py-2 !w-[64px] !justify-center mb-1"
+              [disabled]="!canSubmit"
+              [loading]="store.loading()"
+              (click)="submitVerification()"
+            ></app-custom-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop QR sidebar -->
+    <div class="profile-2fa__desktop-qr">
+      @if (qrLoading) {
+        <div class="profile-2fa__qr-skeleton profile-2fa__qr-skeleton--lg"></div>
+      } @else if (qrDataUri) {
+        <img [src]="qrDataUri" alt="Scan this QR code with your authenticator app" class="profile-2fa__qr-img profile-2fa__qr-img--lg" />
+      } @else {
+        <div class="profile-2fa__qr-error profile-2fa__qr-error--lg">
+          <mat-icon class="profile-2fa__qr-error-icon">error_outline</mat-icon>
+          <p>QR code could not be generated.</p>
+          <button type="button" class="profile-2fa__qr-retry" (click)="retrySetup()">Try again</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

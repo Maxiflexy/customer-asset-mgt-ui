@@ -1,0 +1,34 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1
+      class="text-3xl lg:text-4xl font-bold font-sans tracking-tight text-brand-text-title leading-tight"
+    >
+      Do you have an account with Blackcod?
+    </h1>
+    <p class="text-sm text-brand-text-body font-sans leading-relaxed">
+      Please select any of the options below to get started on your wealth curation.
+    </p>
+  </div>
+
+  <!-- Options Stack -->
+  <div class="space-y-4">
+    <!-- Option 1 -->
+    <div>
+      <app-option-card
+        [route]="newRoute"
+        title="No, I’m a new user"
+        description="Select this to create a new account with Blackcod in few minutes."
+      ></app-option-card>
+    </div>
+
+    <!-- Option 2 -->
+    <div>
+      <app-option-card
+        [route]="existingRoute"
+        [disabled]="true"
+        title="Yes, I’m an existing user"
+        description="Select this option to log into your existing account."
+      ></app-option-card>
+    </div>
+  </div>
+</div>

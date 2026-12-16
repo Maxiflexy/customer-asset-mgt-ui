@@ -1,0 +1,37 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Complete registration
+    </h1>
+    <p class="text-sm text-brand-text-body leading-relaxed">
+      Please fill form below to proceed with your account creation.
+    </p>
+  </div>
+
+  <form class="space-y-8 pt-1">
+    <div class="!grid grid-cols-1 sm:grid-cols-2 gap-4 space-y-2">
+      <div>
+        <app-custom-input label="First Name" placeholder="eg: Managi"></app-custom-input>
+      </div>
+      <div>
+        <app-custom-input label="Last Name" placeholder="eg: Nweke"></app-custom-input>
+      </div>
+      <div class="col-span-2">
+        <app-custom-input label="Phone Number" type="phone" placeholder="09000000000" [icon]="true"
+          ><span class="text-brand-text-body">NG</span></app-custom-input
+        >
+      </div>
+      <div class="col-span-2">
+        <app-custom-input label="Email Address" [icon]="true" type="email"
+          ><mat-icon svgIcon="mail" class="!w-[16px] !h-[13px] !text-brand-text-body"></mat-icon
+        ></app-custom-input>
+      </div>
+      <div class="col-span-2">
+        <app-custom-input label="Current policy" placeholder="eg. mi-13134"></app-custom-input>
+      </div>
+    </div>
+    <div>
+      <app-custom-button (clicked)="goToVerifyEmail()"></app-custom-button>
+    </div>
+  </form>
+</div>

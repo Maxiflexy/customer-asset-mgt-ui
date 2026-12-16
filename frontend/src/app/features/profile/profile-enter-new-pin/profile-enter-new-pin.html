@@ -1,0 +1,86 @@
+<div class="max-w-[500px] sm:mx-auto lg:mx-0 space-y-8">
+  <div class="space-y-4">
+    <div class="top-row">
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <span class="top-row__heading">Enter new PIN</span>
+    </div>
+
+    <p class="text-brand-text-body text-sm sm:text-base">
+      Enter your new transaction PIN to continue.
+    </p>
+  </div>
+
+  <form class="space-y-8">
+    <div class="space-y-4">
+      <div class="space-y-2">
+        <label class="block text-sm tracking-widest text-brand-text-body select-none">
+          Enter New PIN
+        </label>
+        <div>
+          <app-custom-otp
+            [mask]="true"
+            [length]="4"
+            [autofocus]="true"
+            (otpChange)="onPinChange($event)"
+          ></app-custom-otp>
+        </div>
+
+        @if (newPinForm.pin().touched() && newPinForm.pin().invalid()) {
+          @for (error of newPinForm.pin().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-sm tracking-widest text-brand-text-body select-none">
+          Confirm New PIN
+        </label>
+        <div>
+          <app-custom-otp
+            [mask]="true"
+            [length]="4"
+            (otpChange)="onConfirmPinChange($event)"
+          ></app-custom-otp>
+        </div>
+
+        @if (newPinForm.confirmPin().touched() && newPinForm.confirmPin().invalid()) {
+          @for (error of newPinForm.confirmPin().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="flex items-center gap-2.5 pt-0.5">
+        <div
+          class="match-indicator"
+          [class.active]="newPinForm().valid()"
+          [class.inactive]="newPinForm().invalid()"
+        >
+          @if (newPinForm().valid()) {
+            <mat-icon svgIcon="mark-sm" class="!w-3 !h-3"></mat-icon>
+          }
+        </div>
+        <span class="text-xs text-brand-text-body font-medium transition-colors"
+          >PIN must match</span
+        >
+      </div>
+    </div>
+
+    <div>
+      <app-custom-button
+        label="Change PIN"
+        (clicked)="onSubmit()"
+        [loading]="store.loading()"
+        loadingLabel="Please wait..."
+        [disabled]="newPinForm().invalid()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

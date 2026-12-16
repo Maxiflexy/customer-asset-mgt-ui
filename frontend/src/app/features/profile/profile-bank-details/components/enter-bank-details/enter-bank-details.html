@@ -1,0 +1,82 @@
+<div class="enter-bank-details max-w-[500px] sm:mx-auto lg:mx-0">
+  <form class="space-y-8 pt-1">
+    <div class="space-y-2">
+      <div>
+        <app-custom-input
+          label="Bank"
+          placeholder="Search and select a bank"
+          type="search-select"
+          [options]="banksOptions"
+          [formField]="bankDetailsForm.bankName"
+          (select)="onSelectBank($event)"
+        >
+        </app-custom-input>
+      </div>
+      @if (bankDetailsForm.bankName().touched() && bankDetailsForm.bankName().invalid()) {
+        @for (error of bankDetailsForm.bankName().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="space-y-2">
+      <div>
+        <app-custom-input
+          label="Account Number"
+          type="number"
+          [formField]="bankDetailsForm.accountNumber"
+        ></app-custom-input>
+      </div>
+
+      @if (bankDetailsForm.accountNumber().touched() && bankDetailsForm.accountNumber().invalid()) {
+        @for (error of bankDetailsForm.accountNumber().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+
+      @if (institutionStore.response()) {
+        <div class="bg-brand-card-bg-primary p-4 rounded-2xl mt-4">
+          <div class="flex gap-2">
+            <div class="bg-brand-primary rounded-lg w-[32px] h-[32px] grid place-content-center">
+              <mat-icon svgIcon="profile" class="!text-[#1a1a1a] !w-[20px] !h-[20px]"></mat-icon>
+            </div>
+            <div class="flex justify-between items-center flex-grow">
+              <p class="!text-brand-text-title font-bold">
+                {{ institutionStore.response()?.accountName }}
+              </p>
+              <div class="match-indicator active">
+                <mat-icon svgIcon="mark-sm" class="!w-3 !h-3"></mat-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+      } @else if (institutionStore.loading() && isAccountPayloadComplete()) {
+        <div class="bg-brand-card-bg-primary p-4 rounded-2xl mt-4">
+          <div class="flex gap-2 items-center">
+            <div class="bg-brand-primary rounded-lg w-[32px] h-[32px] grid place-content-center">
+              <mat-icon svgIcon="profile" class="!text-[#1a1a1a] !w-[20px] !h-[20px]"></mat-icon>
+            </div>
+            <p class="!text-brand-text-body text-sm font-medium">Validating account...</p>
+          </div>
+        </div>
+      }
+      @if (institutionStore.error() && isAccountPayloadComplete()) {
+        <div>
+          <mat-error class="text-error-text">{{ institutionStore.error() }}</mat-error>
+        </div>
+      }
+    </div>
+
+    <div>
+      <app-custom-button
+        (clicked)="onSubmit()"
+        [loading]="profileStore.loading()"
+        loadingLabel="Please wait..."
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

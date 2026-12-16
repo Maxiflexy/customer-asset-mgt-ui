@@ -1,0 +1,16 @@
+<div class="summary-card">
+  <div class="summary-card__main w-full">
+    <span class="summary-card__label">{{ label }}</span>
+    <h2 class="summary-card__value">
+      @if (hidden) {
+        ••••••••
+      } @else {
+        <app-digit-carousel
+          [value]="totalValue"
+          [currencySymbol]="currencySymbols[currencyCode]"
+          [decimals]="2"
+        />
+      }
+    </h2>
+  </div>
+</div>

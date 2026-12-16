@@ -1,0 +1,20 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Enter account number
+    </h1>
+    <p class="text-sm text-brand-text-body leading-relaxed">
+      Enter your account number below to create an account instantly.
+    </p>
+  </div>
+
+  <form class="space-y-8">
+    <div>
+      <app-custom-input label="Account number" placeholder="eg: 3020202020"></app-custom-input>
+    </div>
+
+    <div>
+      <app-custom-button (clicked)="goToCompleteRegistration()"></app-custom-button>
+    </div>
+  </form>
+</div>

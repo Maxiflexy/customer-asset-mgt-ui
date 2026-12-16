@@ -1,0 +1,135 @@
+.fund-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 640px;
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--brand-text-title);
+    letter-spacing: -0.01em;
+  }
+
+  // From card
+  &__card {
+    padding: 20px;
+    background: var(--brand-card-bg-primary);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__label {
+    font-size: var(--font-size-sm);
+    color: var(--brand-text-body);
+    letter-spacing: 0.05em;
+  }
+
+  // Wallet selector trigger
+  &__wallet-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title);
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: var(--brand-card-hover);
+    }
+  }
+
+  &__wallet-flag {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__wallet-code {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title);
+  }
+
+  &__wallet-balance {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-width: 80px;
+    min-height: 24px;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title);
+  }
+
+  &__wallet-chevron {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+    color: var(--brand-text-body);
+    line-height: 1;
+    margin-left: -2px;
+  }
+
+  // Hint text
+  &__hint {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--brand-text-body);
+  }
+
+  // Error text
+  &__error {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--error-text);
+  }
+
+  // To row
+  &__to-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: var(--brand-card-bg-primary);
+    border-radius: 16px;
+  }
+
+  &__plan-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__plan-icon {
+    font-size: var(--font-size-base);
+  }
+
+  &__plan-name {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--brand-text-title);
+  }
+
+  // CTA
+  &__action {
+    position: sticky;
+    bottom: 0;
+    padding: 16px 0;
+  }
+}

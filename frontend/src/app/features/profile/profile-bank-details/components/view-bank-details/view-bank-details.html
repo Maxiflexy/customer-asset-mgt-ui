@@ -1,0 +1,116 @@
+<div class="view-bank-details max-w-[500px] sm:mx-auto lg:mx-0">
+  @if (profileStore.bankInfo(); as bankInfo) {
+    <p class="font-semibold text-brand-text-title">Active Bank Details</p>
+    <div class="bg-brand-card-bg-primary p-5 rounded-2xl space-y-4">
+      <!-- Validated account name -->
+      <div class="flex items-center gap-3">
+        <div class="bg-brand-primary rounded-lg w-[40px] h-[40px] grid place-content-center shrink-0">
+          <mat-icon svgIcon="profile" class="!text-[#1a1a1a] !w-[20px] !h-[20px]"></mat-icon>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-brand-text-body">Account name</p>
+          <p class="font-bold text-brand-text-title truncate">
+              {{ bankInfo.accountName ?? '-' }}
+          </p>
+        </div>
+
+        @if (bankInfo.updateRequestStatus === 'APPROVED') {
+          <div class="match-indicator active">
+            <mat-icon svgIcon="mark-sm" class="!w-3 !h-3"></mat-icon>
+          </div>
+        }
+      </div>
+
+      <!-- Bank name -->
+      <div class="border-t border-brand-border pt-4 flex items-center justify-between gap-4">
+        <span class="text-sm text-brand-text-body">Bank name</span>
+        <span class="font-semibold text-brand-text-title text-right">
+          {{ bankInfo.bankName || '-' }}
+        </span>
+      </div>
+
+      <!-- Account number -->
+      <div class="border-t border-brand-border pt-4 flex items-center justify-between gap-4">
+        <span class="text-sm text-brand-text-body">Account number</span>
+        <span class="font-semibold text-brand-text-title tracking-wider">
+          {{ bankInfo.accountNumber || '-' }}
+        </span>
+      </div>
+    </div>
+
+
+
+
+    <!-- To update Bank details -->
+  @if (bankInfo.updateRequestStatus !== 'APPROVED') {
+    <p class="font-semibold text-brand-text-title">Requested Bank Details</p>
+     <div class="bg-brand-card-bg-primary p-5 rounded-2xl space-y-4">
+      <!-- Validated account name -->
+      <div class="flex items-center gap-3">
+        <div class="bg-brand-primary rounded-lg w-[40px] h-[40px] grid place-content-center shrink-0">
+          <mat-icon svgIcon="profile" class="!text-[#1a1a1a] !w-[20px] !h-[20px]"></mat-icon>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-brand-text-body">Requested Account name</p>
+          <p class="font-bold text-brand-text-title truncate">
+           {{bankInfo.requestedAccountName}}
+          </p>
+        </div>
+
+        <span class="status" [class.success]="bankInfo.updateRequestStatus === 'APPROVED'" [class.pending]="bankInfo.updateRequestStatus === 'PENDING'" [class.fail]="bankInfo.updateRequestStatus === 'DECLINED'">
+          <span></span>
+          {{bankInfo.updateRequestStatus | titlecase}}
+        </span>
+      </div>
+
+      <!-- Bank name -->
+      <div class="border-t border-brand-border pt-4 flex items-center justify-between gap-4">
+        <span class="text-sm text-brand-text-body">Requested Bank name</span>
+        <span class="font-semibold text-brand-text-title text-right">
+          {{ bankInfo.requestedBankName || '-' }}
+        </span>
+      </div>
+
+      <!-- Account number -->
+      <div class="border-t border-brand-border pt-4 flex items-center justify-between gap-4">
+        <span class="text-sm text-brand-text-body">Requested Account number</span>
+        <span class="font-semibold text-brand-text-title tracking-wider">
+          {{ bankInfo.requestedAccountNumber || '-' }}
+        </span>
+      </div>
+
+      <!-- Declined Reason -->
+      @if (bankInfo.updateRequestStatus === 'DECLINED') {
+        <div
+          class="border-t border-brand-border pt-4 flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+        >
+          <span class="text-sm text-brand-text-body shrink-0">Reason for Decline</span>
+          <span
+            class="font-semibold text-brand-text-title min-w-0 sm:flex-1 sm:max-w-[320px] text-left sm:text-right wrap-break-word"
+          >
+            {{ bankInfo.updateRequestComment || '-' }}
+          </span>
+        </div>
+      }
+    </div>
+  }
+
+    <!-- Update action -->
+
+    @if (bankInfo.updateRequestStatus !== 'PENDING') {
+    <div>
+      <app-custom-button
+        extraClass="outline"
+        label="Update bank details"
+        (clicked)="goToUpdate()"
+      ></app-custom-button>
+    </div>
+  }
+  } @else {
+    <div class="bg-brand-card-bg-primary p-5 rounded-2xl flex justify-center py-12">
+      <app-sm-spinner color="text-brand-text-body"></app-sm-spinner>
+    </div>
+  }
+</div>

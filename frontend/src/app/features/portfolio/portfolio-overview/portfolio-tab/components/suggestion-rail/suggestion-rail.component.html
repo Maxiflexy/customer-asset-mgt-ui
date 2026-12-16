@@ -1,0 +1,22 @@
+<div class="suggestion-rail">
+  <app-section-header
+    title="Suggestions for you"
+    seeAllText="See all products"
+    (clickSeeAll)="seeAll.emit()"
+  ></app-section-header>
+
+  <div class="suggestion-rail__track rail">
+    @for (card of suggestions; track card.id) {
+      <button type="button" class="suggestion-card" (click)="cardSelected.emit(card)">
+        <img [src]="card.img" alt="{{ card.title }}" class="suggestion-card__img" />
+
+        <h4 class="suggestion-card__title">{{ card.title }}</h4>
+
+        <span class="suggestion-card__risk suggestion-card__risk--{{ card.risk }}">
+          <mat-icon svgIcon="verified"></mat-icon>
+          {{ riskLabel(card.risk) }}
+        </span>
+      </button>
+    }
+  </div>
+</div>

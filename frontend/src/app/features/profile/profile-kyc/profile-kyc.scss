@@ -1,0 +1,21 @@
+.profile-kyc {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__heading {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title);
+
+    @media (min-width: 640px) {
+      font-size: var(--font-size-lg);
+    }
+  }
+}

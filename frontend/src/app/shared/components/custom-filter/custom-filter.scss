@@ -1,0 +1,30 @@
+.custom-filter__trigger {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: auto !important;
+  max-height: 36px;
+  padding-inline: 22px;
+}
+
+.custom-filter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.custom-filter__date-range {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.custom-filter__actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--brand-border);
+  flex-direction: column;
+}

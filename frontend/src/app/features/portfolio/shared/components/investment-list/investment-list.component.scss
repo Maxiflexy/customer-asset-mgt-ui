@@ -1,0 +1,155 @@
+.investment-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.investment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 24px;
+  background: var(--brand-card-bg-primary);
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+
+  &:not(.investment-row--skeleton):hover {
+    background: var(--brand-card-hover);
+    border-color: var(--brand-border-hover);
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    color: var(--brand-panel-primary);
+  }
+
+  &__text {
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__category {
+    margin: 2px 0 0;
+    font-size: var(--font-size-xs);
+    color: var(--brand-text-body);
+  }
+
+  &__right {
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  &__amount {
+    margin: 0;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title);
+  }
+
+  &__rate {
+    margin: 2px 0 0;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: #10b981;
+  }
+}
+
+.investment-list {
+  &--skeleton {
+    padding: 16px;
+  }
+}
+
+.investment-list__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.investment-row--skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 12px;
+  cursor: default;
+}
+
+.investment-row__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.investment-row__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.investment-row-skeleton {
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    width: 120px;
+    height: 14px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  &__category {
+    width: 80px;
+    height: 11px;
+    border-radius: 4px;
+  }
+
+  &__amount {
+    width: 90px;
+    height: 14px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  &__rate {
+    width: 50px;
+    height: 11px;
+    border-radius: 4px;
+  }
+}

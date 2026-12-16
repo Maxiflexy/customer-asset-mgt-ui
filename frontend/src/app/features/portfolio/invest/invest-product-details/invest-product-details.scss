@@ -1,0 +1,338 @@
+.invest-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 640px;
+
+  // Hero card
+  &__hero {
+    padding: 20px;
+    background: var(--brand-card-bg-primary);
+    border-radius: 16px;
+  }
+
+  &__hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+
+  &__hero-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__hero-name {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--brand-text-title);
+  }
+
+  &__match {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+    border: 1px solid var(--brand-border);
+    color: var(--brand-text-body);
+    width: fit-content;
+  }
+
+  &__match-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success-text);
+    flex-shrink: 0;
+  }
+
+  &__hero-desc {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    color: var(--brand-text-body);
+  }
+
+  // Tabs
+  &__tabs {
+    display: flex;
+    gap: 8px;
+  }
+
+  // Summary card
+  &__summary {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--brand-card-bg-primary);
+    border-radius: 16px;
+  }
+
+  &__summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--brand-border);
+    }
+  }
+
+  &__summary-label {
+    font-size: var(--font-size-sm);
+    color: var(--brand-text-body);
+  }
+
+  &__summary-value {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--brand-text-title);
+
+    &--positive {
+      color: var(--success-text);
+    }
+  }
+
+  &__summary-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+    border: 1px solid var(--brand-border);
+    color: var(--brand-text-body);
+  }
+
+  &__summary-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    .invest-details__summary-badge--LOW & {
+      background: var(--success-text);
+    }
+
+    .invest-details__summary-badge--MEDIUM & {
+      background: #f59e0b;
+    }
+
+    .invest-details__summary-badge--HIGH & {
+      background: var(--error-text);
+    }
+  }
+
+  // How it works & FAQs
+  &__how-it-works {
+    padding: 20px;
+    background: var(--brand-card-bg-primary);
+    border-radius: 16px;
+
+    p {
+      margin: 0;
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+      color: var(--brand-text-body);
+    }
+  }
+
+  &__faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: transparent;
+  }
+
+  &__faq-panel {
+    background-color: var(--brand-card-bg-primary) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+  }
+
+  &__faq-chevron {
+    color: var(--brand-text-body);
+    width: 20px;
+    height: 20px;
+  }
+
+  &__faq-answer {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    color: var(--brand-text-body);
+    padding: 0 24px 20px;
+  }
+
+  // Regulatory disclosures
+  &__accordion {
+    display: block;
+    background: transparent;
+  }
+
+  &__regulatory-panel {
+    background-color: var(--brand-card-bg-primary) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+  }
+
+  &__regulatory-title {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title);
+  }
+
+  &__regulatory-icon {
+    color: var(--brand-text-body);
+    width: 20px;
+    height: 20px;
+  }
+
+  &__regulatory-text {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    color: var(--brand-text-body);
+    padding: 0 24px 20px;
+  }
+
+  // CTA
+  &__action {
+    position: sticky;
+    bottom: 0;
+    padding: 16px 0;
+  }
+}
+
+.skeleton-block {
+  background-color: var(--skeleton-bg);
+  border-radius: 6px;
+}
+
+// ---- Header ----
+.skeleton-back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+  }
+
+  &__title {
+    width: 120px;
+    height: 18px;
+  }
+}
+
+// ---- Hero ----
+.invest-details__hero-icon.skeleton-block {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.skeleton-hero {
+  &__name {
+    width: 140px;
+    height: 20px;
+    margin-bottom: 8px;
+  }
+
+  &__match {
+    width: 90px;
+    height: 16px;
+    border-radius: 999px;
+  }
+
+  &__desc {
+    height: 14px;
+    margin-top: 12px;
+
+    &--line1 {
+      width: 100%;
+    }
+    &--line2 {
+      width: 70%;
+      margin-top: 6px;
+    }
+  }
+}
+
+// ---- Tabs ----
+.skeleton-tab {
+  width: 80px;
+  height: 34px;
+  border-radius: 999px;
+
+  &--wide {
+    width: 110px;
+  }
+}
+
+.invest-details__tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+// ---- Summary ----
+.invest-details__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.skeleton-summary {
+  &__label {
+    width: 100px;
+    height: 14px;
+  }
+
+  &__value {
+    width: 70px;
+    height: 14px;
+  }
+}
+
+// ---- Accordion ----
+.skeleton-accordion {
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+// ---- Invest button ----
+.skeleton-button {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  margin-top: 12px;
+}

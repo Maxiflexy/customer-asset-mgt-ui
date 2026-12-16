@@ -1,0 +1,76 @@
+<div class="space-y-8 max-w-[500px] sm:mx-auto lg:mx-0">
+  <div class="space-y-4">
+    <div class="top-row">
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <span class="top-row__heading">Investment experience</span>
+    </div>
+
+    <p class="text-brand-text-body text-sm sm:text-base">
+      Let's help curate the best investment plans for you.
+    </p>
+  </div>
+
+  <form class="space-y-8 pt-1">
+    <!-- Investment Objective -->
+    <div class="space-y-2">
+      <div>
+        <app-custom-input
+          label="What are you investing for?"
+          type="select"
+          placeholder="Select option"
+          [options]="investmentObjectiveOptions"
+          [formField]="investmentExperienceForm.investmentObjective"
+        ></app-custom-input>
+      </div>
+
+      @if (
+        investmentExperienceForm.investmentObjective().touched() &&
+        investmentExperienceForm.investmentObjective().invalid()
+      ) {
+        @for (error of investmentExperienceForm.investmentObjective().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Investment Knowledge -->
+    <div>
+      <app-chip-group
+        label="How's your investment knowledge?"
+        [options]="knowledgeOptions"
+        [formField]="investmentExperienceForm.investmentKnowledge"
+      ></app-chip-group>
+    </div>
+
+    <!-- Investment Duration (Experience) -->
+    <div>
+      <app-chip-group
+        label="How long is your experience in investment?"
+        [options]="durationOptions"
+        [formField]="investmentExperienceForm.investingExperience"
+      ></app-chip-group>
+    </div>
+
+    <!-- Investment Tenure (Time Frame) -->
+    <div>
+      <app-chip-group
+        label="What tenure of investments are you interested in?"
+        [options]="tenureOptions"
+        [formField]="investmentExperienceForm.investmentTimeFrame"
+      ></app-chip-group>
+    </div>
+
+    <!-- Proceed Button -->
+    <div>
+      <app-custom-button
+        label="Proceed"
+        (clicked)="onSubmit()"
+        [loading]="investmentExperienceForm().submitting()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

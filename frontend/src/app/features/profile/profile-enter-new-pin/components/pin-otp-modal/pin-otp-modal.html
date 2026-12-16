@@ -1,0 +1,22 @@
+<app-content-modal [showCloseButton]="true" title="Verify your email" (close)="onClose()">
+  <div class="space-y-6">
+    <p class="text-brand-text-body text-sm">
+      We’ve sent a 6-digit code to your email address. Enter it to confirm your new PIN.
+    </p>
+    <div>
+      <app-custom-otp
+        [mask]="false"
+        [length]="6"
+        [autofocus]="true"
+        (otpChange)="onOtpChange($event)"
+      ></app-custom-otp>
+    </div>
+    <div>
+      <app-custom-button
+        label="Continue"
+        (clicked)="onProceed()"
+        [disabled]="otpForm().invalid()"
+      ></app-custom-button>
+    </div>
+  </div>
+</app-content-modal>

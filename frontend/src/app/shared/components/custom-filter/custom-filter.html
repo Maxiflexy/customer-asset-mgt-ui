@@ -1,0 +1,65 @@
+<!-- Trigger: the single button that contains the filter -->
+<button
+  type="button"
+  class="custom-button outline custom-filter__trigger"
+  [matMenuTriggerFor]="menu"
+>
+  <span>Filter</span>
+  <mat-icon svgIcon="filter" class="!w-4 !h-4 !text-[16px]"></mat-icon>
+</button>
+
+<!-- Filter panel — a mat-menu so backdrop close, outside click and Esc come free -->
+<mat-menu
+  #menu="matMenu"
+  xPosition="after"
+  yPosition="below"
+  [overlapTrigger]="false"
+  panelClass="custom-filter-panel"
+>
+  <!-- mat-menu's panel root closes on any click; this keeps form clicks inside -->
+  <div class="custom-filter__form" (click)="$event.stopPropagation()">
+    @if (config.showDate) {
+      <div class="custom-filter__date-range">
+        <app-custom-input
+          label="Start date"
+          type="date"
+          placeholder="dd/mm/yyyy"
+          [max]="maxStartDate()"
+          [formField]="filterForm.startDate"
+        ></app-custom-input>
+
+        <app-custom-input
+          label="End date"
+          type="date"
+          placeholder="dd/mm/yyyy"
+          [min]="minEndDate()"
+          [max]="currentDate"
+          [formField]="filterForm.endDate"
+        ></app-custom-input>
+      </div>
+    }
+
+    @for (dropdown of dropdownConfigs(); track dropdown.field) {
+      <app-custom-input
+        [label]="dropdown.label"
+        type="select"
+        [placeholder]="dropdown.placeholder || 'Select option'"
+        [options]="dropdown.options"
+        [formField]="filterForm.dropdowns[dropdown.field]"
+      ></app-custom-input>
+    }
+
+    <div class="custom-filter__actions">
+      <app-custom-button
+        label="Apply"
+        [disabled]="applyDisabled()"
+        (clicked)="onApply()"
+      ></app-custom-button>
+      <app-custom-button
+        label="Reset"
+        extraClass="outline"
+        (clicked)="onReset()"
+      ></app-custom-button>
+    </div>
+  </div>
+</mat-menu>

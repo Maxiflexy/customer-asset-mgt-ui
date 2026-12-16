@@ -1,0 +1,51 @@
+<div class="transaction-list">
+  @if (headerTitle) {
+    <h2>{{ headerTitle }}</h2>
+  }
+  <div class="transaction-list__rows">
+    <button type="button" class="transaction-row" (click)="rowSelected.emit(transaction)">
+      <div class="transaction-row__left">
+        <div
+          class="transaction-row__icon"
+          [class.transaction-row__icon--failed]="isFailed"
+          [class.transaction-row__icon--pending]="isPending"
+          [class.transaction-row__icon--credit]="
+            !hasStatusStyle && transaction.direction === 'CREDIT'
+          "
+          [class.transaction-row__icon--debit]="
+            !hasStatusStyle && transaction.direction === 'DEBIT'
+          "
+        >
+          <mat-icon [svgIcon]="iconName"></mat-icon>
+        </div>
+        <div class="transaction-row__text">
+          <h4 class="transaction-row__title">{{ transaction.title | titlecase }}</h4>
+          <p class="transaction-row__timestamp">{{ transaction.timestamp }}</p>
+          <span
+            class="status-indicator mt-1"
+            [ngClass]="{
+              'status-indicator__success': isSuccess,
+              'status-indicator__failed': isFailed,
+              'status-indicator__pending': isPending,
+            }"
+            >{{ transaction.status | titlecase }}</span
+          >
+        </div>
+      </div>
+
+      <p
+        class="transaction-row__amount"
+        [class.transaction-row__amount--failed]="isFailed"
+        [class.transaction-row__amount--pending]="isPending"
+        [class.transaction-row__amount--credit]="
+          !hasStatusStyle && transaction.direction === 'CREDIT'
+        "
+        [class.transaction-row__amount--debit]="
+          !hasStatusStyle && transaction.direction === 'DEBIT'
+        "
+      >
+        {{ hidden ? '••••••' : formatAmount(transaction) }}
+      </p>
+    </button>
+  </div>
+</div>

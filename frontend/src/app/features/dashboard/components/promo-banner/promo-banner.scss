@@ -1,0 +1,128 @@
+.promo-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 200% at 0% 50%, rgba(244, 190, 82, 0.18) 0%, transparent 55%),
+    linear-gradient(90deg, #faf1dc 0%, #f7e8c6 35%, #fbf4e2 70%, #fdfaf0 100%);
+  color: #0a0b0d;
+
+  &__img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    /* Asset is 207x96 with the coin pre-cropped at its left/bottom edges (opaque
+       region ~93x92 at the origin), so height-sizing alone yields a bottom-left
+       coin whose top/right rims stay fully visible — no cover-scaling/clipping. */
+    height: 100px;
+    width: auto;
+    max-width: none;
+    pointer-events: none;
+    user-select: none;
+
+    @media (min-width: 640px) {
+      height: 118px;
+    }
+
+    @media (min-width: 1024px) {
+      height: 132px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin-left: 112px;
+    z-index: 1;
+
+    @media (min-width: 640px) {
+      margin-left: 134px;
+    }
+
+    @media (min-width: 1024px) {
+      margin-left: 148px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: #0a0b0d;
+
+    @media (min-width: 640px) {
+      font-size: var(--font-size-base);
+    }
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: rgba(10, 11, 13, 0.75);
+
+    @media (min-width: 640px) {
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 6px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: #0a0b0d;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+
+    @media (min-width: 640px) {
+      font-size: var(--font-size-sm);
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      transform: translateX(2px);
+    }
+  }
+
+  &__dismiss {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(10, 11, 13, 0.25);
+    background: transparent;
+    color: #0a0b0d;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      background: rgba(10, 11, 13, 0.08);
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<div class="summary-card h-full">
+  <div class="summary-card__main">
+    <div class="summary-card__top-row">
+      <span class="summary-card__label">{{ title }}</span>
+      @if (badgeInHeader) {
+        <span class="summary-card__change">
+          <mat-icon>arrow_downward</mat-icon>
+          {{ changePercent }}%
+        </span>
+      } @else if (showInsightsLink) {
+        <button mat-button class="summary-card__insights-btn" (click)="insightsClick.emit()">
+          <span>View insights</span>
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      }
+    </div>
+
+    <div class="summary-card__value-row">
+      <h2 class="summary-card__value">
+        @if (hidden) {
+          ••••••••
+        } @else {
+          <app-digit-carousel
+            [value]="totalValue"
+            [currencySymbol]="currencySymbols[currencyCode]"
+            [decimals]="2"
+          />
+        }
+      </h2>
+      @if (!badgeInHeader) {
+        <span class="summary-card__change">
+          <mat-icon>arrow_downward</mat-icon>
+          {{ changePercent }}%
+        </span>
+      }
+    </div>
+  </div>
+</div>

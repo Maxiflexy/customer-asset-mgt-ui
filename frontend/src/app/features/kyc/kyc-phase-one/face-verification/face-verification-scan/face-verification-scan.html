@@ -1,0 +1,25 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1
+      class="text-3xl lg:text-4xl font-bold font-sans tracking-tight text-brand-text-title leading-tight"
+    >
+      Face verification
+    </h1>
+    <p class="text-sm text-brand-text-body font-sans leading-relaxed">
+      Please find a well-lit place. Keep your face centred on the screen and facing forward.
+    </p>
+  </div>
+  <div class="space-y-8">
+    <img
+      alt="Face Verification Sample"
+      src="assets/images/face-scan/face-scan-sample.jpeg"
+      class="object-contain !h-[342px] !w-[395px] mx-auto bg-[#cdcdcd]"
+    />
+    <app-custom-button
+      [loading]="buttonLoadingLabel() === 'Verifying…' || buttonLoadingLabel() === 'Please wait...'"
+      [loadingLabel]="buttonLoadingLabel()"
+      [label]="buttonLabel()"
+      (clicked)="startVerification()"
+    ></app-custom-button>
+  </div>
+</div>

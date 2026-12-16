@@ -1,0 +1,45 @@
+.plan-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    background: var(--brand-card-bg-primary);
+    padding: 24px;
+    border-radius: 16px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: var(--font-size-xs);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-border) 40%, transparent);
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+
+  &__label {
+    font-weight: 500;
+    color: var(--brand-text-body);
+  }
+
+  &__value {
+    font-weight: 700;
+    color: var(--brand-text-title);
+
+    &--positive {
+      color: var(--success-text);
+    }
+  }
+}

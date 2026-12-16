@@ -1,0 +1,49 @@
+<app-content-modal [showCloseButton]="true" (close)="onClose()">
+  <div class="fund-wallet-details space-y-6">
+    <header class="fund-wallet-details__header">
+      <p class="fund-wallet-details__label">Transfer exactly</p>
+
+      <h1 class="fund-wallet-details__amount">{{ totalAmount | money: symbol }}</h1>
+
+      @if (hasFee) {
+        <p class="fund-wallet-details__split">
+          {{ depositAmount | money: symbol }} deposit + {{ feeAmount | money: symbol }} fee
+        </p>
+      }
+
+      <span class="fund-wallet-details__expiry">
+        Expires {{ data.details.expiresAt | dateFormat: 'DD MMM YYYY, HH:mm' }}
+      </span>
+    </header>
+
+    <dl>
+      <div class="fund-wallet-details__row">
+        <dt>Bank</dt>
+        <dd>{{ data.details.bankName }}</dd>
+      </div>
+
+      <div class="fund-wallet-details__row">
+        <dt>Account name</dt>
+        <dd>{{ data.details.accountName }}</dd>
+      </div>
+
+      <div class="fund-wallet-details__row">
+        <dt>Account number</dt>
+        <dd class="flex items-center gap-2">
+          <span class="fund-wallet-details__number">
+            {{ data.details.virtualAccountNumber }}
+          </span>
+          <app-custom-copy-button
+            [value]="data.details.virtualAccountNumber"
+          ></app-custom-copy-button>
+        </dd>
+      </div>
+    </dl>
+
+    <app-custom-button
+      label="I have paid"
+      extraClass="mb-2 outline"
+      (clicked)="onConfirmPayment()"
+    ></app-custom-button>
+  </div>
+</app-content-modal>

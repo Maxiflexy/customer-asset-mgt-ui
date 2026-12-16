@@ -1,0 +1,25 @@
+<div class="promo-banner">
+  <img [src]="img" alt="" class="promo-banner__img" />
+
+  <div class="promo-banner__content">
+    <h3 class="promo-banner__title">{{ title }}</h3>
+    @if (subtitle) {
+      <p class="promo-banner__subtitle">{{ subtitle }}</p>
+    }
+    @if (ctaText) {
+      <button type="button" class="promo-banner__cta" (click)="onCtaClick()">
+        <span>{{ ctaText }}</span>
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    }
+  </div>
+
+  <button
+    type="button"
+    class="promo-banner__dismiss"
+    aria-label="Dismiss banner"
+    (click)="onDismiss($event)"
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

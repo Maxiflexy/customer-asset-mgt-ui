@@ -1,0 +1,123 @@
+.profile-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 768px) {
+    max-width: 600px;
+  }
+
+  &__top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__back-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid var(--brand-border, #23262f);
+    background: var(--brand-card-bg, #16181f);
+    color: var(--brand-text-body, #9a9ba5);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--brand-card-hover, #1d2028);
+      color: var(--brand-text-title, #fff);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    mat-icon {
+      width: 20px;
+      height: 20px;
+      font-size: var(--font-size-xl);
+    }
+  }
+
+  &__heading {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--brand-text-title, #fff);
+  }
+
+  &__hint {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--brand-text-body, #9a9ba5);
+  }
+
+  &__notice {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--warning-text, #f4be52);
+    background: color-mix(in srgb, var(--warning-bg-tint, #f4be52) 20%, transparent);
+  }
+
+  &__chooser {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    @media (min-width: 640px) {
+      gap: 16px;
+    }
+  }
+
+  &__user-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  &__user-placeholder {
+    font-size: var(--font-size-2xs);
+    color: var(--brand-text-body, #9a9ba5);
+  }
+
+  &__file-input {
+    display: none;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__save-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid var(--brand-border, #23262f);
+    color: var(--brand-text-title, #fff);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--brand-card-hover, #1d2028);
+      border-color: var(--brand-panel-primary, #f4be52);
+    }
+
+    &:active {
+      transform: scale(0.99);
+    }
+  }
+}

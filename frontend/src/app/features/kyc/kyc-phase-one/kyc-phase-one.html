@@ -1,0 +1,28 @@
+<div class="onboarding-kyc">
+  <div class="onboarding-kyc__grid">
+    <!-- Desktop steps timeline -->
+    <div class="onboarding-kyc__timeline-col no-transition">
+      <app-kyc-steps-timeline
+        [steps]="steps"
+        [currentIndex]="currentIndex()"
+      ></app-kyc-steps-timeline>
+    </div>
+    <!-- Mobile-only header -->
+    <div class="onboarding-kyc__mobile-header">
+      <app-kyc-mobile-header
+        [totalSteps]="steps.length"
+        [currentIndex]="currentIndex()"
+      ></app-kyc-mobile-header>
+    </div>
+    <div class="onboarding-kyc__form-col w-full lg:max-w-[442px] space-y-4">
+      <!-- @if (currentIndex() > 0) { -->
+      <div>
+        <app-back-button></app-back-button>
+      </div>
+      <!-- } -->
+      <div>
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>

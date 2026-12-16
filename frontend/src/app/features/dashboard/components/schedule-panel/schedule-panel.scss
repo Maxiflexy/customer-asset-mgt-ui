@@ -1,0 +1,115 @@
+.schedule-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--brand-card-bg-secondary);
+  border-radius: 24px;
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--brand-text-title);
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--brand-border);
+    background: transparent;
+    color: var(--brand-text-title);
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      background: var(--brand-card-hover);
+    }
+  }
+
+  &__month {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: var(--brand-text-title);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 6px;
+    justify-items: center;
+  }
+
+  &__weekday {
+    font-size: var(--font-size-2xs);
+    font-weight: 600;
+    color: var(--brand-text-body);
+  }
+
+  &__day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--brand-text-title);
+    position: relative;
+
+    &--outside {
+      color: var(--brand-text-body);
+      opacity: 0.5;
+    }
+
+    &--today {
+      background: var(--brand-primary);
+      color: #0a0b0d;
+    }
+
+    &--event::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--brand-text-body);
+    text-align: center;
+  }
+}

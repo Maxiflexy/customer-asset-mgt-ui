@@ -1,0 +1,57 @@
+.kyc-mobile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+
+  &__steps {
+    display: flex;
+    align-items: center;
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: 40px;
+    width: 40px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand-border) 30%, transparent);
+    transition: all 0.25s ease;
+
+    &--done {
+      background: color-mix(in srgb, var(--brand-panel-primary) 50%, transparent);
+    }
+
+    &--active {
+      background: var(--brand-panel-primary);
+    }
+  }
+
+  &__step-number {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    color: color-mix(in srgb, var(--brand-text) 60%, transparent);
+
+    .kyc-mobile-header__step--active & {
+      color: var(--brand-text-on-primary);
+    }
+
+    .kyc-mobile-header__step--done & {
+      color: var(--brand-text-on-primary);
+    }
+  }
+
+  &__connector {
+    flex: 1 1 auto;
+    height: 2px;
+    min-width: 16px;
+    background: color-mix(in srgb, var(--brand-border) 30%, transparent);
+    transition: background 0.25s ease;
+
+    &--done {
+      background: var(--brand-panel-primary);
+    }
+  }
+}

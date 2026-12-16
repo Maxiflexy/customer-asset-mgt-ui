@@ -1,0 +1,25 @@
+<div class="summary-card">
+  <div class="summary-card__main space-y-1">
+    <div class="inline-flex gap-2 align-items-center relative">
+      <span class="summary-card__label">Wallet Balance </span>
+      @if (loading) {
+        <div class="relative">
+          <app-sm-spinner color="text-white"></app-sm-spinner>
+        </div>
+      }
+    </div>
+    <div class="summary-card__value-row">
+      <h2 class="summary-card__value">
+        @if (hidden) {
+          ••••••••
+        } @else {
+          <app-digit-carousel
+            [value]="totalValue"
+            [currencySymbol]="currencySymbols[currencyCode]"
+            [decimals]="2"
+          />
+        }
+      </h2>
+    </div>
+  </div>
+</div>

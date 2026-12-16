@@ -1,0 +1,31 @@
+<div class="space-y-8">
+  <div>
+    <app-back-button title="Investment Calculator"></app-back-button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-12 xl:gap-4">
+    <div class="space-y-6">
+      <img src="assets/images/calculator.png" alt="Calculator" class="w-[56px] h-[56px]" />
+      <p class="text-base">Calculate your future earning for any type of investment product.</p>
+
+      <form class="space-y-6 max-w-[500px]">
+        <div>
+          <app-custom-input label="I have" type="number" [icon]="true">
+            <span class="text-brand-text-body">NG</span>
+          </app-custom-input>
+        </div>
+        <div>
+          <app-custom-input
+            label="and I am interested in"
+            type="select"
+            placeholder="Select option"
+          >
+          </app-custom-input>
+        </div>
+      </form>
+    </div>
+    <div class="min-h-40 bg-brand-card-bg-primary rounded-[16px] grid place-content-center">
+      <p>Graph goes here</p>
+    </div>
+  </div>
+</div>

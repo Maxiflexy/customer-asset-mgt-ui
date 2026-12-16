@@ -1,0 +1,66 @@
+.kyc-mobile-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 5px;
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__dot {
+    height: 8px;
+    width: 16px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand-border) 60%, transparent);
+    transition: all 0.25s ease;
+
+    &--done {
+      background: color-mix(in srgb, var(--brand-panel-primary) 50%, transparent);
+    }
+
+    &--active {
+      width: 28px;
+      background: var(--brand-panel-primary);
+    }
+  }
+}
+
+.kyc-flow {
+  &__viewport {
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__panel {
+    animation: kyc-slide-in-rtl 0.28s ease-out;
+
+    &--backward {
+      animation-name: kyc-slide-in-ltr;
+    }
+  }
+}
+
+@keyframes kyc-slide-in-rtl {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes kyc-slide-in-ltr {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

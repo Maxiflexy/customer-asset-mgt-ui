@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="avatar-option"
+  [class.avatar-option--selected]="selected"
+  (click)="select.emit()"
+>
+  <ng-content></ng-content>
+
+  @if (selected) {
+    <div class="avatar-option__badge">
+      <mat-icon>check</mat-icon>
+    </div>
+  }
+</button>

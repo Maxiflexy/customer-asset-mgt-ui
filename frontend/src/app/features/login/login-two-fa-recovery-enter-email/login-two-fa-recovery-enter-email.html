@@ -1,0 +1,40 @@
+<main class="flex-grow flex flex-col justify-center transition-content">
+  <div class="space-y-8">
+    <div class="space-y-2">
+      <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+        Recover your 2FA access
+      </h1>
+      <p class="text-sm text-brand-text-body leading-relaxed">
+        Enter the email address on your account. We'll send you a one-time code to verify it's you.
+      </p>
+    </div>
+
+    <div class="space-y-6">
+      <div class="space-y-1">
+        <app-custom-input
+          label="Email address"
+          placeholder="Enter your email"
+          type="email"
+          [formField]="emailField"
+        ></app-custom-input>
+        @if (emailField().touched() && emailField().invalid()) {
+          @for (error of emailField().errors(); track error) {
+            <mat-error class="text-error-text text-xs">{{ error.message }}</mat-error>
+          }
+        }
+      </div>
+
+      <app-custom-button
+        label="Send code"
+        loadingLabel="Sending..."
+        [loading]="store.loading()"
+        (clicked)="onSubmit()"
+      ></app-custom-button>
+
+      <p class="text-center text-sm text-brand-text-body">
+        Back to
+        <a class="!text-brand-primary font-semibold !underline" [routerLink]="loginRoute">sign in</a>
+      </p>
+    </div>
+  </div>
+</main>

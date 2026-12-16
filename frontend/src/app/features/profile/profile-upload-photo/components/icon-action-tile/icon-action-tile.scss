@@ -1,0 +1,84 @@
+.icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--brand-card-bg-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  @media (min-width: 640px) {
+    width: 80px;
+    height: 80px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--brand-card-hover);
+  }
+
+  &:hover:not(:disabled) &__label {
+    color: var(--brand-text-title);
+  }
+
+  &:hover:not(:disabled) &__icon-wrap mat-icon {
+    color: var(--brand-text-title);
+  }
+
+  &__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    mat-icon {
+      width: 24px;
+      height: 24px;
+      font-size: var(--font-size-2xl);
+      color: var(--brand-text-body);
+      transition: color 0.2s ease;
+    }
+
+    &--circled {
+      mat-icon {
+        width: 24px;
+        height: 24px;
+        font-size: var(--font-size-2xl);
+      }
+    }
+  }
+
+  &__label {
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+    color: var(--brand-text-body);
+    transition: color 0.2s ease;
+
+    @media (min-width: 640px) {
+      font-size: var(--font-size-xs);
+    }
+  }
+
+  &--danger {
+    .icon-tile__icon-wrap {
+      color: var(--error-text);
+
+      mat-icon {
+        color: var(--error-text);
+      }
+    }
+
+    &:hover .icon-tile__label,
+    .icon-tile__icon-wrap mat-icon {
+      color: var(--error-text) !important;
+    }
+  }
+}

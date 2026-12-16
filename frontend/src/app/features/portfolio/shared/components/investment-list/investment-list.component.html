@@ -1,0 +1,22 @@
+<div class="investment-rows">
+  <button type="button" class="investment-row" (click)="rowSelected.emit(investment)">
+    <div class="investment-row__left">
+      <div class="investment-row__icon">
+        <img [src]="investment.img" [alt]="investment.name" />
+      </div>
+      <div class="investment-row__text">
+        <h4 class="investment-row__name">{{ investment.name | titlecase }}</h4>
+        <p class="investment-row__category">
+          {{ investment.category | replace: '_' : ' ' | titlecase }}
+        </p>
+      </div>
+    </div>
+
+    <div class="investment-row__right">
+      <p class="investment-row__amount">
+        {{ hidden ? '••••••••' : formatAmount(investment.amount) }}
+      </p>
+      <p class="investment-row__rate">{{ investment.rateLabel }}</p>
+    </div>
+  </button>
+</div>

@@ -1,0 +1,9 @@
+.invest-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__content {
+    margin-top: 8px;
+  }
+}

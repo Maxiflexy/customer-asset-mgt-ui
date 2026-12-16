@@ -1,0 +1,17 @@
+.table-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+
+  &__summary {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--brand-text-title);
+  }
+
+  &__summary-muted {
+    color: var(--brand-text-body);
+    font-weight: 400;
+  }
+}

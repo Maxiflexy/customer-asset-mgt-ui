@@ -1,0 +1,52 @@
+.recovery-rescan {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__qr-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__qr-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    display: block;
+  }
+
+  &__qr-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    border: 1px dashed color-mix(in srgb, var(--brand-danger, #ef4444) 50%, transparent);
+    background: color-mix(in srgb, var(--brand-danger, #ef4444) 6%, transparent);
+    justify-content: center;
+    padding: 12px;
+    text-align: center;
+
+    mat-icon {
+      color: var(--brand-danger, #ef4444);
+    }
+
+    span {
+      font-size: var(--font-size-xs);
+      color: var(--brand-danger, #ef4444);
+      line-height: 1.4;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    left: 16px;
+    width: 16px;
+    height: 16px;
+    font-size: var(--font-size-base);
+    color: var(--brand-text-body);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,26 @@
+<button type="button" class="invest-row" (click)="rowSelected.emit(product)">
+  <div class="invest-row__left">
+    <div class="invest-row__icon">
+      <img [src]="product.img" [alt]="product.name" />
+    </div>
+    <div class="invest-row__text">
+      <h4 class="invest-row__name">{{ product.name | replace: '_' : ' ' | titlecase }}</h4>
+      <p class="invest-row__category">{{ product.category | replace: '_' : ' ' | titlecase }}</p>
+    </div>
+  </div>
+
+  <div class="invest-row__right">
+    @if (product.risk) {
+      <span class="invest-row__risk invest-row__risk--{{ product.risk }}">
+        <span class="invest-row__risk-dot"></span>
+        {{ riskLabel }}
+      </span>
+    }
+    <p class="invest-row__rate">
+      @if (product.unitPrice) {
+        <span>{{ product.unitPrice }} &bull; </span>
+      }
+      {{ product.rateLabel }}
+    </p>
+  </div>
+</button>

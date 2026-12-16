@@ -1,0 +1,27 @@
+.summary-card {
+  &__top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__change {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 10px;
+    border-radius: 7px;
+    background: var(--brand-card-bg-primary);
+    color: var(--brand-primary);
+    font-size: var(--font-size-2xs);
+    font-weight: 700;
+
+    mat-icon {
+      width: 12px;
+      height: 12px;
+      font-size: var(--font-size-xs);
+    }
+  }
+}

@@ -1,0 +1,148 @@
+<form class="space-y-8 pt-1" (submit)="$event.preventDefault(); onSubmit()">
+  <div class="flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 gap-4 space-y-2">
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Are you resident in Nigeria?"
+          type="select"
+          placeholder="Select option"
+          [options]="residenceOption"
+          [formField]="taxForm.residentInNigeria"
+        ></app-custom-input>
+      </div>
+      @if (taxForm.residentInNigeria().touched() && taxForm.residentInNigeria().invalid()) {
+        @for (error of taxForm.residentInNigeria().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    @if (taxForm.residentInNigeria().value() === false) {
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Country"
+            placeholder="Enter country"
+            [formField]="taxForm.country"
+          ></app-custom-input>
+        </div>
+        @if (taxForm.country().touched() && taxForm.country().invalid()) {
+          @for (error of taxForm.country().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    <div class="col-span-2 space-y-2">
+      <div>
+        <app-custom-input
+          label="Do you have a Tax Identification Number (TIN)"
+          type="select"
+          placeholder="Select option"
+          [options]="tinOptions"
+          [formField]="taxForm.hasTaxIdentificationNumber"
+        ></app-custom-input>
+      </div>
+      @if (
+        taxForm.hasTaxIdentificationNumber().touched() &&
+        taxForm.hasTaxIdentificationNumber().invalid()
+      ) {
+        @for (error of taxForm.hasTaxIdentificationNumber().errors(); track error) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    @if (taxForm.hasTaxIdentificationNumber().value() === true) {
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Tax Identification Number (TIN)"
+            placeholder="Enter TIN"
+            [formField]="taxForm.taxIdentificationNumber"
+          ></app-custom-input>
+        </div>
+        @if (
+          taxForm.taxIdentificationNumber().touched() &&
+          taxForm.taxIdentificationNumber().invalid()
+        ) {
+          @for (error of taxForm.taxIdentificationNumber().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Client name"
+            placeholder="Enter name"
+            [formField]="taxForm.clientName"
+          ></app-custom-input>
+        </div>
+        @if (taxForm.clientName().touched() && taxForm.clientName().invalid()) {
+          @for (error of taxForm.clientName().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Date"
+            type="date"
+            placeholder="dd/mm/yyyy"
+            [formField]="taxForm.date"
+          ></app-custom-input>
+        </div>
+        @if (taxForm.date().touched() && taxForm.date().invalid()) {
+          @for (error of taxForm.date().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    }
+
+    @if (taxForm.hasTaxIdentificationNumber().value() === false) {
+      <div class="col-span-2 space-y-2">
+        <div>
+          <app-custom-input
+            label="Reason"
+            placeholder="Enter reason"
+            [formField]="taxForm.reason"
+          ></app-custom-input>
+        </div>
+        @if (taxForm.reason().touched() && taxForm.reason().invalid()) {
+          @for (error of taxForm.reason().errors(); track error) {
+            <div>
+              <mat-error class="text-error-text">{{ error.message }}</mat-error>
+            </div>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <app-custom-button
+      (clicked)="onSubmit()"
+      [loading]="taxForm().submitting()"
+      loadingLabel="Please wait..."
+    ></app-custom-button>
+  </div>
+</form>
+

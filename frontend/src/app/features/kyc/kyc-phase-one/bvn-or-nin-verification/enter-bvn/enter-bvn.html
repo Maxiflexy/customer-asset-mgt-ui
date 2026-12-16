@@ -1,0 +1,43 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-brand-text-title leading-tight">
+      Enter your BVN
+    </h1>
+    <p class="text-sm text-brand-text-body leading-relaxed">
+      Dial *565*0# on your registered mobile number to get your BVN!
+    </p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="space-y-8">
+    <div class="space-y-2">
+      <div>
+        <app-custom-input
+          label="BVN"
+          type="number"
+          placeholder="eg: 30202020202"
+          [formField]="identityForm.identityNumber"
+        ></app-custom-input>
+      </div>
+
+      @if (identityForm.identityNumber().touched() && identityForm.identityNumber().invalid()) {
+        @for (error of identityForm.identityNumber().errors(); track error.kind) {
+          <div>
+            <mat-error class="text-error-text">{{ error.message }}</mat-error>
+          </div>
+        }
+      }
+    </div>
+
+    <p class="text-xs text-brand-text-body leading-relaxed">
+      We use your BVN for identity verification and security. It ensures a safer, compliant, and
+      trusted financial experience for you.
+    </p>
+    <div>
+      <app-custom-button
+        (clicked)="onSubmit()"
+        loadingLabel="Verifying BVN..."
+        [loading]="identityForm().submitting()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

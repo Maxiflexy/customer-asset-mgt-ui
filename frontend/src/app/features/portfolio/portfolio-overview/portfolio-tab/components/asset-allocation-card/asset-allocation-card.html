@@ -1,0 +1,29 @@
+<div class="allocation-card">
+  <h3 class="allocation-card__title">Asset Allocation</h3>
+
+  <div class="allocation-card__container">
+    <div class="allocation-card__chart">
+      <div class="donut">
+        <app-chart class="donut__canvas" [config]="chartConfig" />
+        <div class="donut__center">
+          <span class="donut__value">{{ activeInvestmentCount }}</span>
+          <span class="donut__label">
+            Active {{ activeInvestmentCount === 1 ? 'investment' : 'investments' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="allocation-card__legend">
+      @for (slice of slices; track slice.label) {
+        <li class="allocation-card__legend-row">
+          <span class="allocation-card__legend-key">
+            <span class="allocation-card__dot" [style.background]="slice.color"></span>
+            <span>{{ slice.label | replace: '_' : ' ' | titlecase }}</span>
+          </span>
+          <span class="allocation-card__legend-value">{{ slice.percentage }}%</span>
+        </li>
+      }
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="space-y-8">
+  <div>
+    <app-back-button title="Plan Transactions"></app-back-button>
+  </div>
+
+  <div class="max-w-[278px]">
+    <app-custom-search-input placeholder="Search Transactions"></app-custom-search-input>
+  </div>
+  @if (loadingData) {
+    <div class="transaction-list--skeleton">
+      <!-- @if (headerTitle) {
+        <div class="skeleton-block skeleton-transaction-list__header"></div>
+      } -->
+      <div class="transaction-list-skeleton__rows">
+        @for (i of [1, 2, 3, 4]; track i) {
+          <div class="transaction-row--skeleton">
+            <div class="transaction-row-skeleton__left">
+              <div class="skeleton-block transaction-row-skeleton__icon"></div>
+              <div class="transaction-row-skeleton__text">
+                <div class="skeleton-block transaction-row-skeleton__title"></div>
+                <div class="skeleton-block transaction-row-skeleton__timestamp"></div>
+              </div>
+            </div>
+
+            <div class="skeleton-block transaction-row-skeleton__amount"></div>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    @for (tx of transactions() | paginate: paginator; track tx.id) {
+      <app-transaction-list
+        [transaction]="tx"
+        [currencyCode]="currencyCode"
+        [hidden]="balanceHidden"
+        (rowSelected)="showTransactionDetailsModal($event)"
+      ></app-transaction-list>
+    } @empty {
+      <app-no-content
+        title="No transactions yet"
+        description="There are no transactions yet"
+      ></app-no-content>
+    }
+
+    <app-pagination
+      [start]="start"
+      [end]="end"
+      [element]="element"
+      [total]="total"
+      (changePage)="pageChanged($event)"
+    ></app-pagination>
+  }
+</div>

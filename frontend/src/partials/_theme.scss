@@ -1,0 +1,157 @@
+@mixin dark-theme-variables {
+  --brand-bg: #0a0b0d;
+  --brand-card-bg-primary: #e8ab3814;
+  --brand-card-bg-secondary: #282726;
+  --brand-card-hover: #1f1e1d;
+  --brand-primary: #f4be52;
+  --brand-btn-primary: #f4be52;
+  --brand-btn-disabled: #8f8c89;
+  --brand-btn-text-disabled: #e5e5e5;
+  --brand-primary-hover: #dcdad6;
+  --brand-primary-text: #0a0b0d;
+  --brand-text-title: #ffffff;
+  --brand-text-body: #a1a1aa;
+  --brand-border: #52525466;
+  --brand-border-hover: #f4be524d;
+  --brand-logo-bg-from: #27272a;
+  --brand-logo-bg-to: #18181b;
+
+  /* Right Panel specific theme tokens */
+  --brand-panel-overlay-from: #0a0b0dfa;
+  --brand-panel-overlay-via: #0a0b0dbf;
+  --brand-panel-overlay-to: #0a0b0d40;
+  --brand-panel-text-title: #ffffff;
+  --brand-panel-text-body: #a1a1aa;
+  --brand-panel-border: #ffffff14;
+  --brand-panel-primary: #f4be52;
+  --brand-panel-primary-hover: #e5b045;
+  --brand-dot-inactive: #27272a;
+  --brand-banner-text-primary: #0a0b0d;
+  --brand-banner-text-secondary: #0a0b0dbf;
+  --brand-banner-icon-bg: #0a0b0d1a;
+  --brand-banner-icon-text: #0a0b0d;
+  --brand-banner-qr-bg: #ffffff;
+  --brand-banner-qr-fg: #0a0b0d;
+
+  /** Indicators **/
+  --success-bg-tint: #e3fff81a;
+  --success-text: #1aa551;
+  --error-text: #dc2626;
+  --error-bg-tint: #dc262619;
+  --warning-bg-tint: #eab30824;
+  --warning-text: #facc15;
+  --info-bg-tint: #94a3b824;
+  --info-text: #94a3b8;
+
+  /** Snackbar Tokens **/
+  --snackbar-success-bg: var(--success-bg-tint);
+  --snackbar-success-border: rgba(26, 165, 81, 0.25);
+  --snackbar-success-text: var(--success-text);
+  --snackbar-error-bg: var(--error-bg-tint);
+  --snackbar-error-border: rgba(220, 38, 38, 0.25);
+  --snackbar-error-text: var(--error-text);
+
+  /** Modal Background **/
+  --modal-background: rgba(17, 17, 16, 0.502);
+
+  /** Constant **/
+  --solid-bg: #282726;
+  --solid-bg-hover: #1f1e1d;
+  --solid-text-title: #fffdf7;
+  --solid-text-body: #cbcbcb;
+  --solid-text-hover: #fffdf7;
+
+  /** Skeleton Loader **/
+  --skeleton-bg: #6f7072; // base placeholder fill
+  // --skeleton-bg-soft: #2A2C31;  // nested/inner blocks, subtler step
+}
+
+@mixin light-theme-variables {
+  --brand-bg: #fffdf7;
+  --brand-card-bg-primary: #e8ab3814;
+  --brand-card-bg-secondary: #ffffff;
+  --brand-card-hover: #faf9f6;
+  --brand-btn-primary: #11100f;
+  --brand-btn-disabled: #8f8c89;
+  --brand-btn-text-disabled: #e5e5e5;
+  --brand-primary: #f4be52;
+  --brand-primary-hover: #3a3835;
+  --brand-primary-text: #ffffff;
+  --brand-text-title: #11100f;
+  --brand-text-body: #595652;
+  --brand-border: #e5e2db;
+  --brand-border-hover: rgba(17, 16, 15, 0.3);
+  --brand-logo-bg-from: #e5e2db;
+  --brand-logo-bg-to: #d6d2c9;
+  --brand-logo-stroke: #11100f;
+
+  /* Right Panel specific theme tokens */
+  --brand-panel-overlay-from: rgba(10, 11, 13, 0.98);
+  --brand-panel-overlay-via: rgb(10, 11, 13);
+  --brand-panel-overlay-to: rgba(10, 11, 13, 0.998);
+  --brand-panel-text-title: #ffffff;
+  --brand-panel-text-body: #a1a1aa;
+  --brand-panel-border: rgba(255, 255, 255, 0.08);
+  --brand-panel-primary: #f4be52;
+  --brand-panel-primary-hover: #e5b045;
+  --brand-dot-inactive: #27272a;
+  --brand-banner-text-primary: #0a0b0d;
+  --brand-banner-text-secondary: rgba(10, 11, 13, 0.75);
+  --brand-banner-icon-bg: rgba(10, 11, 13, 0.1);
+  --brand-banner-icon-text: #0a0b0d;
+  --brand-banner-qr-bg: #ffffff;
+  --brand-banner-qr-fg: #0a0b0d;
+
+  /** Indicators **/
+  --success-bg-tint: #ffffff;
+  --success-text: #1aa551;
+  --error-text: #dc2626;
+  --error-bg-tint: #dc262619;
+  --warning-bg-tint: #eab30824;
+  --warning-text: #facc15;
+
+  /** Snackbar Tokens **/
+  --snackbar-success-bg: #ffffff;
+  --snackbar-success-border: #e5e2db;
+  --snackbar-success-text: var(--success-text);
+  --snackbar-error-bg: #dc262619;
+  --snackbar-error-border: rgba(220, 38, 38, 0.2);
+  --snackbar-error-text: var(--error-text);
+
+  /** Modal Background **/
+  --modal-background: rgba(252, 215, 113, 0.502);
+
+  /** Constant **/
+  --solid-bg: #282726;
+
+  /** Skeleton Loader **/
+  --skeleton-bg: #ece9df;
+  // --skeleton-bg-soft: #F3F1E8;
+}
+
+/* Base theme - default to dark mode */
+:root {
+  @include dark-theme-variables;
+}
+
+/* React to system OS preference */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    @include light-theme-variables;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include dark-theme-variables;
+  }
+}
+
+/* React to manual HTML attribute overrides */
+[data-theme='light'] {
+  @include light-theme-variables;
+}
+
+[data-theme='dark'] {
+  @include dark-theme-variables;
+}

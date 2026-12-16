@@ -1,0 +1,30 @@
+<div
+  class="content-modal bg-brand-card-bg-secondary dark:border dark:border-brand-border rounded-[2.5pX] lg:rounded-[2rem] py-8 !px-6 lg:p-10 space-y-4 text-center"
+>
+  <div class="flex items-center justify-between text-brand-text-title">
+    @if (showBackButton) {
+      <button
+        type="button"
+        class="inline-flex items-center border border-brand-text-title justify-center w-8 h-8 rounded-lg transition-all duration-300 active:scale-95 outline-none"
+        (click)="onBackClick()"
+      >
+        <mat-icon svgIcon="back-arrow" class="!w-[12px] !h-[12px]"></mat-icon>
+      </button>
+    }
+    @if (showCloseButton) {
+      <button
+        type="button"
+        class="inline-flex ms-auto border border-brand-text-title items-center justify-center w-8 h-8 transition-all duration-300 rounded-lg active:scale-95 outline-none"
+        (click)="onCloseClick()"
+      >
+        <mat-icon svgIcon="close" class="!w-[12px] !h-[12px]"></mat-icon>
+      </button>
+    }
+  </div>
+  @if (title) {
+    <h2 class="content-header">{{ title }}</h2>
+  }
+  <div class="mt-6">
+    <ng-content></ng-content>
+  </div>
+</div>

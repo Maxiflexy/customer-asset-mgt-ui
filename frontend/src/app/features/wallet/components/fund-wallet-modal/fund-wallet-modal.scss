@@ -1,0 +1,14 @@
+.account-details {
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  background-color: var(--brand-card-bg-primary);
+
+  p {
+    font-size: var(--font-size-base);
+    color: var(--brand-text-title);
+  }
+}

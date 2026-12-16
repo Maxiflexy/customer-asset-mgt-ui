@@ -1,0 +1,122 @@
+@if (kycStore.loading()) {
+<div class="wallet-page wallet-page--skeleton">
+  <!-- Toolbar -->
+  <div class="wallet-page__toolbar">
+    <div class="skeleton-block wallet-page-skeleton__currency-btn"></div>
+
+    <div class="wallet-page__balance-row ms-auto sm:ms-0">
+      <div class="skeleton-block wallet-page-skeleton__balance-toggle"></div>
+    </div>
+  </div>
+
+  <!-- Wallet balance card -->
+  <div class="mt-4 skeleton-block wallet-page-skeleton__summary-card">
+    <div class="skeleton-block wallet-page-skeleton__summary-label"></div>
+    <div class="skeleton-block wallet-page-skeleton__summary-value"></div>
+  </div>
+
+  <!-- Withdraw / Fund wallet / Download statement -->
+  <div class="wallet-page__actions mt-4">
+    <div class="skeleton-block wallet-page-skeleton__action-btn"></div>
+    <div class="skeleton-block wallet-page-skeleton__action-btn"></div>
+    <div class="skeleton-block wallet-page-skeleton__action-btn"></div>
+  </div>
+</div>
+} @else {
+<div class="wallet-page__toolbar">
+  <button class="currency-select-btn" [matMenuTriggerFor]="currencyMenu">
+    <span>{{ selectedCurrency.flag }}</span>
+    <span>{{ selectedCurrency.code }}</span>
+    <mat-icon>expand_more</mat-icon>
+  </button>
+
+  <mat-menu #currencyMenu="matMenu">
+    @for (currency of currencies; track $index) {
+    <button mat-menu-item (click)="selectCurrency(currency)" [disabled]="switchingCurrency">
+      <span class="currency-select-flag">{{ currency.flag }}</span>
+      <span>{{ currency.code }}</span>
+    </button>
+    }
+  </mat-menu>
+
+  <!-- Balance visibility toggle -->
+  <div class="wallet-page__balance-row ms-auto sm:ms-0">
+    <button class="balance-visibility-btn" (click)="toggleBalanceVisibility()">
+      <span>{{ balanceHidden ? 'Show my balance' : 'Hide my balance' }}</span>
+      <mat-icon>{{ balanceHidden ? 'visibility' : 'visibility_off' }}</mat-icon>
+    </button>
+  </div>
+</div>
+
+<!-- Total portfolio value -->
+<div class="mt-4">
+  <app-wallet-summary-card [totalValue]="availableBalance()" [loading]="store.loading()"
+    [currencyCode]="selectedCurrency.code" [hidden]="balanceHidden"></app-wallet-summary-card>
+</div>
+<!-- Withdraw / Fund plan -->
+<div class="wallet-page__actions mt-4">
+  <app-custom-button label="Withdraw" [disabled]="!kycStore.canBuyInvestmentProducts()" extraClass="outline"
+    type="button" (clicked)="showWithdrawalAmount()">
+    <mat-icon svgIcon="wallet-minus" class="!w-[16px] !h-[16px]"></mat-icon>
+  </app-custom-button>
+
+  <app-custom-button label="Fund wallet" type="button" (clicked)="showFundingOptions()"
+    [disabled]="!kycStore.canBuyInvestmentProducts()">
+    <mat-icon svgIcon="wallet-add" class="!w-[16px] !h-[16px]"></mat-icon>
+  </app-custom-button>
+
+  <app-custom-button label="Download statement" type="button" (clicked)="showDownloadStatement()"
+    [disabled]="!kycStore.canBuyInvestmentProducts()" extraClass="outline">
+    <mat-icon svgIcon="document-text" class="!w-[16px] !h-[16px]"></mat-icon>
+  </app-custom-button>
+</div>
+}
+
+<div class="space-y-4 mt-12">
+  @if (loadingData) {
+  <div class="skeleton-section-header-row">
+    <div class="skeleton-block skeleton-section-header"></div>
+    <div class="skeleton-block skeleton-section-header__see-all"></div>
+  </div>
+
+  <div class="transaction-list--skeleton">
+    <div class="transaction-list-skeleton__rows">
+      @for (i of [1, 2, 3, 4]; track i) {
+      <div class="transaction-row--skeleton">
+        <div class="transaction-row-skeleton__left">
+          <div class="skeleton-block transaction-row-skeleton__icon"></div>
+          <div class="transaction-row-skeleton__text">
+            <div class="skeleton-block transaction-row-skeleton__title"></div>
+            <div class="skeleton-block transaction-row-skeleton__timestamp"></div>
+          </div>
+        </div>
+
+        <div class="skeleton-block transaction-row-skeleton__amount"></div>
+      </div>
+      }
+    </div>
+  </div>
+  } @else {
+  <div>
+    <app-section-header [title]="showAllTransactions ? 'Transaction History' : 'Recent Transactions'"
+      [seeAllText]="showAllTransactions ? 'Show recent' : 'See all'"
+      (clickSeeAll)="onSeeAllTransactions()"></app-section-header>
+  </div>
+  @for (tx of transactions(); track tx.id) {
+  <app-transaction-list [transaction]="tx" [currencyCode]="currencyCode" [hidden]="balanceHidden"
+    (rowSelected)="showTransactionDetailsModal($event)"></app-transaction-list>
+  } @empty {
+  <app-no-content title="No transactions yet" description="There are no transactions yet"></app-no-content>
+  }
+
+  @if (showAllTransactions && total > pageSize) {
+  <app-pagination
+    [start]="start"
+    [end]="end"
+    [total]="total"
+    [element]="element"
+    (changePage)="pageChanged($event)"
+  ></app-pagination>
+}
+  }
+</div>

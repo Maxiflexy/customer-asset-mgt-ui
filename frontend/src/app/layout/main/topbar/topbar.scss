@@ -1,0 +1,131 @@
+.app-header__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.app-header {
+  height: 80px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--brand-card-bg-secondary);
+  border-bottom: none;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  @media (max-width: 639px) {
+    height: 60px;
+    padding: 0 12px;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+
+    @media (max-width: 639px) {
+      gap: 8px;
+    }
+  }
+
+  &__toggle-btn {
+    color: var(--brand-text-title);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--brand-text-title);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    @media (max-width: 639px) {
+      font-size: var(--font-size-base, 1rem);
+    }
+
+    @media (min-width: 1024px) {
+      font-size: var(--font-size-2xl);
+    }
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+
+    @media (max-width: 639px) {
+      gap: 4px;
+    }
+  }
+
+  &__icon-btn {
+    border-radius: 12px;
+    color: var(--brand-text-body);
+  }
+
+  &__profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px !important;
+    border-radius: 16px;
+    background: var(--brand-card-bg-primary);
+    border: 1px solid transparent;
+
+    &:hover {
+      border-color: var(--brand-border-hover);
+    }
+
+    mat-icon {
+      order: 2;
+    }
+
+    @media (max-width: 639px) {
+      padding: 4px 8px !important;
+      gap: 4px;
+    }
+  }
+
+  &__avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__username {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--brand-text-title);
+
+    @media (max-width: 639px) {
+      display: none;
+    }
+  }
+
+  &__chevron {
+    color: var(--brand-text-body);
+
+    @media (max-width: 479px) {
+      display: none;
+    }
+  }
+}

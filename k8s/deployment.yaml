@@ -1,0 +1,33 @@
+# Example Deployment — mounts the runtime-config ConfigMap as a file.
+# Adjust image, namespace, replicas, and resource limits to your needs.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: camp-customer-web
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: camp-customer-web
+  template:
+    metadata:
+      labels:
+        app: camp-customer-web
+    spec:
+      containers:
+        - name: web
+          image: your-registry/camp-customer-web:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: runtime-config
+              # Mount path must match the Angular app's asset path for config/runtime-config.json.
+              mountPath: /usr/share/nginx/html/config/runtime-config.json
+              subPath: runtime-config.json
+              readOnly: true
+      volumes:
+        - name: runtime-config
+          configMap:
+            name: camp-customer-web-runtime-config

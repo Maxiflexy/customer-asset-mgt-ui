@@ -1,0 +1,28 @@
+<div class="space-y-8 transition-content">
+  <div class="space-y-3">
+    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-brand-text-title leading-tight">
+      We sent you an OTP
+    </h1>
+    <p class="text-sm text-brand-text-body leading-relaxed">
+      We’ve sent a code to your email address {{ maskedEmail }}
+    </p>
+  </div>
+
+  <form class="space-y-8">
+    <div>
+      <app-custom-otp [autofocus]="true" 
+      (otpChange)="onOtpChange($event)"
+      [showResendTimer]="true"
+      (resend)="resendOtp()"
+></app-custom-otp>
+    </div>
+
+    <div>
+      <app-custom-button
+        loadingLabel="Verifying OTP..."
+        [loading]="store.loading()"
+        (clicked)="onSubmit()"
+      ></app-custom-button>
+    </div>
+  </form>
+</div>

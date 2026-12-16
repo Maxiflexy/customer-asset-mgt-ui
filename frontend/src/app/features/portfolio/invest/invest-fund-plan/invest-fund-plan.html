@@ -1,0 +1,85 @@
+<div class="fund-plan">
+  <div>
+    <app-back-button></app-back-button>
+  </div>
+
+  <h1 class="fund-plan__title">Fund your investment plan</h1>
+
+  <!-- From section -->
+  <div class="fund-plan__card">
+    <div class="fund-plan__row">
+      <span class="fund-plan__label">From</span>
+      <button type="button" class="fund-plan__wallet-selector" (click)="openWalletSelector()">
+        <img
+          [src]="selectedWallet().flag"
+          [alt]="selectedWallet().code + ' flag'"
+          class="fund-plan__wallet-flag"
+        />
+        <span class="fund-plan__wallet-code">{{ selectedWallet().code }}</span>
+        <span class="fund-plan__wallet-balance">
+          {{ selectedWallet().balance }}
+          @if (walletStore.loading()) {
+            <div class="absolute right-4 top-0">
+              <app-sm-spinner color="text-brand-text-body"></app-sm-spinner>
+            </div>
+          }
+        </span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+    </div>
+
+    @if (isUnitBased()) {
+      <app-custom-input
+        label="Number of units"
+        placeholder="0"
+        type="number"
+        [formField]="unitsField"
+        [disabled]="walletStore.loading()"
+      />
+
+      @if (unitPrice() > 0) {
+        <p class="fund-plan__hint">
+          1 unit = {{ formattedUnitPrice }}
+          @if (enteredUnits() > 0) {
+            <span> &bull; {{ formattedFundAmount }}</span>
+          }
+        </p>
+      }
+    } @else {
+      <app-custom-input
+        label="Amount"
+        placeholder="0.00"
+        type="amount"
+        [currencySymbol]="symbol"
+        [formField]="amountField"
+        [disabled]="walletStore.loading()"
+      />
+    }
+
+    @if (inputError()) {
+      <mat-error class="text-error-text">{{ inputError() }}</mat-error>
+    } @else if (fundAmount() > 0 && insufficientBalance()) {
+      <mat-error class="text-error-text">Insufficient wallet balance.</mat-error>
+    }
+  </div>
+
+  <!-- To section -->
+  <div class="fund-plan__to-row">
+    <span class="fund-plan__label">To</span>
+    <div class="fund-plan__plan-info">
+      <mat-icon class="fund-plan__plan-icon" svgIcon="investment"></mat-icon>
+      <span class="fund-plan__plan-name">{{ planName() }}</span>
+    </div>
+  </div>
+
+  <!-- Fund button -->
+  <div class="fund-plan__action">
+    <app-custom-button
+      [label]="formattedFundLabel"
+      [loading]="kycStore.loading()"
+      loadingLabel="Please wait..."
+      [disabled]="!canFundPlan() || fundAmount() <= 0 || insufficientBalance() || !!inputError()"
+      (clicked)="openPurchaseQuote()"
+    ></app-custom-button>
+  </div>
+</div>

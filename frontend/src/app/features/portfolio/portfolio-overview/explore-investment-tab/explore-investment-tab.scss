@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.explore-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+}

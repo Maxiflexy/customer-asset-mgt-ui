@@ -1,0 +1,27 @@
+<div class="kyc-timeline">
+  <div class="kyc-timeline__list">
+    @for (step of steps; track step.id; let i = $index; let last = $last) {
+      <div
+        class="timeline-step"
+        [class.timeline-step--done]="stepState(i) === 'done'"
+        [class.timeline-step--active]="stepState(i) === 'active'"
+      >
+        @if (!last) {
+          <div class="timeline-step__connector"></div>
+        }
+        <div class="timeline-step__circle">
+          @if (stepState(i) === 'done') {
+            <mat-icon>check</mat-icon>
+          } @else {
+            <span>{{ step.id }}</span>
+          }
+        </div>
+
+        <div class="timeline-step__text">
+          <span class="timeline-step__title">{{ step.timelineTitle }}</span>
+          <span class="timeline-step__desc">{{ step.timelineDescription }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>
